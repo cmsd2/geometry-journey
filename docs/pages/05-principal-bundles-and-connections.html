@@ -7767,36 +7767,368 @@ a.anchor-link {
   .jp-Notebook { max-width: 900px !important; margin: 0 auto !important; padding: 0 1.5rem !important; }
   .jp-Cell { margin-bottom: 1rem !important; }
   .jp-Cell-outputWrapper { margin-left: 10px !important; margin-top: 1em !important; }
+  .maxima-plotly { width: 100%; }
+  .maxima-plotly-fallback { display: block; max-width: 100%; height: auto; }
 </style>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6df20077">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3489d82d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="5.05-%E2%80%94-Principal-Bundles-and-Connections">5.05 — Principal Bundles and Connections<a class="anchor-link" href="#5.05-%E2%80%94-Principal-Bundles-and-Connections">¶</a></h1><p>4.02 built a connection to compare tangent vectors at different points. That was one instance of a much more general construction, and this notebook gives the general one.</p>
-<p><strong>Principal bundles.</strong> A principal $G$-bundle is a space $P$ with a free, transitive-on-fibres right action of $G$, and a projection $\pi: P \to M$. The fibre over each point is a copy of $G$, but with <strong>no preferred identity</strong> — there is no canonical way to say which element of the fibre is "the" identity, and that is the entire content of the theory.</p>
-<p>The motivating example is the <strong>frame bundle</strong>: $P = \{$orthonormal frames at points of $M\}$, with $G = SO(n)$ acting by rotating frames. A point of $M$ has many frames and no canonical one.</p>
-<p><strong>Connections.</strong> A connection is a $\mathfrak g$-valued 1-form $A$ on $P$ — equivalently, in a local trivialisation, a $\mathfrak g$-valued 1-form on $U \subseteq M$:</p>
-<p>$$A = A_\mu\,dx^\mu, \qquad A_\mu \in \mathfrak g.$$</p>
-<p>It says which infinitesimal displacements in $P$ count as <em>horizontal</em>, hence how to transport along a curve. 4.02's Christoffel symbols are the components of this form for the frame bundle.</p>
-<p><strong>Curvature is the field strength.</strong></p>
-<p>$$F = dA + A\wedge A, \qquad F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu].$$</p>
-<p>The bracket term is what 4.04 called the failure of covariant derivatives to commute — now visible as a genuine wedge product of algebra-valued forms.</p>
-<p><strong>Gauge transformations.</strong> Changing the local trivialisation by $g: U \to G$ acts by</p>
-<p>$$A \mapsto gAg^{-1} - (dg)g^{-1}, \qquad F \mapsto gFg^{-1}.$$</p>
-<p>$A$ transforms <em>inhomogeneously</em> — it is not a tensor, exactly as $\Gamma^k_{ij}$ was not (4.02). $F$ transforms by conjugation, so it is. <strong>This is the same distinction, one level up.</strong></p>
-<p><strong>The Bianchi identity</strong> becomes $DF = dF + [A,F] = 0$, or in components</p>
-<p>$$D_\lambda F_{\mu\nu} + D_\mu F_{\nu\lambda} + D_\nu F_{\lambda\mu} = 0.$$</p>
-<p><strong>Two specialisations, one construction.</strong></p>
+<h1 id="5.05:-Principal-Bundles-and-Connections">5.05: Principal Bundles and Connections<a class="anchor-link" href="#5.05:-Principal-Bundles-and-Connections">¶</a></h1><p>In 4.02 we differentiated a vector field in the coordinate basis, and the Christoffel symbols recorded how that basis changes from point to point. In this notebook we use orthonormal bases instead. The symbols are then replaced by matrices in the Lie algebra of the rotation group.</p>
+<p>The rotation group can then be replaced by any other matrix group. The result is the general notion of a connection, which describes the electromagnetic field and the other gauge fields of physics as well as the Levi-Civita connection.</p>
+<p>The plan is as follows.</p>
+<ol>
+<li>We differentiate an orthonormal frame on the sphere, and see what changes when we rotate the frame.</li>
+<li>We find how the curvature is built from the matrices of the connection.</li>
+<li>We use this to compute the curvature of surfaces from their frames.</li>
+<li>We define principal bundles, with the set of all frames as the model.</li>
+<li>We look at the groups $U(1)$ and $SU(2)$, and prove the Bianchi identity.</li>
+</ol>
+<h2 id="1.-Frames-on-the-sphere">1. Frames on the sphere<a class="anchor-link" href="#1.-Frames-on-the-sphere">¶</a></h2><p>An <strong>orthonormal frame</strong> on an open set $U$ of an $n$-dimensional Riemannian manifold is a list of vector fields $e_1, \dots, e_n$ that form an orthonormal basis of the tangent space at each point of $U$.</p>
+<p><strong>Example.</strong> On the unit sphere, with colatitude $u$ and longitude $v$, the metric is $du^2 + \sin^2 u\,dv^2$. The coordinate vectors are orthogonal, and dividing by their lengths gives the frame</p>
+<p>$$e_1 = \partial_u, \qquad e_2 = \frac{1}{\sin u}\,\partial_v ,$$</p>
+<p>which points south and east. It is defined everywhere except at the two poles.</p>
+<p>We differentiate the frame using the Christoffel symbols from 4.02, which are $\Gamma^u_{vv} = -\sin u\cos u$ and $\Gamma^v_{uv} = \Gamma^v_{vu} = \cot u$. In the direction $\partial_v$ we find</p>
+<p>$$\nabla_v\,e_1 = \cot u\,\partial_v = \cos u\;e_2, \qquad \nabla_v\,e_2 = \frac{1}{\sin u}\,(-\sin u\cos u)\,\partial_u = -\cos u\;e_1 .$$</p>
+<p>In the direction $\partial_u$ both derivatives are zero. So as we go east, the frame rotates at the rate $\cos u$.</p>
+<p><strong>The connection matrix.</strong> For a general frame we write the derivatives in the frame itself:</p>
+<p>$$\nabla_X\,e_j = \omega^i_{\;j}(X)\,e_i .$$</p>
+<p>Each $\omega^i_{\;j}$ is linear in $X$, so it is a 1-form (4.00), and $\omega = (\omega^i_{\;j})$ is a matrix of 1-forms. On the sphere</p>
+<p>$$\omega = \cos u\;dv\,\begin{pmatrix}0 &amp; -1\\ 1 &amp; 0\end{pmatrix} .$$</p>
+<p>The matrix is skew-symmetric for every orthonormal frame. To see this, differentiate $\langle e_i, e_j\rangle = \delta_{ij}$. Compatibility with the metric gives $\omega^j_{\;i} + \omega^i_{\;j} = 0$. So $\omega(X)$ belongs to $\mathfrak{so}(n)$, the Lie algebra of the group that rotates frames (5.01).</p>
+<p><strong>Derivative of a vector field.</strong> Let $V = V^j e_j$, and collect the components in a column $V$. The product rule gives</p>
+<p>$$\nabla_X V = X(V) + \omega(X)\,V ,$$</p>
+<p>where $X(V)$ is the column of derivatives of the components. This has the same form as the covariant derivative of 4.02. The coordinate basis is now replaced by the frame, and the Christoffel symbols by $\omega$.</p>
+<p><strong>A change of frame.</strong> The frame was a choice. At each point we can rotate it, by an angle that depends on the point. Let the components of a vector in the old and new frames be related by $V' = gV$, where $g$ is a function on $U$ with values in $SO(n)$. The derivative is a vector that does not depend on the frame, so its components change in the same way:</p>
+<p>$$X(gV) + \omega'(X)\,gV = g\,\bigl(X(V) + \omega(X)V\bigr) .$$</p>
+<p>We expand $X(gV) = X(g)V + g\,X(V)$ and cancel. This holds for every column $V$, so</p>
+<p>$$\omega' = g\,\omega\,g^{-1} - (dg)\,g^{-1} .$$</p>
+<p>The first term is what we would expect for a matrix written in a new basis. The second appears because the change of basis varies from point to point. We met such a term in 4.02, in the rule for the Christoffel symbols.</p>
+<p>On a surface, rotating the frame anticlockwise through an angle $\psi$ rotates the components clockwise, so</p>
+<p>$$g = \begin{pmatrix}\cos\psi &amp; \sin\psi\\ -\sin\psi &amp; \cos\psi\end{pmatrix} .$$</p>
+<p>The next cell computes $\omega$ on the sphere from the Christoffel symbols, and then rotates the frame through an arbitrary function $\psi(u,v)$.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=72864095">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nv">ratprint</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="no">false</span><span class="p">$</span>
+<span class="nf">assume</span><span class="p">(</span><span class="nv">u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="no">%pi</span><span class="p">)$</span>
+
+<span class="cm">/* The sphere. Gam[m] is the matrix of Christoffel symbols with first lower index m */</span>
+<span class="nv">Gam</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nf">cot</span><span class="p">(</span><span class="nv">u</span><span class="p">)]),</span>
+<span class="w">       </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">*</span><span class="nf">cos</span><span class="p">(</span><span class="nv">u</span><span class="p">)],</span><span class="w"> </span><span class="p">[</span><span class="nf">cot</span><span class="p">(</span><span class="nv">u</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">])]$</span>
+<span class="nv">q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">]$</span>
+
+<span class="cm">/* The columns of Fr are the frame vectors in the coordinate basis.</span>
+<span class="cm">   Row i of the result is the connection matrix in the direction d/dq_i. */</span>
+<span class="nf">connection</span><span class="p">(</span><span class="nv">Fr</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
+<span class="w">  </span><span class="nf">trigsimp</span><span class="p">(</span><span class="nf">invert</span><span class="p">(</span><span class="nv">Fr</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">Fr</span><span class="p">,</span><span class="w"> </span><span class="nv">q</span><span class="p">[</span><span class="nv">m</span><span class="p">])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">Gam</span><span class="p">[</span><span class="nv">m</span><span class="p">]</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">Fr</span><span class="p">)),</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)$</span>
+<span class="nv">om</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">connection</span><span class="p">(</span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)]))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"omega(d_u) = "</span><span class="p">,</span><span class="w"> </span><span class="nv">om</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="s">"   omega(d_v) = "</span><span class="p">,</span><span class="w"> </span><span class="nv">om</span><span class="p">[</span><span class="mi">2</span><span class="p">])$</span>
+
+<span class="cm">/* Rotate the frame through psi(u,v) */</span>
+<span class="nf">depends</span><span class="p">(</span><span class="nv">psi</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">])$</span>
+<span class="nv">g</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="nf">cos</span><span class="p">(</span><span class="nv">psi</span><span class="p">),</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">psi</span><span class="p">)],</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="nf">sin</span><span class="p">(</span><span class="nv">psi</span><span class="p">),</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">psi</span><span class="p">)])$</span>
+<span class="nf">gauge</span><span class="p">(</span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
+<span class="w">  </span><span class="nf">trigsimp</span><span class="p">(</span><span class="nv">g</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">A</span><span class="p">[</span><span class="nv">m</span><span class="p">]</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">invert</span><span class="p">(</span><span class="nv">g</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">[</span><span class="nv">m</span><span class="p">])</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">invert</span><span class="p">(</span><span class="nv">g</span><span class="p">)),</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">x</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"after rotation: "</span><span class="p">,</span><span class="w"> </span><span class="nf">gauge</span><span class="p">(</span><span class="nv">om</span><span class="p">,</span><span class="w"> </span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">q</span><span class="p">))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>omega(d_u) =  matrix([0,0],[0,0])    omega(d_v) =
+             matrix([0,-cos(u)],[cos(u),0])
+after rotation:
+                [matrix([0,-'diff(psi,u,1)],['diff(psi,u,1),0]),
+                 matrix([0,-cos(u)-'diff(psi,v,1)],[cos(u)+'diff(psi,v,1),0])]</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bcdae7e5">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Write $J = \begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}$. The matrix $\omega$ has changed from $\cos u\,dv\,J$ to $(\cos u\,dv + d\psi)\,J$. The rotation group in two dimensions is commutative, so $g\,\omega\,g^{-1} = \omega$, and the whole change comes from the second term.</p>
+<p><strong>Parallel transport again.</strong> A field $V$ is parallel along a curve when $\dot V = -\omega(\dot\gamma)V$. Around the circle at colatitude $c$, the components turn at the rate $-\cos c$ relative to the frame, and through $-2\pi\cos c$ in one circuit. The frame returns to its starting position, so this is the holonomy. It differs by $2\pi$ from the angle $2\pi(1-\cos c)$ that we found in 4.02, and so it is the same rotation.</p>
+<h2 id="2.-Curvature">2. Curvature<a class="anchor-link" href="#2.-Curvature">¶</a></h2><p>In 4.04 the curvature tensor measured the failure of covariant derivatives to commute. We repeat the calculation with matrices. Let $x^\mu$ be coordinates on $U$, and let $\partial_\mu$ be the coordinate vectors. Let $A$ be a matrix of 1-forms, which we write as</p>
+<p>$$A = A_\mu\,dx^\mu, \qquad A_\mu = A(\partial_\mu),$$</p>
+<p>where each $A_\mu$ is a matrix whose entries are functions. The covariant derivative is $\nabla_\mu V = \partial_\mu V + A_\mu V$. Then</p>
+<p>$$\nabla_\mu\nabla_\nu V = \partial_\mu\partial_\nu V + (\partial_\mu A_\nu)V + A_\nu\,\partial_\mu V + A_\mu\,\partial_\nu V + A_\mu A_\nu V .$$</p>
+<p>When we exchange $\mu$ and $\nu$ and subtract, every term with a derivative of $V$ cancels. What remains is a matrix acting on $V$:</p>
+<p>$$(\nabla_\mu\nabla_\nu - \nabla_\nu\nabla_\mu)V = F_{\mu\nu}V, \qquad F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu] .$$</p>
+<p>We call $F$ the <strong>curvature</strong> of $A$.</p>
+<p><strong>Matrix-valued forms.</strong> The matrices $F_{\mu\nu}$ are antisymmetric in $\mu$ and $\nu$, so they are the components of a 2-form whose values are matrices. The first two terms are the components of $dA$, where $d$ acts on each entry. For the last term we multiply the matrices and take the wedge product of the 1-forms:</p>
+<p>$$A\wedge A = A_\mu A_\nu\;dx^\mu\wedge dx^\nu .$$</p>
+<p>For ordinary 1-forms $a\wedge a = 0$. For matrices this fails, because $dx^\mu\wedge dx^\nu$ changes sign when we exchange the indices but $A_\mu A_\nu$ need not. The component of $A\wedge A$ is $A_\mu A_\nu - A_\nu A_\mu = [A_\mu,A_\nu]$. So</p>
+<p>$$F = dA + A\wedge A .$$</p>
+<p><strong>Example.</strong> On the plane take the constant $\mathfrak{so}(3)$-valued form $A = L_1\,dx + L_2\,dy$. Its entries are constant, so $dA = 0$. But</p>
+<p>$$A\wedge A = L_1L_2\,dx\wedge dy + L_2L_1\,dy\wedge dx = [L_1,L_2]\,dx\wedge dy = L_3\,dx\wedge dy .$$</p>
+<p>So $F = L_3\,dx\wedge dy$, which is not zero although $A$ is constant.</p>
+<p><strong>Change of frame.</strong> Suppose the components change by $V' = gV$. Then $\nabla'_\mu(gV) = g\,\nabla_\mu V$, and applying this twice gives $F'_{\mu\nu}\,gV = g\,F_{\mu\nu}V$. Therefore</p>
+<p>$$F' = g\,F\,g^{-1} .$$</p>
+<p>There is no extra term. So $F$ can be zero in one frame only if it is zero in all of them, which is not true of $A$.</p>
+<p><strong>The plane in polar coordinates.</strong> In the Cartesian frame of the plane $A = 0$. In the polar frame $e_r = \partial_r$, $e_\theta = \tfrac1r\partial_\theta$, the frame rotates once as $\theta$ goes from $0$ to $2\pi$, and $A = d\theta\,J$. This is not zero, but $F = 0$. In 4.04 we saw the same thing with Christoffel symbols.</p>
+<p>The next cell defines a function that computes $F$ and applies it to these examples.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=03c7b916">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nf">br</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">X</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">Y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">Y</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">X</span><span class="p">)$</span>
+
+<span class="cm">/* curvature(A, x)[m][n] is the matrix F_mn */</span>
+<span class="nf">curvature</span><span class="p">(</span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">x</span><span class="p">)],</span>
+<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span>
+<span class="w">    </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">A</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">[</span><span class="nv">m</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">A</span><span class="p">[</span><span class="nv">m</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">[</span><span class="nv">k</span><span class="p">])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">br</span><span class="p">(</span><span class="nv">A</span><span class="p">[</span><span class="nv">m</span><span class="p">],</span><span class="w"> </span><span class="nv">A</span><span class="p">[</span><span class="nv">k</span><span class="p">])),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">))$</span>
+
+<span class="nv">L1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">])$</span>
+<span class="nv">L2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">])$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"A = L1 dx + L2 dy       : F_xy = "</span><span class="p">,</span><span class="w"> </span><span class="nf">curvature</span><span class="p">([</span><span class="nv">L1</span><span class="p">,</span><span class="w"> </span><span class="nv">L2</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">])[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">])$</span>
+
+<span class="nv">J</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">])$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"polar frame, A = J dth  : F_r,th = "</span><span class="p">,</span><span class="w"> </span><span class="nf">curvature</span><span class="p">([</span><span class="mi">0</span><span class="o">*</span><span class="nv">J</span><span class="p">,</span><span class="w"> </span><span class="nv">J</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">r</span><span class="p">,</span><span class="w"> </span><span class="nv">th</span><span class="p">])[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">])$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"sphere, A = cos(u) dv J : F_uv = "</span><span class="p">,</span><span class="w"> </span><span class="nf">curvature</span><span class="p">([</span><span class="mi">0</span><span class="o">*</span><span class="nv">J</span><span class="p">,</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">*</span><span class="nv">J</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">])[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">])$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>A = L1 dx + L2 dy       : F_xy =  matrix([0,-1,0],[1,0,0],[0,0,0])
+polar frame, A = J dth  : F_r,th =  matrix([0,0],[0,0])
+sphere, A = cos(u) dv J : F_uv =  matrix([0,sin(u)],[-sin(u),0])</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7fa097be">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="3.-The-curvature-of-a-surface-from-a-frame">3. The curvature of a surface from a frame<a class="anchor-link" href="#3.-The-curvature-of-a-surface-from-a-frame">¶</a></h2><p>For an orthonormal frame, the matrix $F$ has a direct meaning. By 4.04, $R(X,Y)e_j$ is the difference of the two orders of covariant differentiation, so</p>
+<p>$$R(X,Y)\,e_j = F^i_{\;j}(X,Y)\,e_i .$$</p>
+<p>On a surface $F$ is a skew $2\times2$ matrix, and has one independent entry. With $X = e_1$, $Y = e_2$ and $j = 2$ we get $F^1_{\;2}(e_1,e_2) = \langle R(e_1,e_2)e_2, e_1\rangle = K$. Let $\theta^1, \theta^2$ be the 1-forms dual to the frame, so that $\theta^i(e_j) = \delta^i_j$. Then</p>
+<p>$$F^1_{\;2} = K\,\theta^1\wedge\theta^2 .$$</p>
+<p>The form $\theta^1\wedge\theta^2$ is the area element. Skew $2\times2$ matrices commute with each other, so $A\wedge A = 0$ and $F^1_{\;2} = d\omega^1_{\;2}$. On the sphere the cell above gives $F^1_{\;2} = \sin u\,du\wedge dv$, which is the area element, so $K = 1$.</p>
+<p><strong>Finding $\omega$ without Christoffel symbols.</strong> The Levi-Civita connection has a second property, symmetry, which we have not used yet. Write the coordinate vector as $\partial_\nu = \theta^i_\nu\,e_i$, where $\theta^i_\nu = \theta^i(\partial_\nu)$. Then</p>
+<p>$$\nabla_\mu\,\partial_\nu = \bigl(\partial_\mu\theta^i_\nu + \omega^i_{\;j}(\partial_\mu)\,\theta^j_\nu\bigr)\,e_i .$$</p>
+<p>Symmetry says that this is unchanged when we exchange $\mu$ and $\nu$. Subtracting the two orders gives</p>
+<p>$$d\theta^i + \omega^i_{\;j}\wedge\theta^j = 0 .$$</p>
+<p>This is <strong>Cartan's first structure equation</strong>. The equation $F = d\omega + \omega\wedge\omega$ is the second. On a surface, the first structure equation says</p>
+<p>$$d\theta^1 = -\,\omega^1_{\;2}\wedge\theta^2, \qquad d\theta^2 = \omega^1_{\;2}\wedge\theta^1 .$$</p>
+<p>These are two linear equations for the two components of $\omega^1_{\;2}$. So we can find the curvature of a surface in two steps: solve these equations, then differentiate.</p>
+<p><strong>Example.</strong> For the metric $du^2 + f(u)^2dv^2$ we take $\theta^1 = du$ and $\theta^2 = f\,dv$. Then $d\theta^1 = 0$ and $d\theta^2 = f'\,du\wedge dv$. The form $\omega^1_{\;2} = -f'\,dv$ solves both equations. Its derivative is $-f''\,du\wedge dv$, and dividing by $\theta^1\wedge\theta^2 = f\,du\wedge dv$ gives $K = -f''/f$, as in 4.01.</p>
+<p>The next cell does this for four metrics.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=31713f2b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* On a surface a 1-form is the list of its components, and a 2-form is one coefficient */</span>
+<span class="nf">d1</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">)</span><span class="w">    </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">a</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">a</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">[</span><span class="mi">2</span><span class="p">]))$</span>
+<span class="nf">wedge</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">a</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">1</span><span class="p">])$</span>
+
+<span class="cm">/* Solve the first structure equation for omega^1_2, and find K from its derivative */</span>
+<span class="nf">frame_curvature</span><span class="p">(</span><span class="nv">name</span><span class="p">,</span><span class="w"> </span><span class="nv">th1</span><span class="p">,</span><span class="w"> </span><span class="nv">th2</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">w1</span><span class="p">,</span><span class="w"> </span><span class="nv">w2</span><span class="p">,</span><span class="w"> </span><span class="nv">sol</span><span class="p">,</span><span class="w"> </span><span class="nv">om12</span><span class="p">],</span>
+<span class="w">  </span><span class="nv">sol</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="nf">linsolve</span><span class="p">([</span><span class="nf">d1</span><span class="p">(</span><span class="nv">th1</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">wedge</span><span class="p">([</span><span class="nv">w1</span><span class="p">,</span><span class="w"> </span><span class="nv">w2</span><span class="p">],</span><span class="w"> </span><span class="nv">th2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                   </span><span class="nf">d1</span><span class="p">(</span><span class="nv">th2</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">wedge</span><span class="p">([</span><span class="nv">w1</span><span class="p">,</span><span class="w"> </span><span class="nv">w2</span><span class="p">],</span><span class="w"> </span><span class="nv">th1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">w1</span><span class="p">,</span><span class="w"> </span><span class="nv">w2</span><span class="p">]),</span>
+<span class="w">  </span><span class="nv">om12</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">map</span><span class="p">(</span><span class="nv">rhs</span><span class="p">,</span><span class="w"> </span><span class="nv">sol</span><span class="p">)),</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="nv">name</span><span class="p">,</span><span class="w"> </span><span class="s">" omega^1_2 = "</span><span class="p">,</span><span class="w"> </span><span class="nv">om12</span><span class="p">,</span><span class="w"> </span><span class="s">"   K = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">d1</span><span class="p">(</span><span class="nv">om12</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">)</span><span class="o">/</span><span class="nf">wedge</span><span class="p">(</span><span class="nv">th1</span><span class="p">,</span><span class="w"> </span><span class="nv">th2</span><span class="p">))))$</span>
+
+<span class="nf">frame_curvature</span><span class="p">(</span><span class="s">"sphere, radius R    :"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">R</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">R</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)],</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">])$</span>
+<span class="nf">frame_curvature</span><span class="p">(</span><span class="s">"half-plane          :"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="o">/</span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="nv">y</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">])$</span>
+<span class="nf">frame_curvature</span><span class="p">(</span><span class="s">"plane, polar        :"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">r</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">r</span><span class="p">,</span><span class="w"> </span><span class="nv">th</span><span class="p">])$</span>
+<span class="nf">depends</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="p">)$</span>
+<span class="nf">frame_curvature</span><span class="p">(</span><span class="s">"du^2 + f(u)^2 dv^2  :"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">f</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">])$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>sphere, radius R    :  omega^1_2 =  [0,-cos(u)]    K =  1/R^2
+half-plane          :  omega^1_2 =  [-(1/y),0]    K =  -1
+plane, polar        :  omega^1_2 =  [0,-1]    K =  0
+du^2 + f(u)^2 dv^2  :  omega^1_2 =  [0,-'diff(f,u,1)]    K =
+                     -('diff(f,u,2)/f)</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e90631ad">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The first three curvatures agree with the values that we found from Christoffel symbols in 4.04, and the last is the formula of 4.01.</p>
+<h2 id="4.-Principal-bundles">4. Principal bundles<a class="anchor-link" href="#4.-Principal-bundles">¶</a></h2><p>So far we chose one frame at each point. We can avoid the choice by considering all frames at once.</p>
+<p><strong>Example.</strong> An orthonormal frame at a point $p$ of the unit sphere, with $e_1\times e_2 = p$, gives a matrix with columns $e_1, e_2, p$. This matrix is a rotation, and every rotation arises in this way. So the set $P$ of all such frames is $SO(3)$, and the map $\pi : P \to S^2$ that sends a frame to its point is the map $M \mapsto Me_3$ of 5.03. Rotating the frame at $p$ through an angle multiplies the matrix on the right by a rotation about the third axis. This moves us around the set $\pi^{-1}(p)$, which is a circle.</p>
+<p>The circle $\pi^{-1}(p)$ looks like the group $SO(2)$, but no point of it is marked as the identity, since no frame at $p$ is preferred. If we choose one frame, every other is obtained from it by a unique rotation.</p>
+<blockquote>
+<p><strong>Definition.</strong> Let $G$ be a Lie group. A <strong>principal $G$-bundle</strong> over a manifold $M$ is a manifold $P$ with a smooth map $\pi : P \to M$ and a smooth action of $G$ on $P$ on the right, such that every point of $M$ has a neighbourhood $U$ with the following property. There is a diffeomorphism from $\pi^{-1}(U)$ to $U\times G$ that takes $\pi$ to the projection onto $U$, and takes the action of $G$ to multiplication on the right in the second factor.</p>
+</blockquote>
+<p>The set $\pi^{-1}(p)$ is the <strong>fibre</strong> over $p$. The diffeomorphism is a <strong>local trivialisation</strong>. Giving one is the same as giving a smooth choice of a point in each fibre over $U$, namely the point that corresponds to the identity of $G$. For the bundle of frames, a local trivialisation is therefore a frame on $U$.</p>
+<p>The product $M\times G$ is called the <strong>trivial bundle</strong>. The definition says that every principal bundle is trivial over small open sets. It need not be trivial over $M$: we shall prove in 5.06 that the sphere has no frame defined at every point.</p>
+<p>On the overlap of two trivialised sets $U$ and $U'$ the two choices are related by a function $g : U\cap U' \to G$. We call it a <strong>transition function</strong>.</p>
+<p><strong>Connections.</strong> In 4.02 a connection told us how to carry a vector along a curve. Carrying each vector of a frame gives a curve in $P$. So a connection tells us which curves in $P$ count as parallel. Their directions at each point of $P$ are called <strong>horizontal</strong>, and they form a complement to the directions along the fibre.</p>
+<blockquote>
+<p><strong>Definition.</strong> A <strong>connection</strong> on a principal $G$-bundle is a choice, at each point of $P$, of a subspace of the tangent space complementary to the fibre directions. We call these subspaces horizontal. They must vary smoothly, and the action of $G$ must take horizontal subspaces to horizontal subspaces.</p>
+</blockquote>
+<p>In a local trivialisation $U\times G$, a connection is given by a 1-form $A$ on $U$ with values in the Lie algebra $\mathfrak g$: a curve $(\gamma(t), h(t))$ is horizontal when</p>
+<p>$$\dot h = -A(\dot\gamma)\,h .$$</p>
+<p>For frames, the columns of $h$ are the components of the vectors, and this is the equation for parallel transport. If two trivialisations are related by $g$, the calculation of section 1 shows that the forms are related by</p>
+<p>$$A' = g\,A\,g^{-1} - (dg)\,g^{-1} .$$</p>
+<p>In physics $A$ is called a <strong>gauge potential</strong>, and a change of trivialisation is called a <strong>gauge transformation</strong>. The curvature $F = dA + A\wedge A$ is the <strong>field strength</strong>, and it changes by $F' = gFg^{-1}$.</p>
+<h2 id="5.-Two-gauge-groups">5. Two gauge groups<a class="anchor-link" href="#5.-Two-gauge-groups">¶</a></h2><p><strong>The group $U(1)$.</strong> The Lie algebra of $U(1)$ consists of the imaginary numbers. We write $A = -i\,a$, where $a$ is an ordinary real 1-form. A $1\times1$ matrix commutes with everything, so $F = dA = -i\,da$. For $g = e^{i\chi}$ the transformation rule becomes $a' = a + d\chi$.</p>
+<p>Now take coordinates $(t,x,y,z)$, with units in which the speed of light is 1. Let $a = -\Phi\,dt + a_1\,dx + a_2\,dy + a_3\,dz$. The components of $f = da$ include</p>
+<p>$$f_{x t} = -\partial_x\Phi - \partial_t a_1, \qquad f_{xy} = \partial_x a_2 - \partial_y a_1 .$$</p>
+<p>These are the first component of the electric field $E = -\nabla\Phi - \partial_t\mathbf a$ and the third component of the magnetic field $B = \nabla\times\mathbf a$, for the scalar potential $\Phi$ and the vector potential $\mathbf a = (a_1,a_2,a_3)$. So the electromagnetic field is the curvature of a connection with group $U(1)$.</p>
+<p>Since $d^2 = 0$, we have $df = 0$. This single equation contains two of Maxwell's equations,</p>
+<p>$$\nabla\cdot B = 0, \qquad \nabla\times E + \partial_t B = 0 ,$$</p>
+<p>which therefore hold for every choice of potentials. The other two relate the fields to charges and currents. They do not follow from the definition of $f$.</p>
+<p><strong>The group $SU(2)$.</strong> This group is not commutative, so $dF$ need not be zero. The correct statement replaces $\partial_\lambda$ by a covariant derivative of $F$:</p>
+<p>$$\nabla_\lambda F_{\mu\nu} = \partial_\lambda F_{\mu\nu} + [A_\lambda, F_{\mu\nu}] .$$</p>
+<p>This is the definition that makes the product rule $\nabla_\lambda(FV) = (\nabla_\lambda F)V + F\,\nabla_\lambda V$ hold.</p>
+<blockquote>
+<p><strong>Theorem (Bianchi identity).</strong> For every matrix group $G$ and every connection,
+$$\nabla_\lambda F_{\mu\nu} + \nabla_\mu F_{\nu\lambda} + \nabla_\nu F_{\lambda\mu} = 0 .$$</p>
+</blockquote>
+<p><strong>Proof.</strong> We regard $\nabla_\mu$ as an operator on columns $V$. By the definition of curvature, $F_{\mu\nu}$ is the commutator $[\nabla_\mu,\nabla_\nu]$. By the product rule, $\nabla_\lambda F_{\mu\nu}$ is the commutator $[\nabla_\lambda, F_{\mu\nu}] = [\nabla_\lambda,[\nabla_\mu,\nabla_\nu]]$. The statement is then the Jacobi identity for the three operators. $\blacksquare$</p>
+<p>In the notation of forms the identity reads $dF + A\wedge F - F\wedge A = 0$.</p>
+<p>The next cell checks the two Maxwell equations, and then the transformation rule and the Bianchi identity for a connection on $\mathbb R^3$ with group $SU(2)$. The nine components of this connection are arbitrary functions of $x$, $y$ and $z$.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=47a547c3">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* U(1): the fields of arbitrary potentials */</span>
+<span class="nf">depends</span><span class="p">([</span><span class="nv">Phi</span><span class="p">,</span><span class="w"> </span><span class="nv">a1</span><span class="p">,</span><span class="w"> </span><span class="nv">a2</span><span class="p">,</span><span class="w"> </span><span class="nv">a3</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">t</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">])$</span>
+<span class="nf">grad</span><span class="p">(</span><span class="nv">h</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">[</span><span class="nf">diff</span><span class="p">(</span><span class="nv">h</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">),</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">h</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">),</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">h</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">)]$</span>
+<span class="nf">div</span><span class="p">(</span><span class="nv">W</span><span class="p">)</span><span class="w">  </span><span class="o">:=</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">W</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">W</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">y</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">W</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="nv">z</span><span class="p">)$</span>
+<span class="nf">curl</span><span class="p">(</span><span class="nv">W</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">[</span><span class="nf">diff</span><span class="p">(</span><span class="nv">W</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="nv">y</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">W</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">z</span><span class="p">),</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">W</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">z</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">W</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">),</span>
+<span class="w">            </span><span class="nf">diff</span><span class="p">(</span><span class="nv">W</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">W</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">y</span><span class="p">)]$</span>
+<span class="nv">va</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">a1</span><span class="p">,</span><span class="w"> </span><span class="nv">a2</span><span class="p">,</span><span class="w"> </span><span class="nv">a3</span><span class="p">]$</span><span class="w">   </span><span class="nv">Bf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">curl</span><span class="p">(</span><span class="nv">va</span><span class="p">)$</span><span class="w">   </span><span class="nv">Ef</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">-</span><span class="nf">grad</span><span class="p">(</span><span class="nv">Phi</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">va</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"div B = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">div</span><span class="p">(</span><span class="nv">Bf</span><span class="p">)),</span><span class="w"> </span><span class="s">"   curl E + dB/dt = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">curl</span><span class="p">(</span><span class="nv">Ef</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">Bf</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">)))$</span>
+
+<span class="cm">/* SU(2): A_m = sum of co[m][k] E_k, with E_k the basis of su(2) from 5.01 */</span>
+<span class="nv">Eb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="no">%i</span><span class="o">/</span><span class="mi">2</span><span class="p">],[</span><span class="o">-</span><span class="no">%i</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">]),</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">]),</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="o">-</span><span class="no">%i</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="no">%i</span><span class="o">/</span><span class="mi">2</span><span class="p">])]$</span>
+<span class="nv">co</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">concat</span><span class="p">(</span><span class="nv">c</span><span class="p">,</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)$</span>
+<span class="nv">xs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">]$</span>
+<span class="nf">depends</span><span class="p">(</span><span class="nf">flatten</span><span class="p">(</span><span class="nv">co</span><span class="p">),</span><span class="w"> </span><span class="nv">xs</span><span class="p">)$</span>
+<span class="nv">A</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nv">co</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">k</span><span class="p">]</span><span class="o">*</span><span class="nv">Eb</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)$</span>
+<span class="nv">F</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">curvature</span><span class="p">(</span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">)$</span>
+
+<span class="cm">/* A gauge transformation by g = exp(ph E_3) */</span>
+<span class="nf">depends</span><span class="p">(</span><span class="nv">ph</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">)$</span>
+<span class="nv">g</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="nf">exp</span><span class="p">(</span><span class="o">-</span><span class="no">%i</span><span class="o">*</span><span class="nv">ph</span><span class="o">/</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="no">%i</span><span class="o">*</span><span class="nv">ph</span><span class="o">/</span><span class="mi">2</span><span class="p">)])$</span>
+<span class="nv">A1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">g</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">A</span><span class="p">[</span><span class="nv">m</span><span class="p">]</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">invert</span><span class="p">(</span><span class="nv">g</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">[</span><span class="nv">m</span><span class="p">])</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">invert</span><span class="p">(</span><span class="nv">g</span><span class="p">)),</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)$</span>
+<span class="nv">F1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">curvature</span><span class="p">(</span><span class="nv">A1</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">)$</span>
+<span class="nf">zero</span><span class="p">(</span><span class="nv">M</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">is</span><span class="p">(</span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">M</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">zeromatrix</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"F' = g F g^-1 for F_12, F_13, F_23 : "</span><span class="p">,</span>
+<span class="w">      </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">zero</span><span class="p">(</span><span class="nv">F1</span><span class="p">[</span><span class="nv">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="nv">p</span><span class="p">[</span><span class="mi">2</span><span class="p">]]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">g</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">F</span><span class="p">[</span><span class="nv">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="nv">p</span><span class="p">[</span><span class="mi">2</span><span class="p">]]</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">invert</span><span class="p">(</span><span class="nv">g</span><span class="p">)),</span><span class="w"> </span><span class="nv">p</span><span class="p">,</span><span class="w"> </span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]]))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"A' = g A g^-1 for A_1, A_2, A_3    : "</span><span class="p">,</span>
+<span class="w">      </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">zero</span><span class="p">(</span><span class="nv">A1</span><span class="p">[</span><span class="nv">m</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">g</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">A</span><span class="p">[</span><span class="nv">m</span><span class="p">]</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">invert</span><span class="p">(</span><span class="nv">g</span><span class="p">)),</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">))$</span>
+
+<span class="cm">/* The Bianchi sum for the indices 1, 2, 3, with and without the bracket terms */</span>
+<span class="nv">cyc</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]]$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"sum of the covariant derivatives is zero: "</span><span class="p">,</span>
+<span class="w">      </span><span class="nf">zero</span><span class="p">(</span><span class="nf">lsum</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">F</span><span class="p">[</span><span class="nv">p</span><span class="p">[</span><span class="mi">2</span><span class="p">]][</span><span class="nv">p</span><span class="p">[</span><span class="mi">3</span><span class="p">]],</span><span class="w"> </span><span class="nv">xs</span><span class="p">[</span><span class="nv">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">br</span><span class="p">(</span><span class="nv">A</span><span class="p">[</span><span class="nv">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]],</span><span class="w"> </span><span class="nv">F</span><span class="p">[</span><span class="nv">p</span><span class="p">[</span><span class="mi">2</span><span class="p">]][</span><span class="nv">p</span><span class="p">[</span><span class="mi">3</span><span class="p">]]),</span><span class="w"> </span><span class="nv">p</span><span class="p">,</span><span class="w"> </span><span class="nv">cyc</span><span class="p">)))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"sum of the ordinary derivatives is zero:  "</span><span class="p">,</span>
+<span class="w">      </span><span class="nf">zero</span><span class="p">(</span><span class="nf">lsum</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">F</span><span class="p">[</span><span class="nv">p</span><span class="p">[</span><span class="mi">2</span><span class="p">]][</span><span class="nv">p</span><span class="p">[</span><span class="mi">3</span><span class="p">]],</span><span class="w"> </span><span class="nv">xs</span><span class="p">[</span><span class="nv">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]]),</span><span class="w"> </span><span class="nv">p</span><span class="p">,</span><span class="w"> </span><span class="nv">cyc</span><span class="p">)))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>div B =  0    curl E + dB/dt =  [0,0,0]
+F' = g F g^-1 for F_12, F_13, F_23 :  [true,true,true]
+A' = g A g^-1 for A_1, A_2, A_3    :  [false,false,false]
+sum of the covariant derivatives is zero:  true
+sum of the ordinary derivatives is zero:   false</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7b69635a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In three dimensions the indices 1, 2, 3 give the only independent case of the Bianchi identity. The last line shows that the bracket terms are needed when the group is not commutative.</p>
+<p><strong>The same construction for different groups.</strong> The table lists what $A$ and $F$ are in three cases.</p>
 <table>
 <thead>
 <tr>
-<th>$G$</th>
-<th>$P$</th>
+<th>group $G$</th>
+<th>bundle</th>
 <th>$A$</th>
 <th>$F$</th>
 </tr>
@@ -7804,9 +8136,9 @@ a.anchor-link {
 <tbody>
 <tr>
 <td>$SO(n)$</td>
-<td>frame bundle</td>
+<td>orthonormal frames</td>
 <td>Levi-Civita connection</td>
-<td>Riemann tensor</td>
+<td>curvature tensor</td>
 </tr>
 <tr>
 <td>$U(1)$</td>
@@ -7815,520 +8147,32 @@ a.anchor-link {
 <td>electromagnetic field</td>
 </tr>
 <tr>
-<td>$SU(3){\times}SU(2){\times}U(1)$</td>
-<td>—</td>
-<td>gauge fields</td>
-<td>the Standard Model</td>
-</tr>
-</tbody>
-</table>
-<p>For $G = U(1)$ the algebra is abelian, the bracket drops out, and $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$ <strong>is Maxwell's field tensor</strong>, with the Bianchi identity $dF = 0$ being two of Maxwell's four equations. General relativity and electromagnetism are the same construction with different $G$.</p>
-<p>Maxima has no differential forms, so this notebook builds a small toolkit: $\mathfrak g$-valued 1-forms as lists of matrices $[A_1,\dots,A_n]$, and 2-forms as antisymmetric arrays of matrices.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9f1d0b24">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"linearalgebra"</span><span class="p">)$</span>
-<span class="nv">ratprint</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="no">false</span><span class="p">$</span>
-<span class="nf">br</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nv">X</span><span class="o">.</span><span class="nv">Y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">Y</span><span class="o">.</span><span class="nv">X</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="cm">/* ------------------------------------------------------------------</span>
-<span class="cm">   A minimal toolkit for Lie-algebra-valued forms.</span>
-<span class="cm">     a g-valued 1-form  A = A_μ dx^μ   is the list [A_1, ..., A_n]</span>
-<span class="cm">     a g-valued 2-form  F              is the nested list F[μ][ν],</span>
-<span class="cm">                                       antisymmetric, of matrices</span>
-<span class="cm">   ------------------------------------------------------------------ */</span>
-<span class="nf">dA</span><span class="p">(</span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n_</span><span class="p">],</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">xs</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
-<span class="w">    </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">A</span><span class="p">[</span><span class="nv">nu</span><span class="p">],</span><span class="w"> </span><span class="nv">xs</span><span class="p">[</span><span class="nv">mu</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">A</span><span class="p">[</span><span class="nv">mu</span><span class="p">],</span><span class="w"> </span><span class="nv">xs</span><span class="p">[</span><span class="nv">nu</span><span class="p">])</span><span class="w"> </span><span class="p">),</span>
-<span class="w">    </span><span class="nv">nu</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">mu</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="cm">/* the wedge A∧A of a g-valued 1-form with itself, in components */</span>
-<span class="nf">AwA</span><span class="p">(</span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n_</span><span class="p">],</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">xs</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">br</span><span class="p">(</span><span class="nv">A</span><span class="p">[</span><span class="nv">mu</span><span class="p">],</span><span class="w"> </span><span class="nv">A</span><span class="p">[</span><span class="nv">nu</span><span class="p">]),</span><span class="w"> </span><span class="nv">nu</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">mu</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="nf">Fstrength</span><span class="p">(</span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">D_</span><span class="p">,</span><span class="w"> </span><span class="nv">W_</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">D_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">dA</span><span class="p">(</span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">),</span><span class="w"> </span><span class="nv">W_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">AwA</span><span class="p">(</span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">),</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">xs</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">D_</span><span class="p">[</span><span class="nv">mu</span><span class="p">][</span><span class="nv">nu</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">W_</span><span class="p">[</span><span class="nv">mu</span><span class="p">][</span><span class="nv">nu</span><span class="p">]),</span><span class="w"> </span><span class="nv">nu</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">mu</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="cm">/* covariant exterior derivative: D_λ F_μν = ∂_λ F_μν + [A_λ, F_μν] */</span>
-<span class="nf">covD</span><span class="p">(</span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="nv">F</span><span class="p">,</span><span class="w"> </span><span class="nv">lam</span><span class="p">,</span><span class="w"> </span><span class="nv">mu</span><span class="p">,</span><span class="w"> </span><span class="nv">nu</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span>
-<span class="w">  </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">F</span><span class="p">[</span><span class="nv">mu</span><span class="p">][</span><span class="nv">nu</span><span class="p">],</span><span class="w"> </span><span class="nv">xs</span><span class="p">[</span><span class="nv">lam</span><span class="p">])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">br</span><span class="p">(</span><span class="nv">A</span><span class="p">[</span><span class="nv">lam</span><span class="p">],</span><span class="w"> </span><span class="nv">F</span><span class="p">[</span><span class="nv">mu</span><span class="p">][</span><span class="nv">nu</span><span class="p">])</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="cm">/* ------------------------------------------------------------------</span>
-<span class="cm">   G = U(1):  the algebra is iℝ, so all brackets vanish.</span>
-<span class="cm">   ------------------------------------------------------------------ */</span>
-<span class="nv">xs4</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">tt</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">]$</span>
-<span class="nf">depends</span><span class="p">([</span><span class="nv">a0</span><span class="p">,</span><span class="w"> </span><span class="nv">a1</span><span class="p">,</span><span class="w"> </span><span class="nv">a2</span><span class="p">,</span><span class="w"> </span><span class="nv">a3</span><span class="p">],</span><span class="w"> </span><span class="nv">xs4</span><span class="p">)$</span>
-<span class="nv">Au1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="no">%i</span><span class="o">*</span><span class="nv">a0</span><span class="p">,</span><span class="w"> </span><span class="no">%i</span><span class="o">*</span><span class="nv">a1</span><span class="p">,</span><span class="w"> </span><span class="no">%i</span><span class="o">*</span><span class="nv">a2</span><span class="p">,</span><span class="w"> </span><span class="no">%i</span><span class="o">*</span><span class="nv">a3</span><span class="w"> </span><span class="p">]$</span><span class="w">      </span><span class="cm">/* u(1)-valued: 1×1, i.e. scalars */</span>
-<span class="nv">Fu1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
-<span class="w">        </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">Au1</span><span class="p">[</span><span class="nv">nu</span><span class="p">],</span><span class="w"> </span><span class="nv">xs4</span><span class="p">[</span><span class="nv">mu</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">Au1</span><span class="p">[</span><span class="nv">mu</span><span class="p">],</span><span class="w"> </span><span class="nv">xs4</span><span class="p">[</span><span class="nv">nu</span><span class="p">])</span><span class="w"> </span><span class="p">),</span>
-<span class="w">        </span><span class="nv">nu</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="nv">mu</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">"G = U(1).  A = i(a₀,a₁,a₂,a₃) dx^μ, brackets all zero."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   F₀₁ = ∂₀A₁ − ∂₁A₀ = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Fu1</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      i(∂_t a₁ − ∂_x a₀) — up to the i, an electric field component"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   F₁₂ = ∂₁A₂ − ∂₂A₁ = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Fu1</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">3</span><span class="p">])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      i(∂_x a₂ − ∂_y a₁) — a magnetic field component"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   antisymmetry F₀₁ + F₁₀ = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">Fu1</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">Fu1</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">1</span><span class="p">]))$</span>
-
-<span class="cm">/* Bianchi dF = 0 in the abelian case */</span>
-<span class="nv">bad</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">l</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">m</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">n</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">Fu1</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">n</span><span class="p">],</span><span class="w"> </span><span class="nv">xs4</span><span class="p">[</span><span class="nv">l</span><span class="p">])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">Fu1</span><span class="p">[</span><span class="nv">n</span><span class="p">][</span><span class="nv">l</span><span class="p">],</span><span class="w"> </span><span class="nv">xs4</span><span class="p">[</span><span class="nv">m</span><span class="p">])</span>
-<span class="w">            </span><span class="o">+</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">Fu1</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">m</span><span class="p">],</span><span class="w"> </span><span class="nv">xs4</span><span class="p">[</span><span class="nv">n</span><span class="p">])</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">#</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">bad</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">bad</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Bianchi ∂_λF_μν + ∂_μF_νλ + ∂_νF_λμ = 0 over all 64 triples:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      violations = "</span><span class="p">,</span><span class="w"> </span><span class="nv">bad</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   The four independent components of dF = 0 are ∇·B = 0 and"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   ∇×E + ∂B/∂t = 0 — the two SOURCELESS Maxwell equations.  They"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   hold for any A whatsoever, because they are an identity about"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   d², not a law of physics.  The other two, d⋆F = J, are dynamics"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   and need a metric to define ⋆."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>G = U(1).  A = i(a₀,a₁,a₂,a₃) dx^μ, brackets all zero.
-   F₀₁ = ∂₀A₁ − ∂₁A₀ =  %i*'diff(a1,tt,1)-%i*'diff(a0,x,1)
-      i(∂_t a₁ − ∂_x a₀) — up to the i, an electric field component
-   F₁₂ = ∂₁A₂ − ∂₂A₁ =  %i*'diff(a2,x,1)-%i*'diff(a1,y,1)
-      i(∂_x a₂ − ∂_y a₁) — a magnetic field component
-   antisymmetry F₀₁ + F₁₀ =  0
-   Bianchi ∂_λF_μν + ∂_μF_νλ + ∂_νF_λμ = 0 over all 64 triples:
-      violations =  0
-   The four independent components of dF = 0 are ∇·B = 0 and
-   ∇×E + ∂B/∂t = 0 — the two SOURCELESS Maxwell equations.  They
-   hold for any A whatsoever, because they are an identity about
-   d², not a law of physics.  The other two, d⋆F = J, are dynamics
-   and need a metric to define ⋆.</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=34cdecbf">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* ------------------------------------------------------------------</span>
-<span class="cm">   G = SU(2): a genuinely non-abelian gauge field on ℝ³</span>
-<span class="cm">   ------------------------------------------------------------------ */</span>
-<span class="nv">xs3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">]$</span>
-<span class="nv">Eb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="no">%i</span><span class="o">/</span><span class="mi">2</span><span class="p">],[</span><span class="o">-</span><span class="no">%i</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">]),</span>
-<span class="w">       </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">]),</span>
-<span class="w">       </span><span class="nf">matrix</span><span class="p">([</span><span class="o">-</span><span class="no">%i</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="no">%i</span><span class="o">/</span><span class="mi">2</span><span class="p">])</span><span class="w"> </span><span class="p">]$</span>
-
-<span class="cm">/* nine independent component functions a^k_μ(x,y,z) */</span>
-<span class="nv">asym</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">concat</span><span class="p">(</span><span class="nv">aa</span><span class="p">,</span><span class="w"> </span><span class="nv">mu</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nv">mu</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)$</span>
-<span class="nf">apply</span><span class="p">(</span><span class="nv">depends</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nf">flatten</span><span class="p">(</span><span class="nv">asym</span><span class="p">),</span><span class="w"> </span><span class="nv">xs3</span><span class="p">])$</span>
-<span class="nv">Asu</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">asym</span><span class="p">[</span><span class="nv">mu</span><span class="p">][</span><span class="nv">k</span><span class="p">]</span><span class="o">*</span><span class="nv">Eb</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nv">mu</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)$</span>
-
-<span class="nv">Fsu</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">Fstrength</span><span class="p">(</span><span class="nv">Asu</span><span class="p">,</span><span class="w"> </span><span class="nv">xs3</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"SU(2) on ℝ³, A_μ = Σₖ a^k_μ(x,y,z) Eₖ :"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   A₁ = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Asu</span><span class="p">[</span><span class="mi">1</span><span class="p">])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   F₁₂ is anti-Hermitian and traceless (i.e. in su(2)) ? "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">is</span><span class="p">(</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nv">Fsu</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">conjugate</span><span class="p">(</span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Fsu</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">]))</span><span class="w"> </span><span class="p">)</span>
-<span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="nf">zeromatrix</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
-<span class="w">          </span><span class="ow">and</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">mat_trace</span><span class="p">(</span><span class="nv">Fsu</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">]))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   F antisymmetric ?  F₁₂ + F₂₁ = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">Fsu</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">Fsu</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">1</span><span class="p">]))$</span>
-
-<span class="cm">/* --- the non-abelian Bianchi identity --- */</span>
-<span class="nv">bad2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">l</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">m</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">n</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">covD</span><span class="p">(</span><span class="nv">Asu</span><span class="p">,</span><span class="nv">Fsu</span><span class="p">,</span><span class="nv">l</span><span class="p">,</span><span class="nv">m</span><span class="p">,</span><span class="nv">n</span><span class="p">,</span><span class="nv">xs3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">covD</span><span class="p">(</span><span class="nv">Asu</span><span class="p">,</span><span class="nv">Fsu</span><span class="p">,</span><span class="nv">m</span><span class="p">,</span><span class="nv">n</span><span class="p">,</span><span class="nv">l</span><span class="p">,</span><span class="nv">xs3</span><span class="p">)</span>
-<span class="w">            </span><span class="o">+</span><span class="w"> </span><span class="nf">covD</span><span class="p">(</span><span class="nv">Asu</span><span class="p">,</span><span class="nv">Fsu</span><span class="p">,</span><span class="nv">n</span><span class="p">,</span><span class="nv">l</span><span class="p">,</span><span class="nv">m</span><span class="p">,</span><span class="nv">xs3</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">#</span><span class="w"> </span><span class="nf">zeromatrix</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
-<span class="w">    </span><span class="k">then</span><span class="w"> </span><span class="nv">bad2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">bad2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Bianchi  D_λF_μν + D_μF_νλ + D_νF_λμ = 0  over all 27 triples:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      violations = "</span><span class="p">,</span><span class="w"> </span><span class="nv">bad2</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   The ordinary derivative alone does NOT satisfy this — the"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   [A_λ, F_μν] terms are needed.  Check that:"</span><span class="p">)$</span>
-<span class="nv">bad3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">l</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">m</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">n</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">Fsu</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">n</span><span class="p">],</span><span class="nv">xs3</span><span class="p">[</span><span class="nv">l</span><span class="p">])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">Fsu</span><span class="p">[</span><span class="nv">n</span><span class="p">][</span><span class="nv">l</span><span class="p">],</span><span class="nv">xs3</span><span class="p">[</span><span class="nv">m</span><span class="p">])</span>
-<span class="w">            </span><span class="o">+</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">Fsu</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">m</span><span class="p">],</span><span class="nv">xs3</span><span class="p">[</span><span class="nv">n</span><span class="p">])</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">#</span><span class="w"> </span><span class="nf">zeromatrix</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
-<span class="w">    </span><span class="k">then</span><span class="w"> </span><span class="nv">bad3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">bad3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      violations of the NAIVE ∂-only version = "</span><span class="p">,</span><span class="w"> </span><span class="nv">bad3</span><span class="p">,</span><span class="w"> </span><span class="s">" out of 27"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   So the covariant derivative is not decoration.  In the abelian"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   case above the two versions coincide, which is why Maxwell needs"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   no such correction."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>SU(2) on ℝ³, A_μ = Σₖ a^k_μ(x,y,z) Eₖ :
-   A₁ =
-        matrix([-((%i*aa13)/2),-(aa12/2)-(%i*aa11)/2],
-               [aa12/2-(%i*aa11)/2,(%i*aa13)/2])
-   F₁₂ is anti-Hermitian and traceless (i.e. in su(2)) ?  true
-   F antisymmetric ?  F₁₂ + F₂₁ =  matrix([0,0],[0,0])
-   Bianchi  D_λF_μν + D_μF_νλ + D_νF_λμ = 0  over all 27 triples:
-      violations =  0
-   The ordinary derivative alone does NOT satisfy this — the
-   [A_λ, F_μν] terms are needed.  Check that:
-      violations of the NAIVE ∂-only version =  6  out of 27
-   So the covariant derivative is not decoration.  In the abelian
-   case above the two versions coincide, which is why Maxwell needs
-   no such correction.</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6e6a8ce0">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* ------------------------------------------------------------------</span>
-<span class="cm">   Gauge transformations:  A ↦ gAg⁻¹ − (dg)g⁻¹,   F ↦ gFg⁻¹</span>
-<span class="cm">   ------------------------------------------------------------------ */</span>
-<span class="nf">depends</span><span class="p">(</span><span class="nv">ph</span><span class="p">,</span><span class="w"> </span><span class="nv">xs3</span><span class="p">)$</span>
-<span class="nv">gg</span><span class="w">   </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="nf">exp</span><span class="p">(</span><span class="o">-</span><span class="no">%i</span><span class="o">*</span><span class="nv">ph</span><span class="o">/</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="no">%i</span><span class="o">*</span><span class="nv">ph</span><span class="o">/</span><span class="mi">2</span><span class="p">)])$</span><span class="w">   </span><span class="cm">/* = exp(φ E₃) */</span>
-<span class="nv">ggi</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="nf">exp</span><span class="p">(</span><span class="no">%i</span><span class="o">*</span><span class="nv">ph</span><span class="o">/</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="o">-</span><span class="no">%i</span><span class="o">*</span><span class="nv">ph</span><span class="o">/</span><span class="mi">2</span><span class="p">)])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"g = exp(φ E₃) = "</span><span class="p">,</span><span class="w"> </span><span class="nv">gg</span><span class="p">,</span><span class="w"> </span><span class="s">"   g g⁻¹ = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">gg</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">ggi</span><span class="p">))$</span>
-
-<span class="nf">gauge</span><span class="p">(</span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="nv">gg_</span><span class="p">,</span><span class="w"> </span><span class="nv">ggi_</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
-<span class="w">  </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nv">gg_</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">A</span><span class="p">[</span><span class="nv">mu</span><span class="p">]</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">ggi_</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">gg_</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">[</span><span class="nv">mu</span><span class="p">])</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">ggi_</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="nv">mu</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">xs</span><span class="p">))$</span>
-
-<span class="nv">Ap</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">gauge</span><span class="p">(</span><span class="nv">Asu</span><span class="p">,</span><span class="w"> </span><span class="nv">gg</span><span class="p">,</span><span class="w"> </span><span class="nv">ggi</span><span class="p">,</span><span class="w"> </span><span class="nv">xs3</span><span class="p">)$</span>
-<span class="nv">Fp</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">Fstrength</span><span class="p">(</span><span class="nv">Ap</span><span class="p">,</span><span class="w"> </span><span class="nv">xs3</span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   A′₁ still in su(2) ?  A′₁ + A′₁† = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nv">Ap</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">conjugate</span><span class="p">(</span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Ap</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span><span class="w"> </span><span class="p">),</span>
-<span class="w">      </span><span class="s">"   tr = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">mat_trace</span><span class="p">(</span><span class="nv">Ap</span><span class="p">[</span><span class="mi">1</span><span class="p">])))$</span>
-
-<span class="nv">badg</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">m</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">n</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nv">Fp</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">n</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">gg</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">Fsu</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">n</span><span class="p">]</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">ggi</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">#</span><span class="w"> </span><span class="nf">zeromatrix</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
-<span class="w">    </span><span class="k">then</span><span class="w"> </span><span class="nv">badg</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">badg</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   F′_μν − g F_μν g⁻¹  over all 9 components:  violations = "</span><span class="p">,</span><span class="w"> </span><span class="nv">badg</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   F transforms by CONJUGATION: it is a tensor (an ad-valued 2-form)."</span><span class="p">)$</span>
-
-<span class="cm">/* A itself does not */</span>
-<span class="nv">badA</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">m</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nv">Ap</span><span class="p">[</span><span class="nv">m</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">gg</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">Asu</span><span class="p">[</span><span class="nv">m</span><span class="p">]</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">ggi</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">#</span><span class="w"> </span><span class="nf">zeromatrix</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
-<span class="w">    </span><span class="k">then</span><span class="w"> </span><span class="nv">badA</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">badA</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   A′_μ − g A_μ g⁻¹  (i.e. dropping the −(dg)g⁻¹ term): "</span><span class="p">,</span>
-<span class="w">      </span><span class="nv">badA</span><span class="p">,</span><span class="w"> </span><span class="s">" of 3 components differ"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   The extra term is "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="o">-</span><span class="nf">diff</span><span class="p">(</span><span class="nv">gg</span><span class="p">,</span><span class="w"> </span><span class="nv">xs3</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">ggi</span><span class="w"> </span><span class="p">),</span>
-<span class="w">      </span><span class="s">"  for μ = 1."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   A is NOT a tensor.  Exactly the status of Γᵏᵢⱼ in 4.02, and for"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   exactly the same reason: it encodes a choice of trivialisation,"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   there a choice of coordinates."</span><span class="p">)$</span>
-
-<span class="cm">/* --- pure gauge: A = −(dg)g⁻¹ has F = 0 --- */</span>
-<span class="nv">Azero</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="nf">zeromatrix</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="nf">zeromatrix</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="nf">zeromatrix</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">]$</span>
-<span class="nv">Apure</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">gauge</span><span class="p">(</span><span class="nv">Azero</span><span class="p">,</span><span class="w"> </span><span class="nv">gg</span><span class="p">,</span><span class="w"> </span><span class="nv">ggi</span><span class="p">,</span><span class="w"> </span><span class="nv">xs3</span><span class="p">)$</span>
-<span class="nv">Fpure</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">Fstrength</span><span class="p">(</span><span class="nv">Apure</span><span class="p">,</span><span class="w"> </span><span class="nv">xs3</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"PURE GAUGE.  Starting from A = 0 and transforming by g:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   A^pure₁ = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Apure</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="s">"   ≠ 0"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   F^pure  = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">Fpure</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">]),</span><span class="w"> </span><span class="s">", "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">Fpure</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">3</span><span class="p">]),</span>
-<span class="w">      </span><span class="s">", "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">Fpure</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">3</span><span class="p">]))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   A non-zero connection with zero curvature.  This is 4.04's polar-"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   coordinate plane in gauge-theoretic dress: Γ ≠ 0 with R = 0, the"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   connection reporting a choice rather than a geometry."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   On a space with non-trivial π₁ a flat connection can still have"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   non-trivial holonomy — that is the Aharonov–Bohm effect, and 4.02"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   met the Riemannian version of it."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>g = exp(φ E₃) =  matrix([%e^-((%i*ph)/2),0],[0,%e^((%i*ph)/2)])    g g⁻¹ =
-                matrix([1,0],[0,1])
-   A′₁ still in su(2) ?  A′₁ + A′₁† =  matrix([0,0],[0,0])    tr =  0
-   F′_μν − g F_μν g⁻¹  over all 9 components:  violations =  0
-   F transforms by CONJUGATION: it is a tensor (an ad-valued 2-form).
-   A′_μ − g A_μ g⁻¹  (i.e. dropping the −(dg)g⁻¹ term):
-  3  of 3 components differ
-   The extra term is
-                     matrix([(%i*'diff(ph,x,1))/2,0],
-                            [0,-((%i*'diff(ph,x,1))/2)])   for μ = 1.
-   A is NOT a tensor.  Exactly the status of Γᵏᵢⱼ in 4.02, and for
-   exactly the same reason: it encodes a choice of trivialisation,
-   there a choice of coordinates.
-PURE GAUGE.  Starting from A = 0 and transforming by g:
-   A^pure₁ =  matrix([(%i*'diff(ph,x,1))/2,0],[0,-((%i*'diff(ph,x,1))/2)])
-                ≠ 0
-   F^pure  =  matrix([0,0],[0,0]) ,  matrix([0,0],[0,0]) ,
-             matrix([0,0],[0,0])
-   A non-zero connection with zero curvature.  This is 4.04's polar-
-   coordinate plane in gauge-theoretic dress: Γ ≠ 0 with R = 0, the
-   connection reporting a choice rather than a geometry.
-   On a space with non-trivial π₁ a flat connection can still have
-   non-trivial holonomy — that is the Aharonov–Bohm effect, and 4.02
-   met the Riemannian version of it.</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1ecb11b3">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* ------------------------------------------------------------------</span>
-<span class="cm">   The Levi-Civita connection as an SO(2) gauge field on a surface.</span>
-<span class="cm">   Forms in 2 dimensions:  a 1-form is [a₁,a₂] w.r.t. (dx¹,dx²);</span>
-<span class="cm">   a 2-form is the single coefficient of dx¹∧dx².</span>
-<span class="cm">   ------------------------------------------------------------------ */</span>
-<span class="nf">d1</span><span class="p">(</span><span class="nv">al</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">al</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">xs</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">al</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">xs</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">wed</span><span class="p">(</span><span class="nv">al</span><span class="p">,</span><span class="w"> </span><span class="nv">be</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nv">al</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="nv">be</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">al</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="nv">be</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="cm">/* Cartan's first structure equation, solved for the connection 1-form:</span>
-<span class="cm">      dθ¹ = ω¹₂ ∧ θ²,   dθ² = −ω¹₂ ∧ θ¹   (ω²₁ = −ω¹₂ since so(2) is skew)</span>
-<span class="cm">   Two linear equations for the two components of ω. */</span>
-<span class="nf">connform</span><span class="p">(</span><span class="nv">th1</span><span class="p">,</span><span class="w"> </span><span class="nv">th2</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">w1</span><span class="p">,</span><span class="w"> </span><span class="nv">w2</span><span class="p">,</span><span class="w"> </span><span class="nv">sol</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">sol</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">linsolve</span><span class="p">(</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="nf">wed</span><span class="p">([</span><span class="nv">w1</span><span class="p">,</span><span class="nv">w2</span><span class="p">],</span><span class="w"> </span><span class="nv">th2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">d1</span><span class="p">(</span><span class="nv">th1</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">),</span>
-<span class="w">                   </span><span class="o">-</span><span class="nf">wed</span><span class="p">([</span><span class="nv">w1</span><span class="p">,</span><span class="nv">w2</span><span class="p">],</span><span class="w"> </span><span class="nv">th1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">d1</span><span class="p">(</span><span class="nv">th2</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">)</span><span class="w"> </span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">w1</span><span class="p">,</span><span class="w"> </span><span class="nv">w2</span><span class="p">]</span><span class="w"> </span><span class="p">),</span>
-<span class="w">  </span><span class="p">[</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">rhs</span><span class="p">(</span><span class="nv">sol</span><span class="p">[</span><span class="mi">1</span><span class="p">])),</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">rhs</span><span class="p">(</span><span class="nv">sol</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="cm">/* second structure equation: dω¹₂ = −K θ¹∧θ² */</span>
-<span class="nf">curv_from_frame</span><span class="p">(</span><span class="nv">th1</span><span class="p">,</span><span class="w"> </span><span class="nv">th2</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">om</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">om</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">connform</span><span class="p">(</span><span class="nv">th1</span><span class="p">,</span><span class="w"> </span><span class="nv">th2</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">d1</span><span class="p">(</span><span class="nv">om</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nf">wed</span><span class="p">(</span><span class="nv">th1</span><span class="p">,</span><span class="w"> </span><span class="nv">th2</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="nf">frame_report</span><span class="p">(</span><span class="nv">th1</span><span class="p">,</span><span class="w"> </span><span class="nv">th2</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">,</span><span class="w"> </span><span class="nv">label</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">om</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">om</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">connform</span><span class="p">(</span><span class="nv">th1</span><span class="p">,</span><span class="w"> </span><span class="nv">th2</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   "</span><span class="p">,</span><span class="w"> </span><span class="nv">label</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"      θ¹ = "</span><span class="p">,</span><span class="w"> </span><span class="nv">th1</span><span class="p">,</span><span class="w"> </span><span class="s">"   θ² = "</span><span class="p">,</span><span class="w"> </span><span class="nv">th2</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"      ω¹₂ = "</span><span class="p">,</span><span class="w"> </span><span class="nv">om</span><span class="p">,</span><span class="w"> </span><span class="s">"     dω¹₂ = "</span><span class="p">,</span><span class="w"> </span><span class="nf">d1</span><span class="p">(</span><span class="nv">om</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">)),</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"      K = −dω¹₂ / (θ¹∧θ²) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">curv_from_frame</span><span class="p">(</span><span class="nv">th1</span><span class="p">,</span><span class="w"> </span><span class="nv">th2</span><span class="p">,</span><span class="w"> </span><span class="nv">xs</span><span class="p">))</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="nf">assume</span><span class="p">(</span><span class="nv">R0</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="no">%pi</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">rr</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"CARTAN'S STRUCTURE EQUATIONS on surfaces."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"so(2) is 1-dimensional and ABELIAN, so the A∧A term vanishes and"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"the curvature 2-form is simply F = dω — the same situation as"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"electromagnetism, with SO(2) ≅ U(1) in place of the gauge group."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">frame_report</span><span class="p">([</span><span class="nv">R0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">R0</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)],</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">],</span><span class="w"> </span><span class="s">"sphere of radius R₀"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">frame_report</span><span class="p">([</span><span class="mi">1</span><span class="o">/</span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="nv">y</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">],</span><span class="w"> </span><span class="s">"hyperbolic half-plane"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">frame_report</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">rr</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">rr</span><span class="p">,</span><span class="w"> </span><span class="nv">th</span><span class="p">],</span><span class="w"> </span><span class="s">"Euclidean plane, polar coordinates"</span><span class="p">)$</span>
-
-<span class="cm">/* the general surface of revolution */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">depends</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="p">)$</span>
-<span class="nf">frame_report</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">f</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">],</span><span class="w"> </span><span class="s">"surface of revolution, θ² = f(u) dv"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      which is −f''/f, the formula 3.04 derived from the second"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      fundamental form and 4.06 used for Jacobi fields."</span><span class="p">)$</span>
-<span class="nf">remove</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">dependency</span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"Every value agrees with 4.04, which computed them from Christoffel"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"symbols and a four-index Riemann tensor.  Here they come from two"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"structure equations and a 2×2 linear solve — the frame-bundle route"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"is simply less work, and it is the route that generalises to gauge"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"groups other than SO(n)."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"The dictionary:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   ω¹₂        the connection A, an so(2)-valued 1-form"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   dω¹₂       the curvature F = dA (no A∧A: so(2) is abelian)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K          the single independent component of F, since in 2D"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"              both Λ²T*M and so(2) are 1-dimensional"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   frames     the fibre: SO(2) worth of orthonormal frames per point,"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"              with no canonical one — which is the whole reason a"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"              CONNECTION is needed to compare them."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>CARTAN'S STRUCTURE EQUATIONS on surfaces.
-so(2) is 1-dimensional and ABELIAN, so the A∧A term vanishes and
-the curvature 2-form is simply F = dω — the same situation as
-electromagnetism, with SO(2) ≅ U(1) in place of the gauge group.
-    sphere of radius R₀
-      θ¹ =  [R0,0]    θ² =  [0,R0*sin(u)]
-      ω¹₂ =  [0,cos(u)]      dω¹₂ =  -sin(u)
-      K = −dω¹₂ / (θ¹∧θ²) =  1/R0^2
-    hyperbolic half-plane
-      θ¹ =  [1/y,0]    θ² =  [0,1/y]
-      ω¹₂ =  [1/y,0]      dω¹₂ =  1/y^2
-      K = −dω¹₂ / (θ¹∧θ²) =  -1
-    Euclidean plane, polar coordinates
-      θ¹ =  [1,0]    θ² =  [0,rr]
-      ω¹₂ =  [0,1]      dω¹₂ =  0
-      K = −dω¹₂ / (θ¹∧θ²) =  0
-    surface of revolution, θ² = f(u) dv
-      θ¹ =  [1,0]    θ² =  [0,f]
-      ω¹₂ =  [0,'diff(f,u,1)]      dω¹₂ =  'diff(f,u,2)
-      K = −dω¹₂ / (θ¹∧θ²) =  -('diff(f,u,2)/f)
-      which is −f''/f, the formula 3.04 derived from the second
-      fundamental form and 4.06 used for Jacobi fields.
-Every value agrees with 4.04, which computed them from Christoffel
-symbols and a four-index Riemann tensor.  Here they come from two
-structure equations and a 2×2 linear solve — the frame-bundle route
-is simply less work, and it is the route that generalises to gauge
-groups other than SO(n).
-The dictionary:
-   ω¹₂        the connection A, an so(2)-valued 1-form
-   dω¹₂       the curvature F = dA (no A∧A: so(2) is abelian)
-   K          the single independent component of F, since in 2D
-              both Λ²T*M and so(2) are 1-dimensional
-   frames     the fibre: SO(2) worth of orthonormal frames per point,
-              with no canonical one — which is the whole reason a
-              CONNECTION is needed to compare them.</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=08de2f54">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><p>$$F = dA + A\wedge A, \qquad A \mapsto gAg^{-1} - (dg)g^{-1}, \qquad F \mapsto gFg^{-1}$$</p>
-<p><strong>$U(1)$ gives Maxwell for free.</strong> With an abelian algebra the bracket drops out and $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$. The Bianchi identity was checked over all 64 index triples on $\mathbb{R}^{1,3}$: <strong>zero violations</strong>, for a completely arbitrary $A$. Those four independent components are $\nabla\cdot B = 0$ and $\nabla\times E + \partial_tB = 0$ — half of Maxwell's equations, holding as an identity about $d^2$ rather than as a physical law. The other half, $d\star F = J$, is dynamics and needs a metric to define $\star$.</p>
-<p><strong>Non-abelian: the covariant derivative earns its keep.</strong> For a generic $SU(2)$ connection on $\mathbb{R}^3$ with nine independent component functions:</p>
-<table>
-<thead>
-<tr>
-<th>identity</th>
-<th>violations (of 27 triples)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>$D_\lambda F_{\mu\nu} + D_\mu F_{\nu\lambda} + D_\nu F_{\lambda\mu} = 0$</td>
-<td><strong>0</strong></td>
-</tr>
-<tr>
-<td>the naive $\partial$-only version</td>
-<td><strong>6</strong></td>
-</tr>
-</tbody>
-</table>
-<p>The $[A_\lambda, F_{\mu\nu}]$ terms are not decoration. In the abelian case the two versions coincide, which is exactly why Maxwell needs no correction.</p>
-<p><strong>$A$ is not a tensor; $F$ is.</strong> Under $g = \exp(\varphi E_3)$ with $\varphi$ an arbitrary function, $F'_{\mu\nu} - gF_{\mu\nu}g^{-1}$ vanished in all nine components, while $A'_\mu - gA_\mu g^{-1}$ differed in <strong>all three</strong> — by exactly the inhomogeneous term $-(\partial_\mu g)g^{-1}$. This is the status of $\Gamma^k_{ij}$ in 4.02, one level of abstraction up, and for the same reason: $A$ records a choice of trivialisation, $\Gamma$ a choice of coordinates.</p>
-<p><strong>Pure gauge.</strong> Transforming $A = 0$ by $g$ gives a non-zero connection with $F$ identically zero in every component. That is 4.04's polar-coordinate plane in gauge-theoretic dress — $\Gamma \ne 0$ with $R \equiv 0$, the connection reporting a choice rather than a geometry. On a space with non-trivial $\pi_1$ a flat connection can still carry non-trivial holonomy, which is the Aharonov–Bohm effect.</p>
-<p><strong>The Levi-Civita connection is an $SO(2)$ gauge field.</strong> Cartan's structure equations $d\theta^1 = \omega^1_{\;2}\wedge\theta^2$, $d\theta^2 = -\omega^1_{\;2}\wedge\theta^1$, $d\omega^1_{\;2} = -K\,\theta^1\wedge\theta^2$ were solved as a $2\times2$ linear system:</p>
-<table>
-<thead>
-<tr>
-<th>surface</th>
-<th>$\omega^1_{\;2}$</th>
-<th>$K$</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>sphere of radius $R_0$</td>
-<td>$\cos u\,dv$</td>
-<td>$1/R_0^2$</td>
-</tr>
-<tr>
-<td>hyperbolic half-plane</td>
-<td>$dx/y$</td>
-<td>$-1$</td>
-</tr>
-<tr>
-<td>plane in polar coordinates</td>
-<td>$d\theta$</td>
-<td>$0$</td>
-</tr>
-<tr>
-<td>revolution, $\theta^2 = f\,dv$</td>
-<td>$f'\,dv$</td>
-<td>$-f''/f$</td>
-</tr>
-</tbody>
-</table>
-<p>Every value matches 4.04, which reached them through Christoffel symbols and a four-index Riemann tensor. The frame route is two structure equations and a linear solve, and unlike the Christoffel route it generalises to gauge groups other than $SO(n)$.</p>
-<p>Note what makes the surface case easy: $\mathfrak{so}(2)$ is <strong>abelian</strong>, so $A\wedge A = 0$ and $F = d\omega$ exactly — a surface is, gauge-theoretically, an electromagnetism problem.</p>
-<p><strong>One construction, several subjects.</strong></p>
-<table>
-<thead>
-<tr>
-<th>$G$</th>
-<th>$A$</th>
-<th>$F$</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>$SO(n)$</td>
-<td>Levi-Civita connection</td>
-<td>Riemann tensor</td>
-</tr>
-<tr>
-<td>$U(1)$</td>
-<td>electromagnetic potential</td>
-<td>electromagnetic field</td>
-</tr>
-<tr>
 <td>$SU(2)$, $SU(3)$</td>
-<td>Yang–Mills fields</td>
+<td>principal bundle over space-time</td>
+<td>Yang-Mills potentials</td>
 <td>field strengths</td>
 </tr>
 </tbody>
 </table>
-<h2 id="Next">Next<a class="anchor-link" href="#Next">¶</a></h2><p><strong>5.06 — Characteristic Classes</strong> asks what survives when the gauge is forgotten. Invariant polynomials in $F$ — $\operatorname{tr}(F)$, $\operatorname{tr}(F\wedge F)$, $\det(I + F)$ — are gauge-invariant by construction and closed by Bianchi, so they define de Rham classes independent of the connection. Chern–Weil theory turns curvature into topology, and Gauss–Bonnet (3.08) becomes the two-dimensional case of a general theorem.</p>
-<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><ul>
-<li>Kobayashi, S. and Nomizu, K. (1963, 1969) <em>Foundations of Differential Geometry</em>, vols I–II. New York: Wiley. The reference account of principal bundles, connections and holonomy. Volume I Chapter II is where the definitions used here are pinned down.</li>
-<li>Nakahara, M. (2003) <em>Geometry, Topology and Physics</em>. 2nd edn. Bristol: Institute of Physics. Chapters 9–10. Written for physicists, and the clearest place to see the gauge-theory and Riemannian pictures written in the same notation.</li>
-<li>Baez, J.C. and Muniain, J.P. (1994) <em>Gauge Fields, Knots and Gravity</em>. Singapore: World Scientific. Part II builds exactly the $U(1)$-to-$SU(2)$ progression of this notebook, from Maxwell up, with unusual care about what is definition and what is theorem.</li>
-<li>Frankel, T. (2011) <em>The Geometry of Physics: An Introduction</em>. 3rd edn. Cambridge: Cambridge University Press. Chapters 16–18, and the best treatment of Cartan's structure equations at the level used here.</li>
-<li>★ Lee, J.M. (2018) <em>Introduction to Riemannian Manifolds</em>. Cham: Springer. <a href="https://doi.org/10.1007/978-3-319-91755-9">doi:10.1007/978-3-319-91755-9</a>. Chapter 4 problems develop the frame formulation of the Levi-Civita connection as an alternative to the Christoffel computation.</li>
+<p>The theories differ in the equations that they impose on $F$. Einstein's equations (6.02) and Maxwell's equations are not the same condition with a different group.</p>
+<p><strong>Further directions.</strong> The form $A = i\alpha\,d\theta$ on the plane without the origin has $F = 0$, but transport once around the origin multiplies a complex number by $e^{-2\pi i\alpha}$. So a connection with zero curvature can still have holonomy when the space has a hole. In physics this is the Aharonov-Bohm effect.</p>
+<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><ul>
+<li>In an orthonormal frame the Levi-Civita connection is a matrix $\omega$ of 1-forms with values in $\mathfrak{so}(n)$. We derived this from compatibility with the metric.</li>
+<li>When the frame changes by $g$, the connection changes by $A' = gAg^{-1} - (dg)g^{-1}$, and the curvature $F = dA + A\wedge A$ changes by $F' = gFg^{-1}$. We proved both rules.</li>
+<li>On a surface $F^1_{\;2} = d\omega^1_{\;2} = K\,\theta^1\wedge\theta^2$. The structure equations give $\omega^1_{\;2}$ from the frame, and we used them to compute $K$ for four metrics.</li>
+<li>A principal $G$-bundle attaches a copy of $G$, without a preferred identity, to each point of a manifold. The bundle of orthonormal frames of the sphere is $SO(3) \to S^2$.</li>
+<li>For $G = U(1)$ the curvature is the electromagnetic field, and $dF = 0$ gives two of Maxwell's equations.</li>
+<li>For every matrix group the Bianchi identity holds. We proved it from the Jacobi identity, and checked it for a general connection with group $SU(2)$ on $\mathbb R^3$.</li>
 </ul>
-<hr/>
-<p><em>Marked ★ = consulted directly while writing; the rest are standard references given from knowledge, not consulted here. Every code cell was executed. Maxima has no differential forms, so the toolkit in the first cell — $\mathfrak g$-valued 1-forms as lists of matrices, 2-forms as antisymmetric nested lists, and a separate 2-dimensional wedge for the frame computation — is hand-rolled and its correctness is only as good as the identities it reproduces. That is why the Bianchi and gauge-covariance checks are run over every index combination rather than a sample.</em></p>
+<p>In <strong>5.06</strong> we look for expressions in $F$ that do not change with the frame, and find that their integrals are topological invariants.</p>
+<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><p>A star (★) marks a book consulted while writing this notebook.</p>
+<ul>
+<li>Kobayashi, S. and Nomizu, K. (1963, 1969) <em>Foundations of Differential Geometry</em>, volumes I and II. New York: Wiley. Volume I, Chapter II is the standard account of principal bundles, connections and holonomy.</li>
+<li>Nakahara, M. (2003) <em>Geometry, Topology and Physics</em>. 2nd edn. Bristol: Institute of Physics. Chapters 9 and 10 treat bundles and connections in the notation of physics.</li>
+<li>Baez, J.C. and Muniain, J.P. (1994) <em>Gauge Fields, Knots and Gravity</em>. Singapore: World Scientific. Part II goes from Maxwell's equations to general gauge groups.</li>
+<li>Frankel, T. (2011) <em>The Geometry of Physics: An Introduction</em>. 3rd edn. Cambridge: Cambridge University Press. Chapters 16 to 18 cover bundles, connections and Cartan's structure equations.</li>
+<li>★ Lee, J.M. (2018) <em>Introduction to Riemannian Manifolds</em>. Cham: Springer. <a href="https://doi.org/10.1007/978-3-319-91755-9">doi:10.1007/978-3-319-91755-9</a>. The problems of Chapter 4 describe the Levi-Civita connection by frames.</li>
+</ul>
 </div>
 </div>
 </div>

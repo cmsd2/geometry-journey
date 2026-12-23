@@ -7773,90 +7773,112 @@ a.anchor-link {
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8709169a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3092b9ea">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="4.06-%E2%80%94-Jacobi-Fields-and-Comparison">4.06 — Jacobi Fields and Comparison<a class="anchor-link" href="#4.06-%E2%80%94-Jacobi-Fields-and-Comparison">¶</a></h1><p>4.05 produced curvature as an algebraic object. This notebook makes it <em>do</em> something: curvature controls how neighbouring geodesics drift apart, and that single fact propagates into global statements about the shape of the whole space.</p>
-<p><strong>The Jacobi equation.</strong> Take a one-parameter family of geodesics $\gamma_s(t)$ and let $J(t) = \partial_s\gamma_s(t)|_{s=0}$ be the variation field. Differentiating the geodesic equation in $s$ gives</p>
-<p>$$\frac{D^2 J}{dt^2} + R(J,\dot\gamma)\dot\gamma = 0.$$</p>
-<p>In an orthonormal frame parallel along $\gamma$, with $J$ normal to $\dot\gamma$ and $|J| = j(t)$, this collapses in <strong>two dimensions</strong> to</p>
-<p>$$\ddot j + K\,j = 0,$$</p>
-<p>as clean a statement as the subject offers. Curvature is the restoring force on geodesic separation.</p>
+<h1 id="4.06:-Jacobi-Fields-and-Comparison">4.06: Jacobi Fields and Comparison<a class="anchor-link" href="#4.06:-Jacobi-Fields-and-Comparison">¶</a></h1><p>In 4.05 we extracted several curvatures from the curvature tensor. In this notebook we ask what curvature does to geodesics, and what that tells us about the shape of the whole manifold.</p>
+<p>The first question has a simple form. Two geodesics leave the same point in slightly different directions. How fast do they separate? On a sphere they start to separate, then approach each other and meet again. In the plane they never meet again. We shall find a differential equation for the separation in which the only coefficient is the curvature.</p>
+<p>The plan is as follows.</p>
+<ol>
+<li>We measure the separation in three examples and find the equation they share.</li>
+<li>We derive the equation for geodesics on any manifold.</li>
+<li>We study its zeros, which tell us where geodesics from one point can meet again.</li>
+<li>We compare solutions for different curvatures, and work out an example where the curvature changes sign.</li>
+<li>We introduce three ideas about the whole space: its diameter, closed curves in it, and its universal cover.</li>
+<li>We use them to state, and partly prove, two theorems that draw conclusions about the whole space from a bound on its curvature.</li>
+</ol>
+<h2 id="1.-Geodesics-that-leave-one-point">1. Geodesics that leave one point<a class="anchor-link" href="#1.-Geodesics-that-leave-one-point">¶</a></h2><p>In 4.01 we wrote three metrics in geodesic polar form,</p>
+<p>$$ds^2 = dr^2 + f(r)^2\,d\theta^2 ,$$</p>
+<p>where $r$ is the distance from a point $p$ and $\theta$ is the direction in which we leave it. The lines of constant $\theta$ are geodesics. Take two of them, with directions $\theta$ and $\theta + \varepsilon$. At distance $r$ they are joined by an arc of the circle of radius $r$, which has length $\varepsilon f(r)$. So $f$ measures the separation, for a small angle $\varepsilon$.</p>
+<p><strong>Example.</strong> For our three model surfaces the function $f$ is</p>
 <table>
 <thead>
 <tr>
-<th>$K$</th>
-<th>$j$ with $j(0)=0$, $\dot j(0)=1$</th>
-<th>geodesics</th>
+<th>surface</th>
+<th>$f(r)$</th>
+<th>behaviour</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>$K &gt; 0$</td>
-<td>$\tfrac{1}{\sqrt K}\sin(\sqrt K t)$</td>
-<td>converge, and <strong>meet</strong> at $t = \pi/\sqrt K$</td>
+<td>unit sphere, $K = 1$</td>
+<td>$\sin r$</td>
+<td>the geodesics meet again at $r = \pi$</td>
 </tr>
 <tr>
-<td>$K = 0$</td>
-<td>$t$</td>
-<td>separate linearly</td>
+<td>plane, $K = 0$</td>
+<td>$r$</td>
+<td>the separation grows at a constant rate</td>
 </tr>
 <tr>
-<td>$K &lt; 0$</td>
-<td>$\tfrac{1}{\sqrt{-K}}\sinh(\sqrt{-K}t)$</td>
-<td>separate exponentially</td>
+<td>hyperbolic plane, $K = -1$</td>
+<td>$\sinh r$</td>
+<td>the separation grows exponentially</td>
 </tr>
 </tbody>
 </table>
-<p>This is the same equation as <strong>geodesic deviation</strong> in general relativity: a tidal force is the failure of nearby free-fall trajectories to stay parallel.</p>
-<p><strong>Conjugate points.</strong> If a non-trivial Jacobi field vanishes at $t = 0$ and again at $t = t_0$, the points $\gamma(0)$ and $\gamma(t_0)$ are <strong>conjugate</strong>. Two things happen there: the exponential map $\exp_p$ becomes singular, so normal coordinates break down; and $\gamma$ <strong>stops minimising</strong> beyond $t_0$. A geodesic can also stop minimising earlier. The flat torus has no conjugate points, but a long enough geodesic on it is not the shortest path between its ends.</p>
-<p><strong>Comparison theorems.</strong> Curvature <em>bounds</em> are enough to force topology:</p>
-<ul>
-<li><strong>Bonnet–Myers.</strong> If $\mathrm{Ric} \ge (n-1)K g$ with $K &gt; 0$ and $M$ is complete, then $\mathrm{diam}(M) \le \pi/\sqrt{K}$; hence $M$ is compact and $\pi_1(M)$ is finite.</li>
-<li><strong>Cartan–Hadamard.</strong> If $M$ is complete, simply connected and has $K \le 0$ everywhere, then $\exp_p: T_pM \to M$ is a diffeomorphism. There are no conjugate points, and $M$ is diffeomorphic to $\mathbb{R}^n$.</li>
-</ul>
-<p>The second is why hyperbolic space, for all its curvature, is topologically as dull as the plane — and why the interesting hyperbolic <em>manifolds</em> of 6.04 must be quotients.</p>
+<p>The formula $K = -f''/f$ for such a metric says that in each case</p>
+<p>$$f'' + K f = 0, \qquad f(0) = 0, \quad f'(0) = 1 .$$</p>
+<p>This is the equation of a mass on a spring when $K &gt; 0$, with the curvature as the spring constant. The next section shows that an equation of this kind holds along any geodesic on any manifold.</p>
+<h2 id="2.-The-Jacobi-equation">2. The Jacobi equation<a class="anchor-link" href="#2.-The-Jacobi-equation">¶</a></h2><p>Let $\Phi(s,t)$ be a family of geodesics: for each $s$, the curve $t \mapsto \Phi(s,t)$ is a geodesic. Write</p>
+<p>$$T = \frac{\partial\Phi}{\partial t}, \qquad J = \frac{\partial\Phi}{\partial s} .$$</p>
+<p>The field $T$ is the velocity of the geodesics. The field $J$ points from each geodesic towards its neighbours, so $\varepsilon J$ is approximately the displacement from the geodesic $s$ to the geodesic $s + \varepsilon$. We want an equation for $J$ along one geodesic $\gamma$ of the family.</p>
+<p><strong>Step 1.</strong> We have $\nabla_T J = \nabla_J T$, as in the proof of Gauss's lemma in 4.03. In a chart, let $x^k(s,t)$ be the coordinates of $\Phi(s,t)$. The two sides are</p>
+<p>$$\frac{\partial^2x^k}{\partial t\,\partial s} + \Gamma^k_{ij}\,\frac{\partial x^i}{\partial t}\frac{\partial x^j}{\partial s}
+\qquad\text{and}\qquad
+\frac{\partial^2x^k}{\partial s\,\partial t} + \Gamma^k_{ij}\,\frac{\partial x^i}{\partial s}\frac{\partial x^j}{\partial t} ,$$</p>
+<p>and they agree because $\Gamma^k_{ij} = \Gamma^k_{ji}$.</p>
+<p><strong>Step 2.</strong> We differentiate again along $T$, and use the curvature tensor to change the order of the derivatives. For the coordinate directions $s$ and $t$ the bracket term in the definition of $R$ is zero, so 4.04 gives $\nabla_T\nabla_J T = \nabla_J\nabla_T T + R(T,J)T$. Therefore</p>
+<p>$$\nabla_T\nabla_T J = \nabla_T\nabla_J T = \nabla_J\nabla_T T + R(T,J)T .$$</p>
+<p><strong>Step 3.</strong> Every curve of the family is a geodesic, so $\nabla_T T = 0$ for all $s$ and $t$, and the first term on the right vanishes. Since $R(T,J) = -R(J,T)$, along $\gamma$ we obtain</p>
+<p>$$\nabla_{\dot\gamma}\nabla_{\dot\gamma}J + R(J,\dot\gamma)\,\dot\gamma = 0 .$$</p>
+<p>This is the <strong>Jacobi equation</strong>, and a vector field along $\gamma$ that satisfies it is a <strong>Jacobi field</strong>. It is a system of linear differential equations of second order. So a Jacobi field is determined by its value $J(0)$ and its derivative $\nabla_{\dot\gamma}J(0)$, and we may choose both freely.</p>
+<p>The next cell checks the equation for two families: the meridians $u = t$, $v = s$ of the unit sphere, and the vertical lines $x = s$, $y = e^t$ of the hyperbolic half-plane. For each it confirms that the curves are geodesics, prints the length of $J$, and computes the left-hand side of the Jacobi equation.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f84f5599">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fba5cb97">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"numerics"</span><span class="p">)$</span>
-<span class="nf">load</span><span class="p">(</span><span class="s">"linearalgebra"</span><span class="p">)$</span>
+<div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"ax-plots"</span><span class="p">)$</span>
 <span class="nv">ratprint</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="no">false</span><span class="p">$</span>
-<span class="nf">assume</span><span class="p">(</span><span class="nv">R0</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="no">%pi</span><span class="p">)$</span>
+<span class="nf">assume</span><span class="p">(</span><span class="nv">t</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="no">%pi</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="no">%pi</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)$</span>
+<span class="nf">simp_</span><span class="p">(</span><span class="nv">e</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">trigsimp</span><span class="p">(</span><span class="nv">e</span><span class="p">))$</span>
 
-<span class="cm">/* --- The scalar Jacobi equation in 2D:  j'' + K j = 0 --- */</span>
-<span class="nf">jac_sol</span><span class="p">(</span><span class="nv">Kval</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ode2</span><span class="p">(</span><span class="w"> </span><span class="o">'</span><span class="nf">diff</span><span class="p">(</span><span class="nv">j</span><span class="p">,</span><span class="nv">t</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">Kval</span><span class="o">*</span><span class="nv">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"solutions of j'' + K j = 0:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K = 1/R₀² : "</span><span class="p">,</span><span class="w"> </span><span class="nf">jac_sol</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="nv">R0</span><span class="o">^</span><span class="mi">2</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K = 0     : "</span><span class="p">,</span><span class="w"> </span><span class="nf">jac_sol</span><span class="p">(</span><span class="mi">0</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K = −1    : "</span><span class="p">,</span><span class="w"> </span><span class="nf">jac_sol</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))$</span>
+<span class="cm">/* Christoffel symbols G[k][i][j] and curvature components R[l][i][j][k], as in 4.02 and 4.04 */</span>
+<span class="nf">christoffel</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">x</span><span class="p">),</span><span class="w"> </span><span class="nv">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">invert</span><span class="p">(</span><span class="nv">g</span><span class="p">))],</span>
+<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">simp_</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nv">h</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">l</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">j</span><span class="p">][</span><span class="nv">l</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">l</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span>
+<span class="w">    </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">[</span><span class="nv">l</span><span class="p">])),</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">))$</span>
+<span class="nf">curvature_of</span><span class="p">(</span><span class="nv">G</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">x</span><span class="p">)],</span>
+<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">simp_</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span>
+<span class="w">    </span><span class="o">+</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">G</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">G</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">)),</span>
+<span class="w">    </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">))$</span>
 
-<span class="cm">/* the field with j(0)=0, j'(0)=1 — the one that measures the spread of</span>
-<span class="cm">   geodesics fanning out from a single point */</span>
-<span class="nf">fan</span><span class="p">(</span><span class="nv">Kval</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">gen</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">gen</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">jac_sol</span><span class="p">(</span><span class="nv">Kval</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">ic2</span><span class="p">(</span><span class="nv">gen</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">'</span><span class="nf">diff</span><span class="p">(</span><span class="nv">j</span><span class="p">,</span><span class="nv">t</span><span class="p">)</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"with j(0) = 0, j'(0) = 1:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K = 1/R₀² : "</span><span class="p">,</span><span class="w"> </span><span class="nf">fan</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="nv">R0</span><span class="o">^</span><span class="mi">2</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K = 0     : "</span><span class="p">,</span><span class="w"> </span><span class="nf">fan</span><span class="p">(</span><span class="mi">0</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K = −1    : "</span><span class="p">,</span><span class="w"> </span><span class="nf">fan</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"first conjugate point = first positive zero:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K = 1/R₀² : t = πR₀   (the antipode)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K = 0, K &lt; 0 : none — sin becomes t, then sinh, neither of which"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"                  returns to zero."</span><span class="p">)$</span>
+<span class="cm">/* fam lists the coordinates of the family as functions of s and t */</span>
+<span class="nf">check_family</span><span class="p">(</span><span class="nv">name</span><span class="p">,</span><span class="w"> </span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">fam</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">x</span><span class="p">),</span><span class="w"> </span><span class="nv">at</span><span class="p">,</span><span class="w"> </span><span class="nv">G</span><span class="p">,</span><span class="w"> </span><span class="nv">R</span><span class="p">,</span><span class="w"> </span><span class="nv">T</span><span class="p">,</span><span class="w"> </span><span class="nv">J</span><span class="p">,</span><span class="w"> </span><span class="nv">along</span><span class="p">,</span><span class="w"> </span><span class="nv">lhs</span><span class="p">],</span>
+<span class="w">  </span><span class="nv">at</span><span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="nf">map</span><span class="p">(</span><span class="s">"="</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">fam</span><span class="p">),</span>
+<span class="w">  </span><span class="nv">G</span><span class="w">     </span><span class="o">:</span><span class="w"> </span><span class="nf">christoffel</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">),</span><span class="w">   </span><span class="nv">R</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">subst</span><span class="p">(</span><span class="nv">at</span><span class="p">,</span><span class="w"> </span><span class="nf">curvature_of</span><span class="p">(</span><span class="nv">G</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">)),</span><span class="w">   </span><span class="nv">G</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">subst</span><span class="p">(</span><span class="nv">at</span><span class="p">,</span><span class="w"> </span><span class="nv">G</span><span class="p">),</span>
+<span class="w">  </span><span class="nv">T</span><span class="w">     </span><span class="o">:</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">fam</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">),</span><span class="w">        </span><span class="nv">J</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">fam</span><span class="p">,</span><span class="w"> </span><span class="nv">s</span><span class="p">),</span>
+<span class="w">  </span><span class="nv">along</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">lambda</span><span class="p">([</span><span class="nv">V</span><span class="p">],</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">simp_</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">V</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">t</span><span class="p">)</span>
+<span class="w">            </span><span class="o">+</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">]</span><span class="o">*</span><span class="nv">T</span><span class="p">[</span><span class="nv">i</span><span class="p">]</span><span class="o">*</span><span class="nv">V</span><span class="p">[</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">)),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">)),</span>
+<span class="w">  </span><span class="nv">lhs</span><span class="w">   </span><span class="o">:</span><span class="w"> </span><span class="nf">along</span><span class="p">(</span><span class="nf">along</span><span class="p">(</span><span class="nv">J</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span>
+<span class="w">            </span><span class="nv">R</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">]</span><span class="o">*</span><span class="nv">J</span><span class="p">[</span><span class="nv">i</span><span class="p">]</span><span class="o">*</span><span class="nv">T</span><span class="p">[</span><span class="nv">j</span><span class="p">]</span><span class="o">*</span><span class="nv">T</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="nv">name</span><span class="p">),</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   nabla_T T            = "</span><span class="p">,</span><span class="w"> </span><span class="nf">along</span><span class="p">(</span><span class="nv">T</span><span class="p">)),</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   |J|                  = "</span><span class="p">,</span><span class="w"> </span><span class="nf">radcan</span><span class="p">(</span><span class="nf">sqrt</span><span class="p">(</span><span class="nf">simp_</span><span class="p">(</span><span class="nv">J</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">subst</span><span class="p">(</span><span class="nv">at</span><span class="p">,</span><span class="w"> </span><span class="nv">g</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">J</span><span class="p">)))),</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   nabla_T nabla_T J    = "</span><span class="p">,</span><span class="w"> </span><span class="nf">along</span><span class="p">(</span><span class="nf">along</span><span class="p">(</span><span class="nv">J</span><span class="p">))),</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   the same + R(J,T)T   = "</span><span class="p">,</span><span class="w"> </span><span class="nf">simp_</span><span class="p">(</span><span class="nv">lhs</span><span class="p">)))$</span>
+
+<span class="nf">check_family</span><span class="p">(</span><span class="s">"meridians of the unit sphere"</span><span class="p">,</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">]),</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">t</span><span class="p">,</span><span class="w"> </span><span class="nv">s</span><span class="p">])$</span>
+<span class="nf">check_family</span><span class="p">(</span><span class="s">"vertical lines of the half-plane"</span><span class="p">,</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="o">/</span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">]),</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">s</span><span class="p">,</span><span class="w"> </span><span class="no">%e</span><span class="o">^</span><span class="nv">t</span><span class="p">])$</span>
 </pre></div>
 </div>
 </div>
@@ -7869,400 +7891,341 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>solutions of j'' + K j = 0:
-   K = 1/R₀² :  j = %k1*sin(t/R0)+%k2*cos(t/R0)
-   K = 0     :  j = %k2*t+%k1
-   K = −1    :  j = %e^-t*%k2+%e^t*%k1
-with j(0) = 0, j'(0) = 1:
-   K = 1/R₀² :  j = R0*sin(t/R0)
-   K = 0     :  j = t
-   K = −1    :  j = %e^t/2-%e^-t/2
-first conjugate point = first positive zero:
-   K = 1/R₀² : t = πR₀   (the antipode)
-   K = 0, K &lt; 0 : none — sin becomes t, then sinh, neither of which
-                  returns to zero.</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=17b39afd">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- The full vector Jacobi equation, checked on the unit sphere --- */</span>
-<span class="nf">ts</span><span class="p">(</span><span class="nv">e</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">trigsimp</span><span class="p">(</span><span class="nv">e</span><span class="p">))$</span>
-<span class="nf">christoffel_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">ginv</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span><span class="w">  </span><span class="nv">ginv</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">invert</span><span class="p">(</span><span class="nv">g</span><span class="p">)),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
-<span class="w">    </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">ginv</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">l</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">j</span><span class="p">][</span><span class="nv">l</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span>
-<span class="w">                        </span><span class="o">+</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">l</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span>
-<span class="w">                        </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">l</span><span class="p">])</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="w"> </span><span class="p">),</span>
-<span class="w">    </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">riem_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">G</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">G</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">christoffel_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
-<span class="w">    </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span>
-<span class="w">        </span><span class="o">+</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">G</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">G</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">),</span>
-<span class="w">    </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="cm">/* The family: meridians γ_s(t) = (u = t, v = s).  Each is a geodesic, and</span>
-<span class="cm">   J = ∂γ/∂s = ∂_v, so in components J = [0, 1] — constant coefficients,</span>
-<span class="cm">   but NOT a parallel field, because the connection is not trivial. */</span>
-<span class="nv">g1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">])$</span>
-<span class="nv">G1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">christoffel_hand</span><span class="p">(</span><span class="nv">g1</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="nv">v</span><span class="p">])$</span>
-<span class="nv">R1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">riem_hand</span><span class="p">(</span><span class="nv">g1</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="nv">v</span><span class="p">])$</span>
-<span class="nv">Jc</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]$</span><span class="w">                     </span><span class="cm">/* J^u, J^v */</span>
-<span class="nv">Tc</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">]$</span><span class="w">                     </span><span class="cm">/* γ' = ∂_u */</span>
-
-<span class="cm">/* first covariant derivative along γ: (DJ/dt)^k = ∂_t J^k + Γ^k_{im} T^i J^m */</span>
-<span class="nv">DJ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">Jc</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">u</span><span class="p">)</span>
-<span class="w">       </span><span class="o">+</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">G1</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">Tc</span><span class="p">[</span><span class="nv">i</span><span class="p">]</span><span class="o">*</span><span class="nv">Jc</span><span class="p">[</span><span class="nv">m</span><span class="p">],</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)$</span>
-<span class="nv">D2J</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">DJ</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">u</span><span class="p">)</span>
-<span class="w">       </span><span class="o">+</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">G1</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">Tc</span><span class="p">[</span><span class="nv">i</span><span class="p">]</span><span class="o">*</span><span class="nv">DJ</span><span class="p">[</span><span class="nv">m</span><span class="p">],</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)$</span>
-<span class="nv">RJ</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span>
-<span class="w">         </span><span class="nv">R1</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">l</span><span class="p">]</span><span class="o">*</span><span class="nv">Jc</span><span class="p">[</span><span class="nv">i</span><span class="p">]</span><span class="o">*</span><span class="nv">Tc</span><span class="p">[</span><span class="nv">j</span><span class="p">]</span><span class="o">*</span><span class="nv">Tc</span><span class="p">[</span><span class="nv">l</span><span class="p">],</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">"unit sphere, J = ∂v along a meridian:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   DJ/dt   = "</span><span class="p">,</span><span class="w"> </span><span class="nv">DJ</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   D²J/dt² = "</span><span class="p">,</span><span class="w"> </span><span class="nv">D2J</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   R(J,γ')γ' = "</span><span class="p">,</span><span class="w"> </span><span class="nv">RJ</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   D²J/dt² + R(J,γ')γ' = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ts</span><span class="p">(</span><span class="nv">D2J</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">RJ</span><span class="p">),</span><span class="w"> </span><span class="s">"   ✓"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   |J| = √(g(J,J)) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ts</span><span class="p">(</span><span class="nf">sqrt</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nv">g1</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">]</span><span class="o">*</span><span class="nv">Jc</span><span class="p">[</span><span class="nv">i</span><span class="p">]</span><span class="o">*</span><span class="nv">Jc</span><span class="p">[</span><span class="nv">j</span><span class="p">],</span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">))),</span>
-<span class="w">      </span><span class="s">" = sin t, which is the fan solution above with K = 1."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   It vanishes at t = 0 and t = π: the poles are conjugate, and a"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   great-circle arc stops minimising once it passes the antipode."</span><span class="p">)$</span>
-
-<span class="cm">/* --- Surfaces of revolution: f is itself a Jacobi field --- */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"SURFACE OF REVOLUTION, g = du² + f(u)² dv², K = −f''/f."</span><span class="p">)$</span>
-<span class="nf">depends</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Jacobi equation applied to j = f :  f'' + K f = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="nv">u</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="nf">diff</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="nv">u</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="nv">f</span><span class="p">)</span><span class="o">*</span><span class="nv">f</span><span class="w"> </span><span class="p">))$</span>
-<span class="nf">remove</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">dependency</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   So f is always a Jacobi field along the meridians — it is the"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   variation field of the family of meridians themselves."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   sphere      f = sin u  : zeros at 0, π      → conjugate points"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   plane       f = r      : zero at 0 only     → none"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   hyperbolic  f = sinh u : zero at 0 only     → none"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   The presence of conjugate points is legible directly from f."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>unit sphere, J = ∂v along a meridian:
-   DJ/dt   =  [0,cos(u)/sin(u)]
-   D²J/dt² =  [0,-1]
-   R(J,γ')γ' =  [0,1]
-   D²J/dt² + R(J,γ')γ' =  [0,0]    ✓
-   |J| = √(g(J,J)) =  sin(u)
-                      = sin t, which is the fan solution above with K = 1.
-   It vanishes at t = 0 and t = π: the poles are conjugate, and a
-   great-circle arc stops minimising once it passes the antipode.
-SURFACE OF REVOLUTION, g = du² + f(u)² dv², K = −f''/f.
-   Jacobi equation applied to j = f :  f'' + K f =  0
-   So f is always a Jacobi field along the meridians — it is the
-   variation field of the family of meridians themselves.
-   sphere      f = sin u  : zeros at 0, π      → conjugate points
-   plane       f = r      : zero at 0 only     → none
-   hyperbolic  f = sinh u : zero at 0 only     → none
-   The presence of conjugate points is legible directly from f.</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=61bffac0">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Non-constant curvature: the torus of revolution --- */</span>
-<span class="cm">/* Tube radius 1, centre radius 2.  With u the arclength along a meridian,</span>
-<span class="cm">   g = du² + f(u)² dv²,  f(u) = 2 + cos u,  and</span>
-<span class="cm">   K(u) = −f''/f = cos u / (2 + cos u),</span>
-<span class="cm">   which is positive on the outer half and negative on the inner half. */</span>
-<span class="nf">load</span><span class="p">(</span><span class="nv">dynamics</span><span class="p">)$</span>
-<span class="nf">ftor</span><span class="p">(</span><span class="nv">uu</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">uu</span><span class="p">)$</span>
-<span class="nf">Ktor</span><span class="p">(</span><span class="nv">uu</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">uu</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">uu</span><span class="p">))$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">"torus of revolution (tube 1, centre 2), K along a meridian:"</span><span class="p">)$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">uu</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="no">%pi</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="no">%pi</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="o">*</span><span class="no">%pi</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="no">%pi</span><span class="p">]</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   u = "</span><span class="p">,</span><span class="w"> </span><span class="nv">uu</span><span class="p">,</span><span class="w"> </span><span class="s">"   K = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">Ktor</span><span class="p">(</span><span class="nv">uu</span><span class="p">)),</span>
-<span class="w">        </span><span class="s">" ≈ "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="nf">Ktor</span><span class="p">(</span><span class="nv">uu</span><span class="p">)))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K_max = 1/3 at the outer equator, K_min = −1 at the inner one."</span><span class="p">)$</span>
-
-<span class="cm">/* Integrate the fan Jacobi field j'' + K j = 0, j(0)=0, j'(0)=1,</span>
-<span class="cm">   starting at the outer equator where curvature is most positive. */</span>
-<span class="nv">sol</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">rk</span><span class="p">([</span><span class="nv">w</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="nf">Ktor</span><span class="p">(</span><span class="nv">uv</span><span class="p">)</span><span class="o">*</span><span class="nv">jv</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">jv</span><span class="p">,</span><span class="w"> </span><span class="nv">w</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">uv</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="p">,</span><span class="w"> </span><span class="mf">0.005</span><span class="p">])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"fan Jacobi field from the outer equator:"</span><span class="p">)$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">target</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mf">6.28</span><span class="p">]</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">row</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">row</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">first</span><span class="p">(</span><span class="nf">sublist</span><span class="p">(</span><span class="nv">sol</span><span class="p">,</span><span class="w"> </span><span class="nf">lambda</span><span class="p">([</span><span class="nv">p</span><span class="p">],</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="nv">target</span><span class="p">))),</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   u = "</span><span class="p">,</span><span class="w"> </span><span class="nv">target</span><span class="p">,</span><span class="w"> </span><span class="s">"   j = "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="nv">row</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span><span class="w"> </span><span class="p">)$</span>
-<span class="nv">jmin</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">lreduce</span><span class="p">(</span><span class="nv">min</span><span class="p">,</span><span class="w"> </span><span class="nf">map</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">p</span><span class="p">],</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span><span class="w"> </span><span class="nf">sublist</span><span class="p">(</span><span class="nv">sol</span><span class="p">,</span><span class="w"> </span><span class="nf">lambda</span><span class="p">([</span><span class="nv">p</span><span class="p">],</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.5</span><span class="p">))))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   minimum of j over u ∈ (0.5, 2π] : "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="nv">jmin</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   j never returns to zero: NO conjugate point along the meridian."</span><span class="p">)$</span>
-
-<span class="cm">/* Why: reduction of order.  f is one Jacobi field (cell above), so the</span>
-<span class="cm">   independent one is  j = 3 f(u) ∫₀^u dt/f(t)², manifestly positive. */</span>
-<span class="nv">Ires</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">quad_qags</span><span class="p">(</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="nf">ftor</span><span class="p">(</span><span class="nv">s</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nv">s</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   closed form  j(u) = 3 f(u) ∫₀^u dt/f(t)²  (reduction of order):"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   ∫₀^{2π} dt/f² = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Ires</span><span class="p">[</span><span class="mi">1</span><span class="p">])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   j(2π) = 3·f(2π)·that = "</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="o">*</span><span class="nf">ftor</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="p">)</span><span class="o">*</span><span class="nv">Ires</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-<span class="w">      </span><span class="s">"   vs numeric "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="nf">last</span><span class="p">(</span><span class="nv">sol</span><span class="p">)[</span><span class="mi">2</span><span class="p">]))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   f &gt; 0 and the integral is strictly increasing, so j &gt; 0 for u &gt; 0."</span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"STURM COMPARISON.  K ≤ 1/3 everywhere, so no conjugate point can"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"occur before that of the sphere with K = 1/3, namely"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   π/√K = "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="no">%pi</span><span class="o">/</span><span class="nf">sqrt</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">3</span><span class="p">)),</span><span class="w"> </span><span class="s">" = π√3."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"The meridian is a closed geodesic of length 2π = "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="p">),</span>
-<span class="w">      </span><span class="s">", which is LONGER"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"than that bound — so comparison alone leaves room for a conjugate"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"point somewhere in (π√3, 2π].  None appears.  The negative curvature"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"on the inner half defocuses the geodesics enough that they never"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"meet at all: a patch of positive curvature is not sufficient, and"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"the comparison bound is only a lower bound, not a prediction."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>torus of revolution (tube 1, centre 2), K along a meridian:
-   u =  0    K =  1/3  ≈  0.3333333333333333
-   u =  %pi/4    K =  sqrt(2)/(sqrt(2)+4)  ≈  0.2612038749637414
-   u =  %pi/2    K =  0  ≈  0.0
-   u =  (3*%pi)/4    K =  sqrt(2)/(sqrt(2)-4)  ≈  -0.5469181606780271
-   u =  %pi    K =  -1  ≈  -1.0
-   K_max = 1/3 at the outer equator, K_min = −1 at the inner one.
-fan Jacobi field from the outer equator:
-   u =  1    j =  0.9509551106639175
-   u =  2    j =  1.7694801534787443
-   u =  3    j =  3.2377116992043327
-   u =  4    j =  7.724883677121417
-   u =  5    j =  15.37987242414313
-   u =  6    j =  21.19468447348524
-   u =  6.28    j =  21.762370259120406
-   minimum of j over u ∈ (0.5, 2π] :  0.49805820989446614
-   j never returns to zero: NO conjugate point along the meridian.
-   closed form  j(u) = 3 f(u) ∫₀^u dt/f(t)²  (reduction of order):
-   ∫₀^{2π} dt/f² =  2.4183991523122907
-   j(2π) = 3·f(2π)·that =  21.765592370810616    vs numeric
-                          21.765592370749715
-   f &gt; 0 and the integral is strictly increasing, so j &gt; 0 for u &gt; 0.
-STURM COMPARISON.  K ≤ 1/3 everywhere, so no conjugate point can
-occur before that of the sphere with K = 1/3, namely
-   π/√K =  5.441398092702653  = π√3.
-The meridian is a closed geodesic of length 2π =
-  6.283185307179586 , which is LONGER
-than that bound — so comparison alone leaves room for a conjugate
-point somewhere in (π√3, 2π].  None appears.  The negative curvature
-on the inner half defocuses the geodesics enough that they never
-meet at all: a patch of positive curvature is not sufficient, and
-the comparison bound is only a lower bound, not a prediction.</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=53e9c7fa">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Geodesic polar coordinates and the three model behaviours --- */</span>
-<span class="cm">/* g = dρ² + s_K(ρ)² dθ².  s_K is the fan Jacobi field, and it is also the</span>
-<span class="cm">   Jacobian factor of exp_p — so exp is singular exactly where s_K = 0. */</span>
-<span class="nf">sK</span><span class="p">(</span><span class="nv">Kv</span><span class="p">,</span><span class="w"> </span><span class="nv">rho</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nv">Kv</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nf">sqrt</span><span class="p">(</span><span class="nv">Kv</span><span class="p">)</span><span class="o">*</span><span class="nv">rho</span><span class="p">)</span><span class="o">/</span><span class="nf">sqrt</span><span class="p">(</span><span class="nv">Kv</span><span class="p">)</span>
-<span class="w">               </span><span class="k">elseif</span><span class="w"> </span><span class="nv">Kv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">rho</span>
-<span class="w">               </span><span class="k">else</span><span class="w"> </span><span class="nf">sinh</span><span class="p">(</span><span class="nf">sqrt</span><span class="p">(</span><span class="o">-</span><span class="nv">Kv</span><span class="p">)</span><span class="o">*</span><span class="nv">rho</span><span class="p">)</span><span class="o">/</span><span class="nf">sqrt</span><span class="p">(</span><span class="o">-</span><span class="nv">Kv</span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">"     ρ        s_1(ρ)      s_0(ρ)      s_-1(ρ)"</span><span class="p">)$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">rr</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">,</span><span class="w"> </span><span class="mf">3.141592653589793</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0</span><span class="p">]</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   "</span><span class="p">,</span><span class="w"> </span><span class="nv">rr</span><span class="p">,</span><span class="w"> </span><span class="s">"   "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="nf">sK</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="nv">rr</span><span class="p">)),</span><span class="w"> </span><span class="s">"   "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="nf">sK</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="nv">rr</span><span class="p">)),</span>
-<span class="w">        </span><span class="s">"   "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="nf">sK</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="nv">rr</span><span class="p">)))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"s_1 hits zero at ρ = π: exp_p is singular there, the whole sphere of"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"directions is focused onto the antipode, and geodesics stop minimising."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"s_0 and s_-1 never return to zero: exp_p is a diffeomorphism onto its"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"image for all ρ.  That is CARTAN–HADAMARD in its simplest instance —"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"complete + simply connected + K ≤ 0 ⟹ M ≅ ℝⁿ."</span><span class="p">)$</span>
-
-<span class="cm">/* Areas of geodesic discs — Bishop–Gromov in dimension 2 */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"area of a geodesic disc of radius ρ (2π ∫₀^ρ s_K):"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"     ρ       K = 1        K = 0        K = -1"</span><span class="p">)$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">rr</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">]</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   "</span><span class="p">,</span><span class="w"> </span><span class="nv">rr</span><span class="p">,</span><span class="w"> </span><span class="s">"   "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="nf">cos</span><span class="p">(</span><span class="nv">rr</span><span class="p">))),</span><span class="w"> </span><span class="s">"   "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="no">%pi</span><span class="o">*</span><span class="nv">rr</span><span class="o">^</span><span class="mi">2</span><span class="p">),</span>
-<span class="w">        </span><span class="s">"   "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="o">*</span><span class="p">(</span><span class="nf">cosh</span><span class="p">(</span><span class="nv">rr</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">)))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   ordered K=1 &lt; K=0 &lt; K=-1 at every radius, as Bishop–Gromov requires."</span><span class="p">)$</span>
-
-<span class="cm">/* --- Bonnet–Myers, with numbers --- */</span>
-<span class="cm">/* The diameter of S²(R₀) is πR₀ — the pole-to-pole distance, half a great</span>
-<span class="cm">   circle — not the circumference 2πR₀. */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"BONNET–MYERS:  Ric ≥ (n−1)K g,  K &gt; 0  ⟹  diam ≤ π/√K."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   space          Ric bound K      π/√K            diam"</span><span class="p">)$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">R0v</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   S²(R₀="</span><span class="p">,</span><span class="w"> </span><span class="nv">R0v</span><span class="p">,</span><span class="w"> </span><span class="s">")        "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="nv">R0v</span><span class="o">^</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="s">"     "</span><span class="p">,</span>
-<span class="w">        </span><span class="nf">float</span><span class="p">(</span><span class="no">%pi</span><span class="o">/</span><span class="nf">sqrt</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="nv">R0v</span><span class="o">^</span><span class="mi">2</span><span class="p">)),</span><span class="w"> </span><span class="s">"     "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="no">%pi</span><span class="o">*</span><span class="nv">R0v</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   equality in every row: the round sphere is the extremal case,"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   which is what makes the theorem sharp."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   ℝP² = S²(1)/± :  K = 1, bound π = "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="no">%pi</span><span class="p">),</span>
-<span class="w">      </span><span class="s">", diam = π/2 = "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="no">%pi</span><span class="o">/</span><span class="mi">2</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      strictly inside the bound; π₁ = ℤ/2, finite ✓"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   flat torus :  Ric = 0, so Ric ≥ (n−1)K g fails for every K &gt; 0."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      No bound applies — and indeed π₁ = ℤ² is infinite, even though"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      the torus is compact.  Ric ≥ 0 is not enough; the theorem needs"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      a strictly positive lower bound, and the flat torus is exactly"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      the example that shows why."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>     ρ        s_1(ρ)      s_0(ρ)      s_-1(ρ)
-    0.5     0.479425538604203     0.5     0.5210953054937474
-    1.0     0.8414709848078965     1.0     1.1752011936438014
-    2.0     0.9092974268256817     2.0     3.6268604078470186
-    3.0     0.1411200080598672     3.0     10.017874927409903
-    3.141592653589793     1.2246467991473532e-16     3.141592653589793
-   11.548739357257746
-    4.0     -0.7568024953079283     4.0     27.289917197127753
-s_1 hits zero at ρ = π: exp_p is singular there, the whole sphere of
-directions is focused onto the antipode, and geodesics stop minimising.
-s_0 and s_-1 never return to zero: exp_p is a diffeomorphism onto its
-image for all ρ.  That is CARTAN–HADAMARD in its simplest instance —
-complete + simply connected + K ≤ 0 ⟹ M ≅ ℝⁿ.
-area of a geodesic disc of radius ρ (2π ∫₀^ρ s_K):
-     ρ       K = 1        K = 0        K = -1
-    0.5     0.7691714484729762     0.7853981633974483     0.8018975893993443
-    1.0     2.88836579751364     3.141592653589793     3.412276265284902
-    2.0     8.897912996201855     12.566370614359172     17.355387381771436
-    3.0     12.503491616037541     28.274333882308138     56.97380062234158
-   ordered K=1 &lt; K=0 &lt; K=-1 at every radius, as Bishop–Gromov requires.
-BONNET–MYERS:  Ric ≥ (n−1)K g,  K &gt; 0  ⟹  diam ≤ π/√K.
-   space          Ric bound K      π/√K            diam
-   S²(R₀= 1 )         1.0       3.141592653589793       3.141592653589793
-   S²(R₀= 2 )         0.25       6.283185307179586       6.283185307179586
-   S²(R₀= 3 )         0.1111111111111111       9.42477796076938
-         9.42477796076938
-   equality in every row: the round sphere is the extremal case,
-   which is what makes the theorem sharp.
-   ℝP² = S²(1)/± :  K = 1, bound π =  3.141592653589793 , diam = π/2 =
-                                     1.5707963267948966
-      strictly inside the bound; π₁ = ℤ/2, finite ✓
-   flat torus :  Ric = 0, so Ric ≥ (n−1)K g fails for every K &gt; 0.
-      No bound applies — and indeed π₁ = ℤ² is infinite, even though
-      the torus is compact.  Ric ≥ 0 is not enough; the theorem needs
-      a strictly positive lower bound, and the flat torus is exactly
-      the example that shows why.</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=995fa396">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="nf">plot2d</span><span class="p">([</span><span class="nf">sin</span><span class="p">(</span><span class="nv">rho</span><span class="p">),</span><span class="w"> </span><span class="nv">rho</span><span class="p">,</span><span class="w"> </span><span class="nf">sinh</span><span class="p">(</span><span class="nv">rho</span><span class="p">)],</span><span class="w"> </span><span class="p">[</span><span class="nv">rho</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">],</span>
-<span class="w">  </span><span class="p">[</span><span class="nv">legend</span><span class="p">,</span><span class="w"> </span><span class="s">"K = 1  (vanishes at π)"</span><span class="p">,</span><span class="w"> </span><span class="s">"K = 0"</span><span class="p">,</span><span class="w"> </span><span class="s">"K = -1"</span><span class="p">],</span>
-<span class="w">  </span><span class="p">[</span><span class="nv">xlabel</span><span class="p">,</span><span class="w"> </span><span class="s">"ρ  (distance along the geodesic)"</span><span class="p">],</span>
-<span class="w">  </span><span class="p">[</span><span class="nv">ylabel</span><span class="p">,</span><span class="w"> </span><span class="s">"j(ρ)  — separation of neighbouring geodesics"</span><span class="p">],</span>
-<span class="w">  </span><span class="p">[</span><span class="nv">title</span><span class="p">,</span><span class="w"> </span><span class="s">"Jacobi fields in constant curvature"</span><span class="p">],</span>
-<span class="w">  </span><span class="p">[</span><span class="nv">style</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">lines</span><span class="p">,</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">lines</span><span class="p">,</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">lines</span><span class="p">,</span><span class="mi">2</span><span class="p">]])$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>plot2d: some values will be clipped.</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedSVG jp-OutputArea-output" data-mime-type="image/svg+xml" tabindex="0">
-<img alt="No description has been provided for this image" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiICBzdGFuZGFsb25lPSJubyI/Pgo8c3ZnIAogd2lkdGg9IjYwMCIgaGVpZ2h0PSI0ODAiCiB2aWV3Qm94PSIwIDAgNjAwIDQ4MCIKIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIgo+Cgo8dGl0bGU+R251cGxvdDwvdGl0bGU+CjxkZXNjPlByb2R1Y2VkIGJ5IEdOVVBMT1QgNi4wIHBhdGNobGV2ZWwgNCA8L2Rlc2M+Cgo8ZyBpZD0iZ251cGxvdF9jYW52YXMiPgoKPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0ODAiIGZpbGw9Im5vbmUiLz4KPGRlZnM+CgoJPGNpcmNsZSBpZD0nZ3BEb3QnIHI9JzAuNScgc3Ryb2tlLXdpZHRoPScwLjUnIHN0cm9rZT0nY3VycmVudENvbG9yJy8+Cgk8cGF0aCBpZD0nZ3BQdDAnIHN0cm9rZS13aWR0aD0nMC4yMjInIHN0cm9rZT0nY3VycmVudENvbG9yJyBkPSdNLTEsMCBoMiBNMCwtMSB2MicvPgoJPHBhdGggaWQ9J2dwUHQxJyBzdHJva2Utd2lkdGg9JzAuMjIyJyBzdHJva2U9J2N1cnJlbnRDb2xvcicgZD0nTS0xLC0xIEwxLDEgTTEsLTEgTC0xLDEnLz4KCTxwYXRoIGlkPSdncFB0Micgc3Ryb2tlLXdpZHRoPScwLjIyMicgc3Ryb2tlPSdjdXJyZW50Q29sb3InIGQ9J00tMSwwIEwxLDAgTTAsLTEgTDAsMSBNLTEsLTEgTDEsMSBNLTEsMSBMMSwtMScvPgoJPHJlY3QgaWQ9J2dwUHQzJyBzdHJva2Utd2lkdGg9JzAuMjIyJyBzdHJva2U9J2N1cnJlbnRDb2xvcicgeD0nLTEnIHk9Jy0xJyB3aWR0aD0nMicgaGVpZ2h0PScyJy8+Cgk8cmVjdCBpZD0nZ3BQdDQnIHN0cm9rZS13aWR0aD0nMC4yMjInIHN0cm9rZT0nY3VycmVudENvbG9yJyBmaWxsPSdjdXJyZW50Q29sb3InIHg9Jy0xJyB5PSctMScgd2lkdGg9JzInIGhlaWdodD0nMicvPgoJPGNpcmNsZSBpZD0nZ3BQdDUnIHN0cm9rZS13aWR0aD0nMC4yMjInIHN0cm9rZT0nY3VycmVudENvbG9yJyBjeD0nMCcgY3k9JzAnIHI9JzEnLz4KCTx1c2UgeGxpbms6aHJlZj0nI2dwUHQ1JyBpZD0nZ3BQdDYnIGZpbGw9J2N1cnJlbnRDb2xvcicgc3Ryb2tlPSdub25lJy8+Cgk8cGF0aCBpZD0nZ3BQdDcnIHN0cm9rZS13aWR0aD0nMC4yMjInIHN0cm9rZT0nY3VycmVudENvbG9yJyBkPSdNMCwtMS4zMyBMLTEuMzMsMC42NyBMMS4zMywwLjY3IHonLz4KCTx1c2UgeGxpbms6aHJlZj0nI2dwUHQ3JyBpZD0nZ3BQdDgnIGZpbGw9J2N1cnJlbnRDb2xvcicgc3Ryb2tlPSdub25lJy8+Cgk8dXNlIHhsaW5rOmhyZWY9JyNncFB0NycgaWQ9J2dwUHQ5JyBzdHJva2U9J2N1cnJlbnRDb2xvcicgdHJhbnNmb3JtPSdyb3RhdGUoMTgwKScvPgoJPHVzZSB4bGluazpocmVmPScjZ3BQdDknIGlkPSdncFB0MTAnIGZpbGw9J2N1cnJlbnRDb2xvcicgc3Ryb2tlPSdub25lJy8+Cgk8dXNlIHhsaW5rOmhyZWY9JyNncFB0MycgaWQ9J2dwUHQxMScgc3Ryb2tlPSdjdXJyZW50Q29sb3InIHRyYW5zZm9ybT0ncm90YXRlKDQ1KScvPgoJPHVzZSB4bGluazpocmVmPScjZ3BQdDExJyBpZD0nZ3BQdDEyJyBmaWxsPSdjdXJyZW50Q29sb3InIHN0cm9rZT0nbm9uZScvPgoJPHBhdGggaWQ9J2dwUHQxMycgc3Ryb2tlLXdpZHRoPScwLjIyMicgc3Ryb2tlPSdjdXJyZW50Q29sb3InIGQ9J00wLDEuMzMwIEwxLjI2NSwwLjQxMSBMMC43ODIsLTEuMDY3IEwtMC43ODIsLTEuMDc2IEwtMS4yNjUsMC40MTEgeicvPgoJPHVzZSB4bGluazpocmVmPScjZ3BQdDEzJyBpZD0nZ3BQdDE0JyBmaWxsPSdjdXJyZW50Q29sb3InIHN0cm9rZT0nbm9uZScvPgoJPGZpbHRlciBpZD0ndGV4dGJveCcgZmlsdGVyVW5pdHM9J29iamVjdEJvdW5kaW5nQm94JyB4PScwJyB5PScwJyBoZWlnaHQ9JzEnIHdpZHRoPScxJz4KCSAgPGZlRmxvb2QgZmxvb2QtY29sb3I9J3doaXRlJyBmbG9vZC1vcGFjaXR5PScxJyByZXN1bHQ9J2JnbmQnLz4KCSAgPGZlQ29tcG9zaXRlIGluPSdTb3VyY2VHcmFwaGljJyBpbjI9J2JnbmQnIG9wZXJhdG9yPSdhdG9wJy8+Cgk8L2ZpbHRlcj4KCTxmaWx0ZXIgaWQ9J2dyZXlib3gnIGZpbHRlclVuaXRzPSdvYmplY3RCb3VuZGluZ0JveCcgeD0nMCcgeT0nMCcgaGVpZ2h0PScxJyB3aWR0aD0nMSc+CgkgIDxmZUZsb29kIGZsb29kLWNvbG9yPSdsaWdodGdyZXknIGZsb29kLW9wYWNpdHk9JzEnIHJlc3VsdD0nZ3JleScvPgoJICA8ZmVDb21wb3NpdGUgaW49J1NvdXJjZUdyYXBoaWMnIGluMj0nZ3JleScgb3BlcmF0b3I9J2F0b3AnLz4KCTwvZmlsdGVyPgo8L2RlZnM+CjxnIGZpbGw9Im5vbmUiIGNvbG9yPSJ3aGl0ZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMS4wMCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPgo8L2c+CjxnIGZpbGw9Im5vbmUiIGNvbG9yPSJncmF5IiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIxLjAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciI+Cgk8cGF0aCBzdHJva2U9J2JsYWNrJyBzdHJva2UtZGFzaGFycmF5PScyLDQnICBkPSdNNjkuNjksMzM3LjM5IEw1NjAuODgsMzM3LjM5ICAnLz48L2c+CjxnIGZpbGw9Im5vbmUiIGNvbG9yPSJncmF5IiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIxLjAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciI+Cgk8cGF0aCBzdHJva2U9J2JsYWNrJyBzdHJva2UtZGFzaGFycmF5PScyLDQnICBkPSdNNjkuNjksNDIyLjQwIEw2OS42OSw1NC4wMSAgJy8+PC9nPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0iYmxhY2siIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KCTxwYXRoIHN0cm9rZT0nYmxhY2snICBkPSdNNjkuNjksNTQuMDEgTDY5LjY5LDQyMi40MCBMNTYwLjg4LDQyMi40MCBMNTYwLjg4LDU0LjAxIEw2OS42OSw1NC4wMSBaICAnLz48L2c+CjxnIGZpbGw9Im5vbmUiIGNvbG9yPSJibGFjayIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMS4wMCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPgo8L2c+Cgk8ZyBpZD0iZ251cGxvdF9wbG90XzEiID48dGl0bGU+SyA9IDEgICh2YW5pc2hlcyBhdCDPgCk8L3RpdGxlPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0id2hpdGUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMi4wMCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPgo8L2c+CjxnIGZpbGw9Im5vbmUiIGNvbG9yPSJibGFjayIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMi4wMCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPgoJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDkzLjE1LDc1LjkxKSIgc3Ryb2tlPSJub25lIiBmaWxsPSJibGFjayIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyLjAwIiAgdGV4dC1hbmNob3I9ImVuZCI+CgkJPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+PHRzcGFuIGZvbnQtZmFtaWx5PSJBcmlhbCIgIHhtbDpzcGFjZT0icHJlc2VydmUiPksgPSAxICAodmFuaXNoZXMgYXQgz4ApPC90c3Bhbj48L3RleHQ+Cgk8L2c+CjwvZz4KPGcgZmlsbD0ibm9uZSIgY29sb3I9ImJsYWNrIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyLjAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciI+Cgk8cGF0aCBzdHJva2U9J3JnYiggIDAsICAgMCwgMjU1KScgIGQ9J001MDEuNTQsNzIuMDEgTDU0NC4xMCw3Mi4wMSBNNjkuNjksMzM3LjM5IEw3MS44MSwzMzYuNDEgTDczLjkyLDMzNS40MyBMNzYuMDQsMzM0LjQ2IEw3OC4xNiwzMzMuNDggTDgwLjI4LDMzMi41MQoJCUw4Mi4zOSwzMzEuNTMgTDg0LjUxLDMzMC41NiBMODYuNjMsMzI5LjU5IEw4OC43NCwzMjguNjMgTDkwLjg2LDMyNy42NiBMOTIuOTgsMzI2LjcwIEw5NS4xMCwzMjUuNzQgTDk3LjIxLDMyNC43OQoJCUw5OS4zMywzMjMuODQgTDEwMS40NSwzMjIuODkgTDEwMy41NywzMjEuOTUgTDEwNS42OCwzMjEuMDEgTDEwNy44MCwzMjAuMDggTDEwOS45MiwzMTkuMTUgTDExMi4wMywzMTguMjMgTDExNC4xNSwzMTcuMzEKCQlMMTE2LjI3LDMxNi40MCBMMTE4LjM5LDMxNS41MCBMMTIwLjUwLDMxNC42MCBMMTIyLjYyLDMxMy43MSBMMTI0Ljc0LDMxMi44MiBMMTI2Ljg1LDMxMS45NSBMMTI4Ljk3LDMxMS4wOCBMMTMxLjA5LDMxMC4yMgoJCUwxMzMuMjEsMzA5LjM2IEwxMzUuMzIsMzA4LjUyIEwxMzcuNDQsMzA3LjY4IEwxMzkuNTYsMzA2Ljg1IEwxNDEuNjcsMzA2LjAzIEwxNDMuNzksMzA1LjIyIEwxNDUuOTEsMzA0LjQyIEwxNDguMDMsMzAzLjYzCgkJTDE1MC4xNCwzMDIuODUgTDE1Mi4yNiwzMDIuMDkgTDE1NC4zOCwzMDEuMzMgTDE1Ni41MCwzMDAuNTggTDE1OC42MSwyOTkuODQgTDE2MC43MywyOTkuMTEgTDE2Mi44NSwyOTguNDAgTDE2NC45NiwyOTcuNzAKCQlMMTY3LjA4LDI5Ny4wMCBMMTY5LjIwLDI5Ni4zMiBMMTcxLjMyLDI5NS42NiBMMTczLjQzLDI5NS4wMCBMMTc1LjU1LDI5NC4zNiBMMTc3LjY3LDI5My43MyBMMTc5Ljc4LDI5My4xMSBMMTgxLjkwLDI5Mi41MQoJCUwxODQuMDIsMjkxLjkyIEwxODYuMTQsMjkxLjM0IEwxODguMjUsMjkwLjc4IEwxOTAuMzcsMjkwLjIzIEwxOTIuNDksMjg5LjcwIEwxOTQuNjAsMjg5LjE4IEwxOTYuNzIsMjg4LjY3IEwxOTguODQsMjg4LjE4CgkJTDIwMC45NiwyODcuNzAgTDIwMy4wNywyODcuMjQgTDIwNS4xOSwyODYuNzkgTDIwNy4zMSwyODYuMzYgTDIwOS40MywyODUuOTQgTDIxMS41NCwyODUuNTQgTDIxMy42NiwyODUuMTUgTDIxNS43OCwyODQuNzgKCQlMMjE3Ljg5LDI4NC40MiBMMjIwLjAxLDI4NC4wOCBMMjIyLjEzLDI4My43NiBMMjI0LjI1LDI4My40NSBMMjI2LjM2LDI4My4xNiBMMjI4LjQ4LDI4Mi44OCBMMjMwLjYwLDI4Mi42MiBMMjMyLjcxLDI4Mi4zOAoJCUwyMzQuODMsMjgyLjE1IEwyMzYuOTUsMjgxLjk0IEwyMzkuMDcsMjgxLjc1IEwyNDMuMzAsMjgxLjQxIEwyNDcuNTMsMjgxLjE0IEwyNTEuNzcsMjgwLjkzIEwyNTYuMDAsMjgwLjc5IEwyNTguMTIsMjgwLjc1CgkJTDI2MC4yNCwyODAuNzIgTDI2Mi4zNiwyODAuNzEgTDI2NC40NywyODAuNzIgTDI2Ni41OSwyODAuNzQgTDI2OC43MSwyODAuNzggTDI3MC44MiwyODAuODQgTDI3Mi45NCwyODAuOTEgTDI3NS4wNiwyODEuMDAKCQlMMjc3LjE4LDI4MS4xMSBMMjc5LjI5LDI4MS4yNCBMMjgxLjQxLDI4MS4zOCBMMjgzLjUzLDI4MS41MyBMMjg1LjY0LDI4MS43MSBMMjg3Ljc2LDI4MS45MCBMMjg5Ljg4LDI4Mi4xMSBMMjkyLjAwLDI4Mi4zMwoJCUwyOTQuMTEsMjgyLjU3IEwyOTYuMjMsMjgyLjgzIEwyOTguMzUsMjgzLjEwIEwzMDAuNDYsMjgzLjM5IEwzMDIuNTgsMjgzLjY5IEwzMDQuNzAsMjg0LjAxIEwzMDYuODIsMjg0LjM1IEwzMDguOTMsMjg0LjcwCgkJTDMxMS4wNSwyODUuMDcgTDMxMy4xNywyODUuNDUgTDMxNS4yOSwyODUuODUgTDMxNy40MCwyODYuMjcgTDMxOS41MiwyODYuNzAgTDMyMS42NCwyODcuMTQgTDMyMy43NSwyODcuNjAgTDMyNS44NywyODguMDcKCQlMMzI3Ljk5LDI4OC41NiBMMzMwLjExLDI4OS4wNyBMMzMyLjIyLDI4OS41OCBMMzM0LjM0LDI5MC4xMiBMMzM2LjQ2LDI5MC42NiBMMzM4LjU3LDI5MS4yMiBMMzQwLjY5LDI5MS44MCBMMzQyLjgxLDI5Mi4zOAoJCUwzNDQuOTMsMjkyLjk4IEwzNDcuMDQsMjkzLjYwIEwzNDkuMTYsMjk0LjIyIEwzNTEuMjgsMjk0Ljg2IEwzNTMuMzksMjk1LjUyIEwzNTUuNTEsMjk2LjE4IEwzNTcuNjMsMjk2Ljg2IEwzNTkuNzUsMjk3LjU1CgkJTDM2MS44NiwyOTguMjUgTDM2My45OCwyOTguOTYgTDM2Ni4xMCwyOTkuNjggTDM2OC4yMSwzMDAuNDIgTDM3MC4zMywzMDEuMTcgTDM3Mi40NSwzMDEuOTIgTDM3NC41NywzMDIuNjkgTDM3Ni42OCwzMDMuNDcKCQlMMzc4LjgwLDMwNC4yNiBMMzgwLjkyLDMwNS4wNSBMMzgzLjA0LDMwNS44NiBMMzg1LjE1LDMwNi42OCBMMzg3LjI3LDMwNy41MCBMMzg5LjM5LDMwOC4zNCBMMzkxLjUwLDMwOS4xOCBMMzkzLjYyLDMxMC4wMwoJCUwzOTUuNzQsMzEwLjg5IEwzOTcuODYsMzExLjc2IEwzOTkuOTcsMzEyLjY0IEw0MDIuMDksMzEzLjUyIEw0MDQuMjEsMzE0LjQxIEw0MDYuMzIsMzE1LjMxIEw0MDguNDQsMzE2LjIxIEw0MTAuNTYsMzE3LjEyCgkJTDQxMi42OCwzMTguMDMgTDQxNC43OSwzMTguOTUgTDQxNi45MSwzMTkuODggTDQxOS4wMywzMjAuODEgTDQyMS4xNCwzMjEuNzUgTDQyMy4yNiwzMjIuNjkgTDQyNS4zOCwzMjMuNjQgTDQyNy41MCwzMjQuNTkKCQlMNDI5LjYxLDMyNS41NCBMNDMxLjczLDMyNi41MCBMNDMzLjg1LDMyNy40NiBMNDM1Ljk3LDMyOC40MiBMNDM4LjA4LDMyOS4zOSBMNDQwLjIwLDMzMC4zNiBMNDQyLjMyLDMzMS4zMyBMNDQ0LjQzLDMzMi4zMAoJCUw0NDYuNTUsMzMzLjI3IEw0NDguNjcsMzM0LjI1IEw0NTAuNzksMzM1LjIzIEw0NTIuOTAsMzM2LjIwIEw0NTUuMDIsMzM3LjE4IEw0NTcuMTQsMzM4LjE2IEw0NTkuMjUsMzM5LjEzIEw0NjEuMzcsMzQwLjExCgkJTDQ2My40OSwzNDEuMDkgTDQ2NS42MSwzNDIuMDYgTDQ2Ny43MiwzNDMuMDMgTDQ2OS44NCwzNDQuMDAgTDQ3MS45NiwzNDQuOTcgTDQ3NC4wNywzNDUuOTQgTDQ3Ni4xOSwzNDYuOTEgTDQ3OC4zMSwzNDcuODcKCQlMNDgwLjQzLDM0OC44MyBMNDgyLjU0LDM0OS43OCBMNDg0LjY2LDM1MC43MyBMNDg2Ljc4LDM1MS42OCBMNDg4LjkwLDM1Mi42MiBMNDkxLjAxLDM1My41NiBMNDkzLjEzLDM1NC41MCBMNDk1LjI1LDM1NS40MwoJCUw0OTcuMzYsMzU2LjM1IEw0OTkuNDgsMzU3LjI3IEw1MDEuNjAsMzU4LjE4IEw1MDMuNzIsMzU5LjA5IEw1MDUuODMsMzU5Ljk5IEw1MDcuOTUsMzYwLjg4IEw1MTAuMDcsMzYxLjc2IEw1MTIuMTgsMzYyLjY0CgkJTDUxNC4zMCwzNjMuNTEgTDUxNi40MiwzNjQuMzggTDUxOC41NCwzNjUuMjMgTDUyMC42NSwzNjYuMDggTDUyMi43NywzNjYuOTIgTDUyNC44OSwzNjcuNzUgTDUyNy4wMCwzNjguNTcgTDUyOS4xMiwzNjkuMzgKCQlMNTMxLjI0LDM3MC4xOCBMNTMzLjM2LDM3MC45NyBMNTM1LjQ3LDM3MS43NSBMNTM3LjU5LDM3Mi41MyBMNTM5LjcxLDM3My4yOSBMNTQxLjgzLDM3NC4wNCBMNTQzLjk0LDM3NC43OCBMNTQ2LjA2LDM3NS41MQoJCUw1NDguMTgsMzc2LjIyIEw1NTAuMjksMzc2LjkzIEw1NTIuNDEsMzc3LjYyIEw1NTQuNTMsMzc4LjMxIEw1NTYuNjUsMzc4Ljk4IEw1NTguNzYsMzc5LjYzIEw1NjAuODgsMzgwLjI4ICAnLz48L2c+Cgk8L2c+Cgk8ZyBpZD0iZ251cGxvdF9wbG90XzIiID48dGl0bGU+SyA9IDA8L3RpdGxlPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0iYmxhY2siIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjIuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ5My4xNSw5My45MSkiIHN0cm9rZT0ibm9uZSIgZmlsbD0iYmxhY2siIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMi4wMCIgIHRleHQtYW5jaG9yPSJlbmQiPgoJCTx0ZXh0Pjx0c3BhbiBmb250LWZhbWlseT0iQXJpYWwiID5LID0gMDwvdHNwYW4+PC90ZXh0PgoJPC9nPgo8L2c+CjxnIGZpbGw9Im5vbmUiIGNvbG9yPSJibGFjayIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMi4wMCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPgoJPHBhdGggc3Ryb2tlPSdyZ2IoMjU1LCAgIDAsICAgMCknICBkPSdNNTAxLjU0LDkwLjAxIEw1NDQuMTAsOTAuMDEgTTY5LjY5LDMzNy4zOSBMNzMuOTIsMzM1LjQzIEw3OC4xNiwzMzMuNDggTDgyLjM5LDMzMS41MiBMODYuNjMsMzI5LjU3IEw5MC44NiwzMjcuNjIKCQlMOTUuMTAsMzI1LjY2IEw5OS4zMywzMjMuNzEgTDEwMy41NywzMjEuNzUgTDEwNy44MCwzMTkuODAgTDExMi4wMywzMTcuODQgTDExNi4yNywzMTUuODkgTDEyMC41MCwzMTMuOTQgTDEyNC43NCwzMTEuOTgKCQlMMTI4Ljk3LDMxMC4wMyBMMTMzLjIxLDMwOC4wNyBMMTM3LjQ0LDMwNi4xMiBMMTQxLjY3LDMwNC4xNiBMMTQ1LjkxLDMwMi4yMSBMMTUwLjE0LDMwMC4yNSBMMTU0LjM4LDI5OC4zMCBMMTU4LjYxLDI5Ni4zNQoJCUwxNjIuODUsMjk0LjM5IEwxNjcuMDgsMjkyLjQ0IEwxNzEuMzIsMjkwLjQ4IEwxNzUuNTUsMjg4LjUzIEwxNzkuNzgsMjg2LjU3IEwxODQuMDIsMjg0LjYyIEwxODguMjUsMjgyLjY3IEwxOTIuNDksMjgwLjcxCgkJTDE5Ni43MiwyNzguNzYgTDIwMC45NiwyNzYuODAgTDIwNS4xOSwyNzQuODUgTDIwOS40MywyNzIuODkgTDIxMy42NiwyNzAuOTQgTDIxNy44OSwyNjguOTkgTDIyMi4xMywyNjcuMDMgTDIyNi4zNiwyNjUuMDgKCQlMMjMwLjYwLDI2My4xMiBMMjM0LjgzLDI2MS4xNyBMMjM5LjA3LDI1OS4yMSBMMjQzLjMwLDI1Ny4yNiBMMjQ3LjUzLDI1NS4zMSBMMjUxLjc3LDI1My4zNSBMMjU2LjAwLDI1MS40MCBMMjYwLjI0LDI0OS40NAoJCUwyNjQuNDcsMjQ3LjQ5IEwyNjguNzEsMjQ1LjUzIEwyNzIuOTQsMjQzLjU4IEwyNzcuMTgsMjQxLjYzIEwyODEuNDEsMjM5LjY3IEwyODUuNjQsMjM3LjcyIEwyODkuODgsMjM1Ljc2IEwyOTQuMTEsMjMzLjgxCgkJTDI5OC4zNSwyMzEuODUgTDMwMi41OCwyMjkuOTAgTDMwNi44MiwyMjcuOTQgTDMxMS4wNSwyMjUuOTkgTDMxNS4yOSwyMjQuMDQgTDMxOS41MiwyMjIuMDggTDMyMy43NSwyMjAuMTMgTDMyNy45OSwyMTguMTcKCQlMMzMyLjIyLDIxNi4yMiBMMzM2LjQ2LDIxNC4yNiBMMzQwLjY5LDIxMi4zMSBMMzQ0LjkzLDIxMC4zNiBMMzQ5LjE2LDIwOC40MCBMMzUzLjM5LDIwNi40NSBMMzU3LjYzLDIwNC40OSBMMzYxLjg2LDIwMi41NAoJCUwzNjYuMTAsMjAwLjU4IEwzNzAuMzMsMTk4LjYzIEwzNzQuNTcsMTk2LjY4IEwzNzguODAsMTk0LjcyIEwzODMuMDQsMTkyLjc3IEwzODcuMjcsMTkwLjgxIEwzOTEuNTAsMTg4Ljg2IEwzOTUuNzQsMTg2LjkwCgkJTDM5OS45NywxODQuOTUgTDQwNC4yMSwxODMuMDAgTDQwOC40NCwxODEuMDQgTDQxMi42OCwxNzkuMDkgTDQxNi45MSwxNzcuMTMgTDQyMS4xNCwxNzUuMTggTDQyNS4zOCwxNzMuMjIgTDQyOS42MSwxNzEuMjcKCQlMNDMzLjg1LDE2OS4zMiBMNDM4LjA4LDE2Ny4zNiBMNDQyLjMyLDE2NS40MSBMNDQ2LjU1LDE2My40NSBMNDUwLjc5LDE2MS41MCBMNDU1LjAyLDE1OS41NCBMNDU5LjI1LDE1Ny41OSBMNDYzLjQ5LDE1NS42MwoJCUw0NjcuNzIsMTUzLjY4IEw0NzEuOTYsMTUxLjczIEw0NzYuMTksMTQ5Ljc3IEw0ODAuNDMsMTQ3LjgyIEw0ODQuNjYsMTQ1Ljg2IEw0ODguOTAsMTQzLjkxIEw0OTMuMTMsMTQxLjk1IEw0OTcuMzYsMTQwLjAwCgkJTDUwMS42MCwxMzguMDUgTDUwNS44MywxMzYuMDkgTDUxMC4wNywxMzQuMTQgTDUxNC4zMCwxMzIuMTggTDUxOC41NCwxMzAuMjMgTDUyMi43NywxMjguMjcgTDUyNy4wMCwxMjYuMzIgTDUzMS4yNCwxMjQuMzcKCQlMNTM1LjQ3LDEyMi40MSBMNTM5LjcxLDEyMC40NiBMNTQzLjk0LDExOC41MCBMNTQ4LjE4LDExNi41NSBMNTUyLjQxLDExNC41OSBMNTU2LjY1LDExMi42NCBMNTYwLjg4LDExMC42OSAgJy8+PC9nPgoJPC9nPgoJPGcgaWQ9ImdudXBsb3RfcGxvdF8zIiA+PHRpdGxlPksgPSAtMTwvdGl0bGU+CjxnIGZpbGw9Im5vbmUiIGNvbG9yPSJibGFjayIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMi4wMCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPgoJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDkzLjE1LDExMS45MSkiIHN0cm9rZT0ibm9uZSIgZmlsbD0iYmxhY2siIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMi4wMCIgIHRleHQtYW5jaG9yPSJlbmQiPgoJCTx0ZXh0Pjx0c3BhbiBmb250LWZhbWlseT0iQXJpYWwiID5LID0gLTE8L3RzcGFuPjwvdGV4dD4KCTwvZz4KPC9nPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0iYmxhY2siIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjIuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KCTxwYXRoIHN0cm9rZT0ncmdiKCAgMCwgMjU1LCAgIDApJyAgZD0nTTUwMS41NCwxMDguMDEgTDU0NC4xMCwxMDguMDEgTTY5LjY5LDMzNy4zOSBMNzEuODEsMzM2LjQxIEw3My45MiwzMzUuNDMgTDc2LjA0LDMzNC40NSBMNzguMTYsMzMzLjQ4IEw4MC4yOCwzMzIuNTAKCQlMODIuMzksMzMxLjUxIEw4NC41MSwzMzAuNTMgTDg2LjYzLDMyOS41NCBMODguNzQsMzI4LjU2IEw5MC44NiwzMjcuNTcgTDkyLjk4LDMyNi41NyBMOTUuMTAsMzI1LjU4IEw5Ny4yMSwzMjQuNTgKCQlMOTkuMzMsMzIzLjU3IEwxMDEuNDUsMzIyLjU3IEwxMDMuNTcsMzIxLjU1IEwxMDUuNjgsMzIwLjU0IEwxMDcuODAsMzE5LjUxIEwxMDkuOTIsMzE4LjQ5IEwxMTIuMDMsMzE3LjQ1IEwxMTQuMTUsMzE2LjQyCgkJTDExNi4yNywzMTUuMzcgTDExOC4zOSwzMTQuMzIgTDEyMC41MCwzMTMuMjYgTDEyMi42MiwzMTIuMTkgTDEyNC43NCwzMTEuMTIgTDEyNi44NSwzMTAuMDQgTDEyOC45NywzMDguOTUgTDEzMS4wOSwzMDcuODUKCQlMMTMzLjIxLDMwNi43NSBMMTM1LjMyLDMwNS42MyBMMTM3LjQ0LDMwNC41MSBMMTM5LjU2LDMwMy4zNyBMMTQxLjY3LDMwMi4yMyBMMTQzLjc5LDMwMS4wNyBMMTQ1LjkxLDI5OS45MSBMMTQ4LjAzLDI5OC43MwoJCUwxNTAuMTQsMjk3LjU0IEwxNTIuMjYsMjk2LjM0IEwxNTQuMzgsMjk1LjEzIEwxNTYuNTAsMjkzLjkwIEwxNTguNjEsMjkyLjY2IEwxNjAuNzMsMjkxLjQxIEwxNjIuODUsMjkwLjE1IEwxNjQuOTYsMjg4Ljg3CgkJTDE2Ny4wOCwyODcuNTcgTDE2OS4yMCwyODYuMjcgTDE3MS4zMiwyODQuOTQgTDE3My40MywyODMuNjAgTDE3NS41NSwyODIuMjUgTDE3Ny42NywyODAuODggTDE3OS43OCwyNzkuNDkgTDE4MS45MCwyNzguMDgKCQlMMTg0LjAyLDI3Ni42NiBMMTg2LjE0LDI3NS4yMiBMMTg4LjI1LDI3My43NiBMMTkwLjM3LDI3Mi4yOCBMMTkyLjQ5LDI3MC43OCBMMTk0LjYwLDI2OS4yNiBMMTk2LjcyLDI2Ny43MyBMMTk4Ljg0LDI2Ni4xNwoJCUwyMDAuOTYsMjY0LjU5IEwyMDMuMDcsMjYyLjk5IEwyMDUuMTksMjYxLjM2IEwyMDcuMzEsMjU5LjcyIEwyMDkuNDMsMjU4LjA1IEwyMTEuNTQsMjU2LjM1IEwyMTMuNjYsMjU0LjY0IEwyMTUuNzgsMjUyLjg5CgkJTDIxNy44OSwyNTEuMTMgTDIyMC4wMSwyNDkuMzQgTDIyMi4xMywyNDcuNTIgTDIyNC4yNSwyNDUuNjcgTDIyNi4zNiwyNDMuODAgTDIyOC40OCwyNDEuOTAgTDIzMC42MCwyMzkuOTcgTDIzMi43MSwyMzguMDEKCQlMMjM0LjgzLDIzNi4wMiBMMjM2Ljk1LDIzNC4wMSBMMjM5LjA3LDIzMS45NiBMMjQxLjE4LDIyOS44OCBMMjQzLjMwLDIyNy43NyBMMjQ1LjQyLDIyNS42MiBMMjQ3LjUzLDIyMy40NSBMMjQ5LjY1LDIyMS4yNAoJCUwyNTEuNzcsMjE4Ljk5IEwyNTMuODksMjE2LjcxIEwyNTYuMDAsMjE0LjM5IEwyNTguMTIsMjEyLjA0IEwyNjAuMjQsMjA5LjY1IEwyNjIuMzYsMjA3LjIyIEwyNjQuNDcsMjA0Ljc1IEwyNjYuNTksMjAyLjI1CgkJTDI2OC43MSwxOTkuNzAgTDI3MC44MiwxOTcuMTEgTDI3Mi45NCwxOTQuNDggTDI3NS4wNiwxOTEuODEgTDI3Ny4xOCwxODkuMDkgTDI3OS4yOSwxODYuMzQgTDI4MS40MSwxODMuNTMgTDI4My41MywxODAuNjgKCQlMMjg1LjY0LDE3Ny43OCBMMjg3Ljc2LDE3NC44NCBMMjg5Ljg4LDE3MS44NSBMMjkyLjAwLDE2OC44MSBMMjk0LjExLDE2NS43MiBMMjk2LjIzLDE2Mi41NyBMMjk4LjM1LDE1OS4zOCBMMzAwLjQ2LDE1Ni4xMwoJCUwzMDIuNTgsMTUyLjgzIEwzMDQuNzAsMTQ5LjQ3IEwzMDYuODIsMTQ2LjA2IEwzMDguOTMsMTQyLjU5IEwzMTEuMDUsMTM5LjA2IEwzMTMuMTcsMTM1LjQ4IEwzMTUuMjksMTMxLjgzIEwzMTcuNDAsMTI4LjEzCgkJTDMxOS41MiwxMjQuMzYgTDMyMS42NCwxMjAuNTIgTDMyMy43NSwxMTYuNjMgTDMyNS44NywxMTIuNjYgTDMyNy45OSwxMDguNjQgTDMzMC4xMSwxMDQuNTQgTDMzMi4yMiwxMDAuMzcgTDMzNC4zNCw5Ni4xMwoJCUwzMzYuNDYsOTEuODMgTDMzOC41Nyw4Ny40NCBMMzQwLjY5LDgyLjk5IEwzNDIuODEsNzguNDYgTDM0NC45Myw3My44NSBMMzQ3LjA0LDY5LjE2IEwzNDkuMTYsNjQuMzkgTDM1MS4yOCw1OS41NAoJCUwzNTMuMzksNTQuNjEgTDM1My42NCw1NC4wMSAgJy8+PC9nPgoJPC9nPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0id2hpdGUiIHN0cm9rZT0icmdiKCAgMCwgMjU1LCAgIDApIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KPC9nPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0iYmxhY2siIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KCTxwYXRoIHN0cm9rZT0nYmxhY2snICBkPSdNNjkuNjksMzk0LjA2IEw3OC42OSwzOTQuMDYgTTU2MC44OCwzOTQuMDYgTDU1MS44OCwzOTQuMDYgICcvPgk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MS4zMCwzOTcuOTYpIiBzdHJva2U9Im5vbmUiIGZpbGw9ImJsYWNrIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIuMDAiICB0ZXh0LWFuY2hvcj0iZW5kIj4KCQk8dGV4dD48dHNwYW4gZm9udC1mYW1pbHk9IkFyaWFsIiA+LTE8L3RzcGFuPjwvdGV4dD4KCTwvZz4KPC9nPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0iYmxhY2siIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KCTxwYXRoIHN0cm9rZT0nYmxhY2snICBkPSdNNjkuNjksMzM3LjM5IEw3OC42OSwzMzcuMzkgTTU2MC44OCwzMzcuMzkgTDU1MS44OCwzMzcuMzkgICcvPgk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MS4zMCwzNDEuMjkpIiBzdHJva2U9Im5vbmUiIGZpbGw9ImJsYWNrIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIuMDAiICB0ZXh0LWFuY2hvcj0iZW5kIj4KCQk8dGV4dD48dHNwYW4gZm9udC1mYW1pbHk9IkFyaWFsIiA+IDA8L3RzcGFuPjwvdGV4dD4KCTwvZz4KPC9nPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0iYmxhY2siIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KCTxwYXRoIHN0cm9rZT0nYmxhY2snICBkPSdNNjkuNjksMjgwLjcxIEw3OC42OSwyODAuNzEgTTU2MC44OCwyODAuNzEgTDU1MS44OCwyODAuNzEgICcvPgk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MS4zMCwyODQuNjEpIiBzdHJva2U9Im5vbmUiIGZpbGw9ImJsYWNrIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIuMDAiICB0ZXh0LWFuY2hvcj0iZW5kIj4KCQk8dGV4dD48dHNwYW4gZm9udC1mYW1pbHk9IkFyaWFsIiA+IDE8L3RzcGFuPjwvdGV4dD4KCTwvZz4KPC9nPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0iYmxhY2siIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KCTxwYXRoIHN0cm9rZT0nYmxhY2snICBkPSdNNjkuNjksMjI0LjA0IEw3OC42OSwyMjQuMDQgTTU2MC44OCwyMjQuMDQgTDU1MS44OCwyMjQuMDQgICcvPgk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MS4zMCwyMjcuOTQpIiBzdHJva2U9Im5vbmUiIGZpbGw9ImJsYWNrIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIuMDAiICB0ZXh0LWFuY2hvcj0iZW5kIj4KCQk8dGV4dD48dHNwYW4gZm9udC1mYW1pbHk9IkFyaWFsIiA+IDI8L3RzcGFuPjwvdGV4dD4KCTwvZz4KPC9nPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0iYmxhY2siIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KCTxwYXRoIHN0cm9rZT0nYmxhY2snICBkPSdNNjkuNjksMTY3LjM2IEw3OC42OSwxNjcuMzYgTTU2MC44OCwxNjcuMzYgTDU1MS44OCwxNjcuMzYgICcvPgk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MS4zMCwxNzEuMjYpIiBzdHJva2U9Im5vbmUiIGZpbGw9ImJsYWNrIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIuMDAiICB0ZXh0LWFuY2hvcj0iZW5kIj4KCQk8dGV4dD48dHNwYW4gZm9udC1mYW1pbHk9IkFyaWFsIiA+IDM8L3RzcGFuPjwvdGV4dD4KCTwvZz4KPC9nPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0iYmxhY2siIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KCTxwYXRoIHN0cm9rZT0nYmxhY2snICBkPSdNNjkuNjksMTEwLjY5IEw3OC42OSwxMTAuNjkgTTU2MC44OCwxMTAuNjkgTDU1MS44OCwxMTAuNjkgICcvPgk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MS4zMCwxMTQuNTkpIiBzdHJva2U9Im5vbmUiIGZpbGw9ImJsYWNrIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIuMDAiICB0ZXh0LWFuY2hvcj0iZW5kIj4KCQk8dGV4dD48dHNwYW4gZm9udC1mYW1pbHk9IkFyaWFsIiA+IDQ8L3RzcGFuPjwvdGV4dD4KCTwvZz4KPC9nPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0iYmxhY2siIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KCTxwYXRoIHN0cm9rZT0nYmxhY2snICBkPSdNNjkuNjksNTQuMDEgTDc4LjY5LDU0LjAxIE01NjAuODgsNTQuMDEgTDU1MS44OCw1NC4wMSAgJy8+CTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYxLjMwLDU3LjkxKSIgc3Ryb2tlPSJub25lIiBmaWxsPSJibGFjayIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyLjAwIiAgdGV4dC1hbmNob3I9ImVuZCI+CgkJPHRleHQ+PHRzcGFuIGZvbnQtZmFtaWx5PSJBcmlhbCIgPiA1PC90c3Bhbj48L3RleHQ+Cgk8L2c+CjwvZz4KPGcgZmlsbD0ibm9uZSIgY29sb3I9ImJsYWNrIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIxLjAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciI+Cgk8cGF0aCBzdHJva2U9J2JsYWNrJyAgZD0nTTY5LjY5LDQyMi40MCBMNjkuNjksNDEzLjQwIE02OS42OSw1NC4wMSBMNjkuNjksNjMuMDEgICcvPgk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2OS42OSw0NDQuMzApIiBzdHJva2U9Im5vbmUiIGZpbGw9ImJsYWNrIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIuMDAiICB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4KCQk8dGV4dD48dHNwYW4gZm9udC1mYW1pbHk9IkFyaWFsIiA+IDA8L3RzcGFuPjwvdGV4dD4KCTwvZz4KPC9nPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0iYmxhY2siIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KCTxwYXRoIHN0cm9rZT0nYmxhY2snICBkPSdNMTMxLjA5LDQyMi40MCBMMTMxLjA5LDQxMy40MCBNMTMxLjA5LDU0LjAxIEwxMzEuMDksNjMuMDEgICcvPgk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzEuMDksNDQ0LjMwKSIgc3Ryb2tlPSJub25lIiBmaWxsPSJibGFjayIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyLjAwIiAgdGV4dC1hbmNob3I9Im1pZGRsZSI+CgkJPHRleHQ+PHRzcGFuIGZvbnQtZmFtaWx5PSJBcmlhbCIgPiAwLjU8L3RzcGFuPjwvdGV4dD4KCTwvZz4KPC9nPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0iYmxhY2siIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KCTxwYXRoIHN0cm9rZT0nYmxhY2snICBkPSdNMTkyLjQ5LDQyMi40MCBMMTkyLjQ5LDQxMy40MCBNMTkyLjQ5LDU0LjAxIEwxOTIuNDksNjMuMDEgICcvPgk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOTIuNDksNDQ0LjMwKSIgc3Ryb2tlPSJub25lIiBmaWxsPSJibGFjayIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyLjAwIiAgdGV4dC1hbmNob3I9Im1pZGRsZSI+CgkJPHRleHQ+PHRzcGFuIGZvbnQtZmFtaWx5PSJBcmlhbCIgPiAxPC90c3Bhbj48L3RleHQ+Cgk8L2c+CjwvZz4KPGcgZmlsbD0ibm9uZSIgY29sb3I9ImJsYWNrIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIxLjAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciI+Cgk8cGF0aCBzdHJva2U9J2JsYWNrJyAgZD0nTTI1My44OSw0MjIuNDAgTDI1My44OSw0MTMuNDAgTTI1My44OSw1NC4wMSBMMjUzLjg5LDYzLjAxICAnLz4JPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjUzLjg5LDQ0NC4zMCkiIHN0cm9rZT0ibm9uZSIgZmlsbD0iYmxhY2siIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMi4wMCIgIHRleHQtYW5jaG9yPSJtaWRkbGUiPgoJCTx0ZXh0Pjx0c3BhbiBmb250LWZhbWlseT0iQXJpYWwiID4gMS41PC90c3Bhbj48L3RleHQ+Cgk8L2c+CjwvZz4KPGcgZmlsbD0ibm9uZSIgY29sb3I9ImJsYWNrIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIxLjAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciI+Cgk8cGF0aCBzdHJva2U9J2JsYWNrJyAgZD0nTTMxNS4yOSw0MjIuNDAgTDMxNS4yOSw0MTMuNDAgTTMxNS4yOSw1NC4wMSBMMzE1LjI5LDYzLjAxICAnLz4JPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzE1LjI5LDQ0NC4zMCkiIHN0cm9rZT0ibm9uZSIgZmlsbD0iYmxhY2siIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMi4wMCIgIHRleHQtYW5jaG9yPSJtaWRkbGUiPgoJCTx0ZXh0Pjx0c3BhbiBmb250LWZhbWlseT0iQXJpYWwiID4gMjwvdHNwYW4+PC90ZXh0PgoJPC9nPgo8L2c+CjxnIGZpbGw9Im5vbmUiIGNvbG9yPSJibGFjayIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMS4wMCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPgoJPHBhdGggc3Ryb2tlPSdibGFjaycgIGQ9J00zNzYuNjgsNDIyLjQwIEwzNzYuNjgsNDEzLjQwIE0zNzYuNjgsNTQuMDEgTDM3Ni42OCw2My4wMSAgJy8+CTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM3Ni42OCw0NDQuMzApIiBzdHJva2U9Im5vbmUiIGZpbGw9ImJsYWNrIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIuMDAiICB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4KCQk8dGV4dD48dHNwYW4gZm9udC1mYW1pbHk9IkFyaWFsIiA+IDIuNTwvdHNwYW4+PC90ZXh0PgoJPC9nPgo8L2c+CjxnIGZpbGw9Im5vbmUiIGNvbG9yPSJibGFjayIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMS4wMCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPgoJPHBhdGggc3Ryb2tlPSdibGFjaycgIGQ9J000MzguMDgsNDIyLjQwIEw0MzguMDgsNDEzLjQwIE00MzguMDgsNTQuMDEgTDQzOC4wOCw2My4wMSAgJy8+CTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQzOC4wOCw0NDQuMzApIiBzdHJva2U9Im5vbmUiIGZpbGw9ImJsYWNrIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIuMDAiICB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4KCQk8dGV4dD48dHNwYW4gZm9udC1mYW1pbHk9IkFyaWFsIiA+IDM8L3RzcGFuPjwvdGV4dD4KCTwvZz4KPC9nPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0iYmxhY2siIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KCTxwYXRoIHN0cm9rZT0nYmxhY2snICBkPSdNNDk5LjQ4LDQyMi40MCBMNDk5LjQ4LDQxMy40MCBNNDk5LjQ4LDU0LjAxIEw0OTkuNDgsNjMuMDEgICcvPgk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0OTkuNDgsNDQ0LjMwKSIgc3Ryb2tlPSJub25lIiBmaWxsPSJibGFjayIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyLjAwIiAgdGV4dC1hbmNob3I9Im1pZGRsZSI+CgkJPHRleHQ+PHRzcGFuIGZvbnQtZmFtaWx5PSJBcmlhbCIgPiAzLjU8L3RzcGFuPjwvdGV4dD4KCTwvZz4KPC9nPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0iYmxhY2siIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KCTxwYXRoIHN0cm9rZT0nYmxhY2snICBkPSdNNTYwLjg4LDQyMi40MCBMNTYwLjg4LDQxMy40MCBNNTYwLjg4LDU0LjAxIEw1NjAuODgsNjMuMDEgICcvPgk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NjAuODgsNDQ0LjMwKSIgc3Ryb2tlPSJub25lIiBmaWxsPSJibGFjayIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyLjAwIiAgdGV4dC1hbmNob3I9Im1pZGRsZSI+CgkJPHRleHQ+PHRzcGFuIGZvbnQtZmFtaWx5PSJBcmlhbCIgPiA0PC90c3Bhbj48L3RleHQ+Cgk8L2c+CjwvZz4KPGcgZmlsbD0ibm9uZSIgY29sb3I9ImJsYWNrIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIxLjAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciI+CjwvZz4KPGcgZmlsbD0ibm9uZSIgY29sb3I9ImdyYXkiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KCTxwYXRoIHN0cm9rZT0nYmxhY2snIHN0cm9rZS1kYXNoYXJyYXk9JzIsNCcgIGQ9J002OS42OSwzMzcuMzkgTDU2MC44OCwzMzcuMzkgICcvPjwvZz4KPGcgZmlsbD0ibm9uZSIgY29sb3I9ImdyYXkiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KCTxwYXRoIHN0cm9rZT0nYmxhY2snIHN0cm9rZS1kYXNoYXJyYXk9JzIsNCcgIGQ9J002OS42OSw0MjIuNDAgTDY5LjY5LDU0LjAxICAnLz48L2c+CjxnIGZpbGw9Im5vbmUiIGNvbG9yPSJncmF5IiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjIuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KPC9nPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0iYmxhY2siIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjIuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KPC9nPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0iYmxhY2siIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMS4wMCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPgo8L2c+CjxnIGZpbGw9Im5vbmUiIGNvbG9yPSJibGFjayIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMS4wMCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPgoJPHBhdGggc3Ryb2tlPSdibGFjaycgIGQ9J002OS42OSw1NC4wMSBMNjkuNjksNDIyLjQwIEw1NjAuODgsNDIyLjQwIEw1NjAuODgsNTQuMDEgTDY5LjY5LDU0LjAxIFogICcvPgk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMy4xMiwyMzguMjEpIHJvdGF0ZSgyNzAuMDApIiBzdHJva2U9Im5vbmUiIGZpbGw9ImJsYWNrIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIuMDAiICB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4KCQk8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIj48dHNwYW4gZm9udC1mYW1pbHk9IkFyaWFsIiAgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+aijPgSkgIOKAlCBzZXBhcmF0aW9uIG9mIG5laWdoYm91cmluZyBnZW9kZXNpY3M8L3RzcGFuPjwvdGV4dD4KCTwvZz4KPC9nPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0iYmxhY2siIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMxNS4yOCw0NzEuMzApIiBzdHJva2U9Im5vbmUiIGZpbGw9ImJsYWNrIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIuMDAiICB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4KCQk8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIj48dHNwYW4gZm9udC1mYW1pbHk9IkFyaWFsIiAgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+z4EgIChkaXN0YW5jZSBhbG9uZyB0aGUgZ2VvZGVzaWMpPC90c3Bhbj48L3RleHQ+Cgk8L2c+CjwvZz4KPGcgZmlsbD0ibm9uZSIgY29sb3I9ImJsYWNrIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIxLjAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciI+CjwvZz4KPGcgZmlsbD0ibm9uZSIgY29sb3I9ImJsYWNrIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIxLjAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciI+Cgk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTUuMjgsMzAuOTEpIiBzdHJva2U9Im5vbmUiIGZpbGw9ImJsYWNrIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIuMDAiICB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4KCQk8dGV4dD48dHNwYW4gZm9udC1mYW1pbHk9IkFyaWFsIiA+SmFjb2JpIGZpZWxkcyBpbiBjb25zdGFudCBjdXJ2YXR1cmU8L3RzcGFuPjwvdGV4dD4KCTwvZz4KPC9nPgo8ZyBmaWxsPSJub25lIiBjb2xvcj0iYmxhY2siIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj4KPC9nPgo8L2c+Cjwvc3ZnPgoK"/>
+<pre>meridians of the unit sphere
+   nabla_T T            =  [0,0]
+   |J|                  =  sin(t)
+   nabla_T nabla_T J    =  [0,-1]
+   the same + R(J,T)T   =  [0,0]
+vertical lines of the half-plane
+   nabla_T T            =  [0,0]
+   |J|                  =  %e^-t
+   nabla_T nabla_T J    =  [1,0]
+   the same + R(J,T)T   =  [0,0]</pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=39cfb95e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=860752a8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><p>$$\ddot j + K j = 0$$</p>
-<p><strong>The vector equation, verified.</strong> On the unit sphere the meridian family gives $J = \partial_v$ — constant <em>components</em>, but not a parallel field. Computing $D^2J/dt^2 = [0,-1]$ and $R(J,\dot\gamma)\dot\gamma = [0,1]$ from the Christoffel symbols directly, their sum is exactly zero. And $|J| = \sin t$, which is the scalar fan solution for $K = 1$.</p>
-<p><strong>Surfaces of revolution give it away for free.</strong> For $g = du^2 + f(u)^2dv^2$ the curvature is $K = -f''/f$, so $f'' + Kf = 0$ identically: <strong>$f$ is itself a Jacobi field</strong>, the variation field of the meridians. Conjugate points are then just the zeros of $f$ — $\sin u$ has one at $\pi$, $r$ and $\sinh u$ have none.</p>
-<p><strong>Positive curvature in a patch is not enough.</strong> The torus of revolution (tube 1, centre 2) has $K = \cos u/(2+\cos u)$: $+1/3$ at the outer equator, $-1$ at the inner. Integrating the fan field numerically along a meridian, $j$ climbs from 0 to about 21.8 over the full $2\pi$ and never returns — no conjugate point. This was confirmed against the closed form from reduction of order, $j = 3f(u)\int_0^u dt/f^2$, agreeing to ten digits.</p>
-<p>The Sturm comparison bound says a conjugate point cannot appear before $\pi/\sqrt{1/3} = \pi\sqrt3 \approx 5.44$; the meridian is $2\pi \approx 6.28$ long, so comparison <em>permits</em> one in the last stretch. None occurs. <strong>A comparison theorem gives a lower bound, not a prediction</strong> — the negative curvature inside defocuses more than enough to compensate.</p>
-<p><strong>Comparison theorems, with numbers.</strong> For $S^2(R_0)$, Bonnet–Myers gives $\mathrm{diam} \le \pi/\sqrt{K} = \pi R_0$, and the actual diameter is $\pi R_0$: equality in every row, so the theorem is sharp with the round sphere as extremal case. $\mathbb{RP}^2$ sits strictly inside the bound with $\pi_1 = \mathbb{Z}/2$.</p>
-<p>The flat torus is the instructive failure. It is compact with $\mathrm{Ric} = 0$, so it satisfies $\mathrm{Ric} \ge 0$ but not $\mathrm{Ric} \ge (n-1)Kg$ for any $K &gt; 0$ — and its $\pi_1 = \mathbb{Z}^2$ is infinite. The strict positivity in the hypothesis is doing real work.</p>
-<p><strong>Cartan–Hadamard in one line of output.</strong> In geodesic polar coordinates $g = d\rho^2 + s_K(\rho)^2d\theta^2$, the function $s_K$ is both the Jacobi field and the Jacobian of $\exp_p$. $s_1$ vanishes at $\rho = \pi$; $s_0 = \rho$ and $s_{-1} = \sinh\rho$ never return to zero. With no conjugate points, $\exp_p$ is a local diffeomorphism. If the space is also complete and simply connected, $\exp_p$ is a diffeomorphism and the space is $\mathbb{R}^n$ topologically. The disc areas came out ordered $K{=}1 &lt; K{=}0 &lt; K{=}{-1}$ at every radius, which is Bishop–Gromov in dimension 2.</p>
-<h2 id="Next">Next<a class="anchor-link" href="#Next">¶</a></h2><p><strong>4.07 — Space Forms and Constant Curvature</strong> closes Stage 4 by classifying the spaces where $K$ is the same in every direction at every point. There are exactly three simply connected models — $S^n$, $\mathbb{E}^n$, $H^n$ — which are the three geometries Stage 2 built by hand from projective and Möbius considerations. Everything else is a quotient.</p>
-<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><ul>
-<li>★ Lee, J.M. (2018) <em>Introduction to Riemannian Manifolds</em>. Cham: Springer. doi:10.1007/978-3-319-91755-9. Chapter 10 (Jacobi fields, conjugate points, the second variation) and Chapter 11 (comparison theory, Bonnet–Myers, Cartan–Hadamard).</li>
-<li>do Carmo, M.P. (1992) <em>Riemannian Geometry</em>. Boston: Birkhäuser. Chapters 5 and 7, and Chapter 9 for the Rauch comparison theorem in its general form.</li>
-<li>Cheeger, J. and Ebin, D.G. (2008) <em>Comparison Theorems in Riemannian Geometry</em>. Providence: AMS Chelsea. The dedicated treatment, if comparison geometry is where you want to go.</li>
-<li>★ Callahan, J.J. (2000) <em>The Geometry of Spacetime</em>. New York: Springer. doi:10.1007/978-1-4757-6736-0. Geodesic deviation as tidal acceleration — the Jacobi equation under its physical name.</li>
+<p>Both families satisfy the equation. The meridians separate as $\sin t$, as in section 1. The vertical lines have $|J| = e^{-t}$. They do not leave a common point, but approach each other as they go up the half-plane, and $e^{-t}$ is another solution of $j'' - j = 0$.</p>
+<p><strong>Surfaces.</strong> On a surface the equation reduces to a single one. Let $\gamma$ have unit speed, and let $N$ be the unit vector along $\gamma$ at a right angle to $\dot\gamma$, on the left. Since $\dot\gamma$ is parallel, and parallel transport preserves lengths and angles (4.02), $N$ is parallel too. Consider a Jacobi field at right angles to the geodesic, $J = j(t)\,N$. Then</p>
+<p>$$\nabla_{\dot\gamma}\nabla_{\dot\gamma}J = j''\,N, \qquad R(J,\dot\gamma)\dot\gamma = j\,R(N,\dot\gamma)\dot\gamma = j\,K\,N .$$</p>
+<p>For the second equation, $\langle R(N,\dot\gamma)\dot\gamma, N\rangle = K$ by the definition of sectional curvature, and the component along $\dot\gamma$ is zero because $R_{ijkl} = -R_{ijlk}$. So the Jacobi equation becomes</p>
+<p>$$j'' + K(t)\,j = 0 ,$$</p>
+<p>where $K(t)$ is the curvature of the surface at $\gamma(t)$. This is the equation of section 1, and the curvature may now vary along the geodesic.</p>
+<h2 id="3.-Conjugate-points">3. Conjugate points<a class="anchor-link" href="#3.-Conjugate-points">¶</a></h2><p>We return to geodesics that all leave the same point $p$. The family is</p>
+<p>$$\Phi(s,t) = \exp_p\bigl(t\,(v + s\,w)\bigr) ,$$</p>
+<p>where $v$ and $w$ are tangent vectors at $p$. At $s = 0$ the chain rule gives</p>
+<p>$$J(t) = t\;d(\exp_p)_{tv}(w) .$$</p>
+<p>So $J(0) = 0$, and differentiating at $t = 0$ gives $\nabla_{\dot\gamma}J(0) = w$. A Jacobi field is determined by these two values, so every Jacobi field with $J(0) = 0$ comes from a family of this kind.</p>
+<blockquote>
+<p><strong>Definition.</strong> Let $\gamma$ be a geodesic with $\gamma(0) = p$. The point $\gamma(t_0)$, with $t_0 &gt; 0$, is <strong>conjugate</strong> to $p$ along $\gamma$ if some Jacobi field along $\gamma$, not identically zero, vanishes at both $t = 0$ and $t = t_0$.</p>
+</blockquote>
+<p>By the formula for $J$, this happens when $d(\exp_p)_{t_0v}(w) = 0$ for some $w \neq 0$. In other words, conjugate points are the points where the differential of $\exp_p$ fails to be invertible. Up to first order in $s$, neighbouring geodesics from $p$ meet there.</p>
+<p><strong>Constant curvature.</strong> For constant $K$, the solution of $j'' + Kj = 0$ with $j(0) = 0$ and $j'(0) = 1$ is</p>
+<p>$$s_K(t) = \frac{\sin(\sqrt K\,t)}{\sqrt K}\ (K &gt; 0), \qquad t\ (K = 0), \qquad \frac{\sinh(\sqrt{-K}\,t)}{\sqrt{-K}}\ (K &lt; 0) .$$</p>
+<p>When $K &gt; 0$ the first conjugate point is at distance $\pi/\sqrt K$. On the sphere of radius $R$, where $K = 1/R^2$, this is $\pi R$, the distance to the antipodal point. When $K \le 0$ there are no conjugate points.</p>
+<p>The function $s_K$ also gives the size of circles and discs. The circle of radius $\rho$ about $p$ has length $2\pi s_K(\rho)$, so the disc inside it has area $2\pi\int_0^\rho s_K\,dt$. The next cell checks the three solutions, tabulates the areas, and plots the solutions.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=86359fdb">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nf">assume</span><span class="p">(</span><span class="nv">k</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)$</span>
+<span class="k">for</span><span class="w"> </span><span class="nv">sol</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="p">[[</span><span class="nv">k</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">k</span><span class="o">*</span><span class="nv">t</span><span class="p">)</span><span class="o">/</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="nv">k</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nf">sinh</span><span class="p">(</span><span class="nv">k</span><span class="o">*</span><span class="nv">t</span><span class="p">)</span><span class="o">/</span><span class="nv">k</span><span class="p">]]</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"K = "</span><span class="p">,</span><span class="w"> </span><span class="nv">sol</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="s">"   j = "</span><span class="p">,</span><span class="w"> </span><span class="nv">sol</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="s">"   j'' + K j = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">sol</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">t</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">sol</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="nv">sol</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span>
+<span class="w">        </span><span class="s">"   j(0) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">subst</span><span class="p">(</span><span class="nv">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">sol</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span><span class="w"> </span><span class="s">"   j'(0) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">subst</span><span class="p">(</span><span class="nv">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">sol</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">t</span><span class="p">)))$</span>
+
+<span class="nf">area</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">rho</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="o">*</span><span class="nf">integrate</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">rho</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"area of a disc of radius rho:"</span><span class="p">)$</span>
+<span class="k">for</span><span class="w"> </span><span class="nv">rho</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   rho = "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="nv">rho</span><span class="p">),</span><span class="w"> </span><span class="s">"   K = 1: "</span><span class="p">,</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="nf">sin</span><span class="p">(</span><span class="nv">t</span><span class="p">),</span><span class="w"> </span><span class="nv">rho</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"   K = 0: "</span><span class="p">,</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="nv">t</span><span class="p">,</span><span class="w"> </span><span class="nv">rho</span><span class="p">),</span><span class="w"> </span><span class="s">"   K = -1: "</span><span class="p">,</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="nf">sinh</span><span class="p">(</span><span class="nv">t</span><span class="p">),</span><span class="w"> </span><span class="nv">rho</span><span class="p">))$</span>
+
+<span class="nf">curve</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">[</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">float</span><span class="p">(</span><span class="nv">b</span><span class="o">*</span><span class="nv">i</span><span class="o">/</span><span class="mi">80</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">),</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">float</span><span class="p">(</span><span class="nf">subst</span><span class="p">(</span><span class="nv">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">b</span><span class="o">*</span><span class="nv">i</span><span class="o">/</span><span class="mi">80</span><span class="p">,</span><span class="w"> </span><span class="nv">f</span><span class="p">)),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">)]$</span>
+<span class="p">[</span><span class="nv">c1</span><span class="p">,</span><span class="w"> </span><span class="nv">c2</span><span class="p">,</span><span class="w"> </span><span class="nv">c3</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nf">curve</span><span class="p">(</span><span class="nf">sin</span><span class="p">(</span><span class="nv">t</span><span class="p">),</span><span class="w"> </span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="nf">curve</span><span class="p">(</span><span class="nv">t</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="nf">curve</span><span class="p">(</span><span class="nf">sinh</span><span class="p">(</span><span class="nv">t</span><span class="p">),</span><span class="w"> </span><span class="mf">2.1</span><span class="p">)]$</span>
+<span class="nf">ax_draw2d</span><span class="p">(</span>
+<span class="w">  </span><span class="nf">lines</span><span class="p">(</span><span class="nv">c1</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">c1</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"#257de0"</span><span class="p">,</span><span class="w"> </span><span class="nv">line_width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"K = 1"</span><span class="p">),</span>
+<span class="w">  </span><span class="nf">lines</span><span class="p">(</span><span class="nv">c2</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">c2</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"#666666"</span><span class="p">,</span><span class="w"> </span><span class="nv">line_width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"K = 0"</span><span class="p">),</span>
+<span class="w">  </span><span class="nf">lines</span><span class="p">(</span><span class="nv">c3</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">c3</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"#f47230"</span><span class="p">,</span><span class="w"> </span><span class="nv">line_width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"K = -1"</span><span class="p">),</span>
+<span class="w">  </span><span class="nf">hline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"#999999"</span><span class="p">,</span><span class="w"> </span><span class="nv">line_width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span>
+<span class="w">  </span><span class="nv">xrange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">],</span><span class="w"> </span><span class="nv">yrange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">],</span>
+<span class="w">  </span><span class="nv">xlabel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"distance t along the geodesic"</span><span class="p">,</span><span class="w"> </span><span class="nv">ylabel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"separation j(t)"</span><span class="p">,</span>
+<span class="w">  </span><span class="nv">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Separation of geodesics that leave one point"</span><span class="p">)$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>K =  k^2    j =  sin(k*t)/k    j'' + K j =  0    j(0) =  0    j'(0) =  1
+K =  0    j =  t    j'' + K j =  0    j(0) =  0    j'(0) =  1
+K =  -k^2    j =  sinh(k*t)/k    j'' + K j =  0    j(0) =  0    j'(0) =  1
+area of a disc of radius rho:
+   rho =  0.5    K = 1:  0.7691714484729762    K = 0:  0.7853981633974483
+            K = -1:  0.8018975893993443
+   rho =  1.0    K = 1:  2.88836579751364    K = 0:  3.141592653589793
+            K = -1:  3.412276265284902
+   rho =  2.0    K = 1:  8.897912996201855    K = 0:  12.566370614359172
+            K = -1:  17.355387381771436
+   rho =  3.0    K = 1:  12.503491616037541    K = 0:  28.274333882308138
+            K = -1:  56.97380062234158</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-OutputArea-output" data-mime-type="application/x-maxima-plotly" tabindex="0">
+<div class="maxima-plotly" style="min-height: 450px">
+<script class="maxima-plotly-figure" type="application/json">{"data":[{"x":[0.0,0.05,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.55,0.6,0.65,0.7,0.75,0.8,0.85,0.9,0.95,1.0,1.05,1.1,1.15,1.2,1.25,1.3,1.35,1.4,1.45,1.5,1.55,1.6,1.65,1.7,1.75,1.8,1.85,1.9,1.95,2.0,2.05,2.1,2.15,2.2,2.25,2.3,2.35,2.4,2.45,2.5,2.55,2.6,2.65,2.7,2.75,2.8,2.85,2.9,2.95,3.0,3.05,3.1,3.15,3.2,3.25,3.3,3.35,3.4,3.45,3.5,3.55,3.6,3.65,3.7,3.75,3.8,3.85,3.9,3.95,4.0],"y":[0.0,0.04997917,0.09983342,0.1494381,0.1986693,0.247404,0.2955202,0.3428978,0.3894183,0.4349655,0.4794255,0.5226872,0.5646425,0.6051864,0.6442177,0.6816388,0.7173561,0.7512804,0.7833269,0.8134155,0.841471,0.8674232,0.8912074,0.9127639,0.9320391,0.9489846,0.9635582,0.9757234,0.9854497,0.992713,0.997495,0.9997838,0.9995736,0.996865,0.9916648,0.9839859,0.9738476,0.9612752,0.9463001,0.9289597,0.9092974,0.8873624,0.8632094,0.8368988,0.8084964,0.7780732,0.7457052,0.7114734,0.6754632,0.6377647,0.5984721,0.5576837,0.5155014,0.4720305,0.4273799,0.381661,0.3349882,0.287478,0.2392493,0.1904226,0.14112,0.09146464,0.04158066,-0.008407247,-0.05837414,-0.1081951,-0.1577457,-0.206902,-0.2555411,-0.3035415,-0.3507832,-0.3971482,-0.4425204,-0.4867866,-0.5298361,-0.5715613,-0.6118579,-0.6506251,-0.6877662,-0.7231881,-0.7568025],"type":"scatter","mode":"lines","line":{"color":"#257de0","width":3},"name":"K = 1"},{"x":[0.0,0.05,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.55,0.6,0.65,0.7,0.75,0.8,0.85,0.9,0.95,1.0,1.05,1.1,1.15,1.2,1.25,1.3,1.35,1.4,1.45,1.5,1.55,1.6,1.65,1.7,1.75,1.8,1.85,1.9,1.95,2.0,2.05,2.1,2.15,2.2,2.25,2.3,2.35,2.4,2.45,2.5,2.55,2.6,2.65,2.7,2.75,2.8,2.85,2.9,2.95,3.0,3.05,3.1,3.15,3.2,3.25,3.3,3.35,3.4,3.45,3.5,3.55,3.6,3.65,3.7,3.75,3.8,3.85,3.9,3.95,4.0],"y":[0.0,0.05,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.55,0.6,0.65,0.7,0.75,0.8,0.85,0.9,0.95,1.0,1.05,1.1,1.15,1.2,1.25,1.3,1.35,1.4,1.45,1.5,1.55,1.6,1.65,1.7,1.75,1.8,1.85,1.9,1.95,2.0,2.05,2.1,2.15,2.2,2.25,2.3,2.35,2.4,2.45,2.5,2.55,2.6,2.65,2.7,2.75,2.8,2.85,2.9,2.95,3.0,3.05,3.1,3.15,3.2,3.25,3.3,3.35,3.4,3.45,3.5,3.55,3.6,3.65,3.7,3.75,3.8,3.85,3.9,3.95,4.0],"type":"scatter","mode":"lines","line":{"color":"#666666","width":3},"name":"K = 0"},{"x":[0.0,0.02625,0.0525,0.07875,0.105,0.13125,0.1575,0.18375,0.21,0.23625,0.2625,0.28875,0.315,0.34125,0.3675,0.39375,0.42,0.44625,0.4725,0.49875,0.525,0.55125,0.5775,0.60375,0.63,0.65625,0.6825,0.70875,0.735,0.76125,0.7875,0.81375,0.84,0.86625,0.8925,0.91875,0.945,0.97125,0.9975,1.02375,1.05,1.07625,1.1025,1.12875,1.155,1.18125,1.2075,1.23375,1.26,1.28625,1.3125,1.33875,1.365,1.39125,1.4175,1.44375,1.47,1.49625,1.5225,1.54875,1.575,1.60125,1.6275,1.65375,1.68,1.70625,1.7325,1.75875,1.785,1.81125,1.8375,1.86375,1.89,1.91625,1.9425,1.96875,1.995,2.02125,2.0475,2.07375,2.1],"y":[0.0,0.02625301,0.05252412,0.07883142,0.105193,0.1316272,0.158152,0.1847858,0.2115469,0.2384538,0.2655251,0.2927793,0.3202352,0.3479119,0.3758282,0.4040036,0.4324574,0.4612091,0.4902787,0.5196862,0.5494517,0.5795959,0.6101395,0.6411036,0.6725094,0.7043786,0.7367333,0.7695956,0.8029883,0.8369343,0.871457,0.9065802,0.9423282,0.9787256,1.015797,1.053569,1.092067,1.131317,1.171347,1.212184,1.253857,1.296393,1.339823,1.384176,1.429483,1.475775,1.523084,1.571442,1.620884,1.671442,1.723152,1.77605,1.830171,1.885554,1.942236,2.000256,2.059655,2.120473,2.182752,2.246536,2.311867,2.378792,2.447355,2.517606,2.589591,2.663361,2.738966,2.816458,2.895891,2.97732,3.060801,3.146391,3.234148,3.324135,3.416412,3.511044,3.608095,3.707632,3.809724,3.914442,4.021857],"type":"scatter","mode":"lines","line":{"color":"#f47230","width":3},"name":"K = -1"}],"layout":{"title":{"text":"Separation of geodesics that leave one point"},"width":700,"height":450,"plot_bgcolor":"white","paper_bgcolor":"white","xaxis":{"range":[0.0,4.0],"title":{"text":"distance t along the geodesic"},"gridcolor":"#ddd","linecolor":"#ddd","linewidth":1,"zerolinecolor":"black","zerolinewidth":1},"yaxis":{"range":[-1.0,4.0],"title":{"text":"separation j(t)"},"gridcolor":"#ddd","linecolor":"#ddd","linewidth":1,"zerolinecolor":"black","zerolinewidth":1},"shapes":[{"type":"line","xref":"paper","x0":0,"x1":1,"yref":"y","y0":0.0,"y1":0.0,"line":{"color":"#999999","width":1}}]}}</script>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=45a90f2f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Conjugate points and shortest paths.</strong> In 4.03 we saw that a geodesic is the shortest path between points of it that are close enough together, but not always between distant ones. Conjugate points give one limit.</p>
+<blockquote>
+<p><strong>Theorem (Jacobi, quoted).</strong> If $\gamma(t_0)$ is conjugate to $\gamma(0)$ along $\gamma$, then $\gamma$ is not a shortest path from $\gamma(0)$ to $\gamma(t)$ for any $t &gt; t_0$.</p>
+</blockquote>
+<p>Lee proves this in Chapter 10. On the sphere we can see it directly: a great-circle arc that passes the antipodal point is longer than the arc the other way round.</p>
+<p>The converse is false. A geodesic can stop being shortest without meeting a conjugate point. Take the flat torus $\mathbb R^2/\mathbb Z^2$ of 4.01 and the geodesic $\gamma(t) = (t, 0)$. Here $K = 0$, so there are no conjugate points. But $\gamma$ returns to its starting point at $t = 1$, and for $\tfrac12 &lt; t &lt; 1$ the path in the opposite direction is shorter.</p>
+<h2 id="4.-Comparing-solutions">4. Comparing solutions<a class="anchor-link" href="#4.-Comparing-solutions">¶</a></h2><p>When $K$ varies we can seldom solve the Jacobi equation. We can still compare its solution with $s_k$, which belongs to a constant curvature $k$.</p>
+<blockquote>
+<p><strong>Proposition (Sturm comparison).</strong> Let $j'' + K(t)\,j = 0$ with $j(0) = 0$ and $j'(0) = 1$, and let $k &gt; 0$.</p>
+<ol>
+<li>If $K(t) \le k$ for all $t$, then $j$ has no zero in $0 &lt; t &lt; \pi/\sqrt k$.</li>
+<li>If $K(t) \ge k$ for all $t$, then $j$ has a zero in $0 &lt; t \le \pi/\sqrt k$.</li>
+<li>If $K(t) \le 0$ for all $t$, then $j(t) \ge t$ for $t &gt; 0$, and $j$ has no zero there.</li>
+</ol>
+</blockquote>
+<p><strong>Proof.</strong> Write $y = s_k$, which is positive for $0 &lt; t &lt; \pi/\sqrt k$ and satisfies $y'' = -ky$. Then</p>
+<p>$$(j'y - jy')' = j''y - jy'' = (k - K)\,j\,y .$$</p>
+<p>For the first part, suppose that $j$ has a first zero $t_0 &lt; \pi/\sqrt k$. On $0 &lt; t &lt; t_0$ both $j$ and $y$ are positive, so $j'y - jy'$ does not decrease. It is zero at $t = 0$, so at $t_0$ we have $j'(t_0)\,y(t_0) \ge 0$, and therefore $j'(t_0) \ge 0$. But $j$ is positive before $t_0$, so $j'(t_0) \le 0$. Then $j(t_0) = j'(t_0) = 0$, which would make $j$ identically zero. This is a contradiction.</p>
+<p>For the second part, suppose that $j &gt; 0$ on $0 &lt; t \le t_1$, where $t_1 = \pi/\sqrt k$. Now $j'y - jy'$ does not increase, so it is at most zero at $t_1$. There $y = 0$ and $y' = -1$, so the inequality reads $j(t_1) \le 0$. This is a contradiction.</p>
+<p>For the third part, $j'' = -Kj \ge 0$ as long as $j \ge 0$. So $j'$ stays at least 1, and $j(t) \ge t$. $\blacksquare$</p>
+<p><strong>A torus in space.</strong> The torus of revolution with tube radius 1 and centre radius 2 has the metric</p>
+<p>$$ds^2 = du^2 + f(u)^2\,dv^2, \qquad f(u) = 2 + \cos u, \qquad K = -\frac{f''}{f} = \frac{\cos u}{2 + \cos u} .$$</p>
+<p>The curvature is $\tfrac13$ on the outer equator $u = 0$ and $-1$ on the inner equator $u = \pi$. We follow the geodesics that leave a point of the outer equator close to the meridian $v = 0$, which is a closed geodesic of length $2\pi$.</p>
+<p>Since $K \le \tfrac13$, the proposition says that there is no conjugate point before $\pi\sqrt3 \approx 5.44$. This leaves open whether there is one on the rest of the meridian. We can settle the question, because the equation $j'' + Kj = 0$ already has one solution that we know, namely $f$ itself. It comes from the family of meridians, which rotation carries into each other. A second solution is</p>
+<p>$$j(u) = 3\,f(u)\int_0^u\frac{dt}{f(t)^2} .$$</p>
+<p>To verify this, write $I$ for the integral. Then $(fI)' = f'I + 1/f$ and $(fI)'' = f''I + f'/f^2 - f'/f^2 = f''I = -K\,fI$. The factor $3 = f(0)$ makes $j'(0) = 1$. Both $f$ and the integral are positive for $u &gt; 0$, so $j$ is never zero again. No point of the meridian is conjugate to the starting point, although the curvature is positive where the geodesics start.</p>
+<p>The next cell solves the equation numerically and compares the result with this formula.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=73b44ad7">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nf">f</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="w">     </span><span class="o">:=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">u</span><span class="p">)$</span>
+<span class="nf">Ktor</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="w">  </span><span class="o">:=</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">u</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"K at u = 0, pi/2, pi : "</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nf">Ktor</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="nf">Ktor</span><span class="p">(</span><span class="no">%pi</span><span class="o">/</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="nf">Ktor</span><span class="p">(</span><span class="no">%pi</span><span class="p">)],</span>
+<span class="w">      </span><span class="s">"     f'' + K f = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nf">f</span><span class="p">(</span><span class="nv">u</span><span class="p">),</span><span class="w"> </span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">Ktor</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">*</span><span class="nf">f</span><span class="p">(</span><span class="nv">u</span><span class="p">)))$</span>
+
+<span class="cm">/* Runge-Kutta solution of j' = w, w' = -K j with j(0) = 0, w(0) = 1 */</span>
+<span class="nf">load</span><span class="p">(</span><span class="s">"dynamics"</span><span class="p">)$</span>
+<span class="nv">sol</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">rk</span><span class="p">([</span><span class="nv">w</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="nf">Ktor</span><span class="p">(</span><span class="nv">uu</span><span class="p">)</span><span class="o">*</span><span class="nv">jj</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">jj</span><span class="p">,</span><span class="w"> </span><span class="nv">w</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">uu</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mf">0.005</span><span class="p">])$</span>
+
+<span class="nf">exact</span><span class="p">(</span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">3</span><span class="o">*</span><span class="nf">f</span><span class="p">(</span><span class="nv">b</span><span class="p">)</span><span class="o">*</span><span class="nf">quad_qags</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="nf">f</span><span class="p">(</span><span class="nv">uu</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nv">uu</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)[</span><span class="mi">1</span><span class="p">]$</span>
+<span class="k">for</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">]</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"u = "</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">,</span><span class="w"> </span><span class="s">"   j, numerical: "</span><span class="p">,</span><span class="w"> </span><span class="nv">sol</span><span class="p">[</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">200</span><span class="o">*</span><span class="nv">b</span><span class="p">][</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="s">"   j, formula: "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="nf">exact</span><span class="p">(</span><span class="nv">b</span><span class="p">)))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"j(2 pi), formula: "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="nf">exact</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="p">)))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>K at u = 0, pi/2, pi :  [1/3,0,-1]      f'' + K f =  0
+u =  1    j, numerical:  0.9509551106639175    j, formula:  0.9509551106648907
+u =  2    j, numerical:  1.7694801534787443    j, formula:  1.769480153480572
+u =  3    j, numerical:  3.2377116992043327    j, formula:  3.2377116992081856
+u =  4    j, numerical:  7.724883677121417    j, formula:  7.72488367713905
+u =  5    j, numerical:  15.37987242414313    j, formula:  15.37987242418759
+u =  6    j, numerical:  21.19468447348524    j, formula:  21.19468447354676
+j(2 pi), formula:  21.765592370810616</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=119fd99a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The two agree to at least eight significant figures. The separation grows more slowly than $u$ at first, where $K &gt; 0$, and quickly on the inner half, where $K &lt; 0$.</p>
+<h2 id="5.-Ideas-about-the-whole-space">5. Ideas about the whole space<a class="anchor-link" href="#5.-Ideas-about-the-whole-space">¶</a></h2><p>The theorems in the next section draw conclusions about a whole manifold. We need some language for them. All manifolds here are connected.</p>
+<p><strong>Diameter.</strong> The <strong>diameter</strong> of $M$ is the least upper bound of the distance $d(p,q)$ (4.01) over all pairs of points. The sphere of radius $R$ has diameter $\pi R$, the length of half a great circle. The plane has infinite diameter.</p>
+<p><strong>Closed curves.</strong> On the sphere, every closed curve can be shrunk continuously to a point without leaving the sphere. On a cylinder this is not so: a curve that goes once round cannot be shrunk. A connected space in which every closed curve can be shrunk to a point is called <strong>simply connected</strong>. The spaces $\mathbb R^n$ for all $n$, and $S^n$ for $n \ge 2$, are simply connected. The cylinder and the torus are not.</p>
+<p>To record how a space fails to be simply connected, fix a point $p$ and consider closed curves that start and end at $p$. We count two of them as the same if one can be deformed continuously into the other, keeping the ends at $p$. We multiply two curves by following one and then the other, and the inverse of a curve is the same curve backwards. This makes the set of classes into a group, the <strong>fundamental group</strong> $\pi_1(M)$. For a connected manifold, a different choice of $p$ gives an isomorphic group.</p>
+<ul>
+<li>If $M$ is simply connected, $\pi_1(M)$ has only one element.</li>
+<li>For the cylinder, a closed curve is classified by the number of times it goes round, counted with sign. So $\pi_1 = \mathbb Z$.</li>
+<li>For the torus there are two such numbers, one for each direction, and $\pi_1 = \mathbb Z^2$.</li>
+<li>For $\mathbb{RP}^2$, the sphere with opposite points identified (2.02), a path on the sphere from $x$ to $-x$ becomes a closed curve. It cannot be shrunk, but going round it twice gives a curve that can. So $\pi_1$ has two elements.</li>
 </ul>
-<hr/>
-<p><em>Marked ★ = consulted directly while writing; the rest are standard references given from knowledge, not consulted here. Every code cell was executed. The torus result — no conjugate point despite a region of positive curvature — was obtained numerically and then confirmed against an independent closed form, not assumed.</em></p>
+<p><strong>The universal cover.</strong> The torus is the plane with points identified, and $\mathbb{RP}^2$ is the sphere with points identified. In both cases a simply connected space is wrapped over the manifold. This is always possible.</p>
+<p>A smooth map $\pi$ from a manifold $\tilde M$ onto $M$ is a <strong>covering map</strong> if each point of $M$ has a neighbourhood $U$ for which $\pi^{-1}(U)$ is a union of disjoint open sets, each mapped by $\pi$ diffeomorphically onto $U$. If $\tilde M$ is simply connected, we call it a <strong>universal cover</strong> of $M$.</p>
+<blockquote>
+<p><strong>Theorem (quoted).</strong> Every connected manifold $M$ has a universal cover $\pi : \tilde M \to M$, and any two are diffeomorphic. The points of $\tilde M$ above a given point of $M$ correspond one to one to the elements of $\pi_1(M)$.</p>
+</blockquote>
+<p>Above each point of the torus there is a copy of $\mathbb Z^2$ in the plane. Above each point of $\mathbb{RP}^2$ there are two points of the sphere. If $M$ has a metric, we give $\tilde M$ the pulled-back metric (4.01), so that $\pi$ is an isometry near each point. The two spaces then have the same curvature at corresponding points, and if $M$ is complete, so is $\tilde M$.</p>
+<h2 id="6.-From-curvature-to-the-shape-of-the-space">6. From curvature to the shape of the space<a class="anchor-link" href="#6.-From-curvature-to-the-shape-of-the-space">¶</a></h2><h3 id="Curvature-bounded-below-by-a-positive-number">Curvature bounded below by a positive number<a class="anchor-link" href="#Curvature-bounded-below-by-a-positive-number">¶</a></h3><blockquote>
+<p><strong>Theorem (Bonnet-Myers).</strong> Let $M$ be a complete, connected manifold of dimension $n \ge 2$, and suppose that $\mathrm{Ric}(v,v) \ge (n-1)\,k$ for every unit vector $v$, where $k &gt; 0$ is a constant. Then the diameter of $M$ is at most $\pi/\sqrt k$. It follows that $M$ is compact and $\pi_1(M)$ is finite.</p>
+</blockquote>
+<p><strong>Proof for surfaces.</strong> In dimension 2 the hypothesis says that $K \ge k$. Let $p$ and $q$ be points of $M$. By the Hopf-Rinow theorem (4.03) a shortest path from $p$ to $q$ exists and is a geodesic. By part 2 of the proposition there is a point conjugate to $p$ along this geodesic at some distance $t_0 \le \pi/\sqrt k$. By the theorem quoted in section 3, the geodesic is not shortest beyond $t_0$. So $d(p,q) \le \pi/\sqrt k$.</p>
+<p>Now $M$ is bounded, and a complete manifold that is bounded is compact, again by Hopf-Rinow. The universal cover $\tilde M$ is complete and satisfies the same bound on $K$, so it is compact too. The points above a given point of $M$ are isolated from each other. An infinite set of points in a compact space must accumulate somewhere, so there are only finitely many, and $\pi_1(M)$ is finite. $\blacksquare$</p>
+<p>In higher dimensions the argument is the same, except that one averages over $n-1$ directions at right angles to the geodesic. This is where the Ricci curvature enters. Lee gives the proof in Chapter 12.</p>
+<p><strong>Examples.</strong></p>
+<ul>
+<li>The sphere of radius $R$ has $K = 1/R^2$. The bound is $\pi R$, which is its diameter, so the bound cannot be improved.</li>
+<li>$\mathbb{RP}^2$ with $K = 1$ has diameter $\pi/2$, which is less than $\pi$. Its fundamental group has two elements.</li>
+<li>The flat torus is compact and has $K = 0$, but $\pi_1 = \mathbb Z^2$ is infinite. So the hypothesis cannot be weakened to $K \ge 0$.</li>
+<li>The paraboloid $z = x^2 + y^2$ is complete and has $K = 4/(1 + 4x^2 + 4y^2)^2$. This is positive everywhere, but the surface is not compact. The curvature must stay above a fixed positive number.</li>
+</ul>
+<h3 id="Curvature-nowhere-positive">Curvature nowhere positive<a class="anchor-link" href="#Curvature-nowhere-positive">¶</a></h3><blockquote>
+<p><strong>Theorem (Cartan-Hadamard).</strong> Let $M$ be complete and connected, with all sectional curvatures $K \le 0$. Then no two points of $M$ are conjugate along any geodesic, and $\exp_p : T_pM \to M$ is a universal cover for each $p$. If $M$ is also simply connected, $\exp_p$ is a diffeomorphism, so $M$ is diffeomorphic to $\mathbb R^n$.</p>
+</blockquote>
+<p>For surfaces, part 3 of the proposition shows that there are no conjugate points, so the differential of $\exp_p$ is invertible everywhere. It takes a further argument, which uses completeness, to show that $\exp_p$ is a covering map. We quote that step from Lee, Chapter 12. The last sentence follows, because a simply connected space is its own universal cover.</p>
+<p>The flat torus shows what happens when $M$ is not simply connected. There $\exp_p$ is the map from the plane to the torus that identifies points, and it is a universal cover but not a diffeomorphism.</p>
+<p>The theorem also tells us which spaces cannot carry such a metric. The universal cover of $S^2$ is $S^2$ itself, which is compact and so not diffeomorphic to $\mathbb R^2$. So no metric on the sphere has $K \le 0$ everywhere.</p>
+<p><strong>Further directions.</strong> The Jacobi equation has a physical meaning in general relativity. A freely falling particle follows a geodesic of spacetime, and $R(J,\dot\gamma)\dot\gamma$ gives the relative acceleration of two particles that fall side by side. This is the tidal force. We take up general relativity in 6.02.</p>
+<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><ul>
+<li>The displacement $J$ between neighbouring geodesics satisfies the Jacobi equation $\nabla_{\dot\gamma}\nabla_{\dot\gamma}J + R(J,\dot\gamma)\dot\gamma = 0$. We derived it, and checked it for two families.</li>
+<li>On a surface it becomes $j'' + Kj = 0$. Geodesics from one point meet again when $K$ is a positive constant, and never when $K \le 0$.</li>
+<li>Conjugate points are the zeros of Jacobi fields that start from zero, and also the points where $\exp_p$ has a singular differential. A geodesic is not shortest beyond a conjugate point (quoted), and it may stop being shortest earlier.</li>
+<li>We proved a comparison for the zeros of $j$. On the torus of revolution there is no conjugate point along a meridian, although $K &gt; 0$ on the outer half. We proved this from an explicit solution and checked the solution numerically.</li>
+<li>A complete manifold with $\mathrm{Ric} \ge (n-1)k &gt; 0$ has diameter at most $\pi/\sqrt k$ and a finite fundamental group. We proved this for surfaces, using the quoted theorems.</li>
+<li>A complete manifold with $K \le 0$ is covered by $\mathbb R^n$ through the exponential map. For surfaces we proved that there are no conjugate points, and we quoted the rest.</li>
+</ul>
+<p>In <strong>4.07</strong> we take the case where the curvature is the same everywhere and in every direction, and describe all the spaces with this property.</p>
+<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><p>A star (★) marks a book consulted while writing this notebook.</p>
+<ul>
+<li>★ Lee, J.M. (2018) <em>Introduction to Riemannian Manifolds</em>. Cham: Springer. doi:10.1007/978-3-319-91755-9. Chapter 10 treats Jacobi fields and conjugate points. Chapters 11 and 12 treat comparison theory and the theorems of section 6.</li>
+<li>do Carmo, M.P. (1992) <em>Riemannian Geometry</em>. Boston: Birkhäuser. Chapters 5 and 7 cover the same material, and Chapter 9 the variations of energy.</li>
+<li>Cheeger, J. and Ebin, D.G. (2008) <em>Comparison Theorems in Riemannian Geometry</em>. Providence: AMS Chelsea. The next book to read on comparison theorems.</li>
+<li>★ Callahan, J.J. (2000) <em>The Geometry of Spacetime</em>. New York: Springer. doi:10.1007/978-1-4757-6736-0. Chapter 7 treats tidal acceleration, which is the Jacobi equation in physics.</li>
+</ul>
 </div>
 </div>
 </div>
 </div>
 </main>
 </body>
+<script charset="utf-8" src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@3.5.0/plotly.min.js"></script>
+<script>
+/* Draw the Plotly charts that PlotlyToHtmlPreprocessor embedded as JSON.
+   Charts are drawn as they approach the viewport, so a page with many
+   plots stays responsive while it loads. */
+(function() {
+    var config = {
+        responsive: true,
+        displaylogo: false,
+        scrollZoom: false,
+        modeBarButtonsToRemove: ["sendDataToCloud", "lasso2d", "select2d"]
+    };
+
+    function hasScaleAnchor(layout) {
+        return Object.keys(layout).some(function(key) {
+            return /^[xy]axis\d*$/.test(key) && layout[key] && layout[key].scaleanchor;
+        });
+    }
+
+    function draw(el) {
+        if (el.getAttribute("data-drawn")) return;
+        el.setAttribute("data-drawn", "1");
+        if (typeof Plotly === "undefined") return;  // keep any static fallback
+        var fig = JSON.parse(el.querySelector("script.maxima-plotly-figure").textContent);
+        var layout = fig.layout || {};
+        // Honour the figure's width as a maximum but shrink to fit narrow
+        // screens.  Equal-scale plots (an axis with scaleanchor) also
+        // shrink their height, or plotly.js squeezes them into a tall
+        // strip; other plots keep their authored height.
+        if (layout.width) {
+            el.style.maxWidth = layout.width + "px";
+            var scale = Math.min(1, el.clientWidth / layout.width);
+            if (layout.height && scale > 0 && hasScaleAnchor(layout)) {
+                layout.height = Math.round(layout.height * scale);
+                el.style.minHeight = layout.height + "px";
+            }
+            delete layout.width;
+        }
+        layout.autosize = true;
+        var target = document.createElement("div");
+        el.appendChild(target);
+        Plotly.newPlot(target, fig.data || [], layout, config).then(function() {
+            var fallback = el.querySelector(".maxima-plotly-fallback");
+            if (fallback) fallback.parentNode.removeChild(fallback);
+            // Animated figures (ax-plots animate) carry frames that the
+            // slider and play button refer to by name.
+            if (fig.frames && fig.frames.length) {
+                return Plotly.addFrames(target, fig.frames);
+            }
+        }).catch(function(err) {
+            console.error("maxima-nbconvert: Plotly chart failed to draw", err);
+        });
+    }
+
+    function start() {
+        var charts = Array.prototype.slice.call(document.querySelectorAll(".maxima-plotly"));
+        window.addEventListener("beforeprint", function() { charts.forEach(draw); });
+        if (!("IntersectionObserver" in window)) {
+            charts.forEach(draw);
+            return;
+        }
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    observer.unobserve(entry.target);
+                    draw(entry.target);
+                }
+            });
+        }, {rootMargin: "400px 0px"});
+        charts.forEach(function(el) { observer.observe(el); });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+})();
+</script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
     document.querySelectorAll('script[type="math/tex"]').forEach(function(el) {

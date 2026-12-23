@@ -7773,117 +7773,80 @@ a.anchor-link {
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c2ddf2fb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c88f3728">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="4.07-%E2%80%94-Space-Forms-and-Constant-Curvature">4.07 — Space Forms and Constant Curvature<a class="anchor-link" href="#4.07-%E2%80%94-Space-Forms-and-Constant-Curvature">¶</a></h1><p>Stage 2 built three geometries by hand: Euclidean, spherical and hyperbolic, each as a set with a transformation group in Klein's sense. Stage 4 has been building geometry from a metric instead. This notebook shows they are the same list — and that the list is complete.</p>
-<p><strong>Constant curvature.</strong> $M$ has constant sectional curvature $K$ if $K(\sigma) = K$ for every 2-plane $\sigma$ at every point. Equivalently, the curvature tensor takes the form</p>
-<p>$$R_{ijkl} = K\,(g_{il}g_{jk} - g_{ik}g_{jl})$$</p>
-<p>in the index convention of 4.04, which up to a factor is the only tensor with Riemann's symmetries built from $g$ alone.</p>
-<p><strong>Schur's lemma.</strong> For $n \ge 3$, if $K(\sigma)$ is independent of $\sigma$ at each point — <em>isotropy</em> — then it is automatically independent of the point too. Pointwise isotropy forces global homogeneity. The contracted Bianchi identity is what does it, and dimension 2 is excluded because there is only one plane per point, so every surface is trivially isotropic.</p>
-<p><strong>Killing–Hopf.</strong> A complete, simply connected Riemannian manifold of constant curvature $K$ is isometric to exactly one of</p>
-<table>
-<thead>
-<tr>
-<th>$K$</th>
-<th>model</th>
-<th>Stage 2</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>$K &gt; 0$</td>
-<td>$S^n(1/\sqrt K)$</td>
-<td>2.07</td>
-</tr>
-<tr>
-<td>$K = 0$</td>
-<td>$\mathbb{E}^n$</td>
-<td>1.01–1.07</td>
-</tr>
-<tr>
-<td>$K &lt; 0$</td>
-<td>$H^n(1/\sqrt{-K})$</td>
-<td>2.06</td>
-</tr>
-</tbody>
-</table>
-<p>Every other constant-curvature manifold — every <strong>space form</strong> — is a quotient $\tilde M/\Gamma$ by a discrete group of isometries acting freely and properly discontinuously. The geometry is fixed by $K$; the topology is a choice of $\Gamma$.</p>
-<p><strong>Maximal symmetry.</strong> The isometry group of an $n$-dimensional Riemannian manifold has dimension at most $\tfrac12 n(n+1)$, and the three models attain it. The only other space that does is $\mathbb{RP}^n$, the quotient of the sphere by $\pm1$. In dimension 2 that is 3, matching $E(2)$, $SO(3)$ and $PSL_2(\mathbb R)$ — the three groups Stage 2 worked with. <strong>This is where Erlangen and Riemann meet.</strong> Klein starts from the group; Riemann starts from the metric; for these spaces they determine each other.</p>
+<h1 id="4.07:-Space-Forms-and-Constant-Curvature">4.07: Space Forms and Constant Curvature<a class="anchor-link" href="#4.07:-Space-Forms-and-Constant-Curvature">¶</a></h1><p>In Stage 2 we studied three geometries, Euclidean, spherical and hyperbolic, each through its group of transformations. In Stage 4 we have studied geometry through a metric. In this notebook we put the two together. We ask which manifolds have the same curvature at every point and in every direction, and find that the three geometries of Stage 2 are the basic ones, from which all the others are made.</p>
+<p>The plan is as follows.</p>
+<ol>
+<li>We define constant curvature, and show that it determines the whole curvature tensor.</li>
+<li>We find the symmetries of a metric by solving an equation for vector fields, and recover the three groups of Stage 2.</li>
+<li>We count how many symmetries a space can have, and show that a space with the largest possible number has constant curvature.</li>
+<li>We make new spaces of constant curvature by identifying points under a group.</li>
+<li>We state the classification, and list the two-dimensional cases.</li>
+<li>We show that every closed orientable surface carries a metric of constant curvature, and that its genus decides the sign.</li>
+</ol>
+<h2 id="1.-Constant-curvature">1. Constant curvature<a class="anchor-link" href="#1.-Constant-curvature">¶</a></h2><p>In 4.05 we defined the sectional curvature $K(X,Y)$ of the plane spanned by two tangent vectors. We say that $M$ has <strong>constant curvature</strong> $K$ if every plane at every point has the same sectional curvature $K$. We have met three examples: the sphere of radius $R$ with $K = 1/R^2$, Euclidean space with $K = 0$, and the hyperbolic plane with $K = -1$.</p>
+<p>In dimension 2 the curvature tensor has one independent component, so it is determined by $K$. The next result says that the same is true in any dimension when $K$ is constant.</p>
+<blockquote>
+<p><strong>Proposition.</strong> $M$ has constant curvature $K$ if and only if
+$$R_{ijkl} = K\,\bigl(g_{il}\,g_{jk} - g_{ik}\,g_{jl}\bigr) .$$</p>
+</blockquote>
+<p><strong>Proof.</strong> Suppose that the formula holds. For tangent vectors $X$ and $Y$ it gives</p>
+<p>$$\langle R(X,Y)Y, X\rangle = R_{ijkl}X^iY^jY^kX^l = K\,\bigl(|X|^2|Y|^2 - \langle X,Y\rangle^2\bigr) ,$$</p>
+<p>so the sectional curvature of every plane is $K$.</p>
+<p>Conversely, let $M$ have constant curvature $K$, and let $D_{ijkl}$ be the difference between the two sides. The right-hand side has the same symmetries as the curvature tensor (4.04), so $D$ has them too. Write $D(X,Y,Z,W) = D_{ijkl}X^iY^jZ^kW^l$. We know that $D(X,Y,Y,X) = 0$ for all $X$ and $Y$, and we must show that $D = 0$.</p>
+<ol>
+<li>Replace $Y$ by $Y + Z$ and expand. This gives $D(X,Y,Z,X) + D(X,Z,Y,X) = 0$. The two terms are equal, by exchange of the pairs followed by a change of sign in each pair. So $D(X,Y,Z,X) = 0$.</li>
+<li>Replace $X$ by $X + W$ and expand. This gives $D(X,Y,Z,W) = -D(W,Y,Z,X)$, so $D$ changes sign when we exchange the first and last vectors.</li>
+<li>$D$ also changes sign when we exchange the first two vectors, or the last two. These three exchanges generate all permutations of the four vectors, so $D$ changes sign under every exchange.</li>
+<li>The first Bianchi identity says that $D(X,Y,Z,W) + D(Y,Z,X,W) + D(Z,X,Y,W) = 0$. Each of the last two terms comes from the first by two exchanges, so all three are equal. Hence $3D = 0$. $\blacksquare$</li>
+</ol>
+<p>The next cell computes the curvature tensor for five metrics and counts the components that differ from the formula. Two of the metrics have dimension 3: the unit sphere $S^3$, and hyperbolic space $H^3$, which is the half-space $z &gt; 0$ with the metric $(dx^2 + dy^2 + dz^2)/z^2$.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=65ad653b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=844a75c3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"linearalgebra"</span><span class="p">)$</span>
+<div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"ax-plots"</span><span class="p">)$</span>
 <span class="nv">ratprint</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="no">false</span><span class="p">$</span>
-<span class="nf">ts</span><span class="p">(</span><span class="nv">e</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">trigsimp</span><span class="p">(</span><span class="nv">e</span><span class="p">))$</span>
-<span class="nf">christoffel_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">ginv</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span><span class="w">  </span><span class="nv">ginv</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">invert</span><span class="p">(</span><span class="nv">g</span><span class="p">)),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
-<span class="w">    </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">ginv</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">l</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">j</span><span class="p">][</span><span class="nv">l</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span>
-<span class="w">                        </span><span class="o">+</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">l</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span>
-<span class="w">                        </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">l</span><span class="p">])</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="w"> </span><span class="p">),</span>
-<span class="w">    </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">riem_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">G</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">G</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">christoffel_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
-<span class="w">    </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span>
-<span class="w">        </span><span class="o">+</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">G</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">G</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">),</span>
-<span class="w">    </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">riem_low_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">Rr</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">Rr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">riem_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
-<span class="w">    </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">g</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">Rr</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">),</span>
-<span class="w">    </span><span class="nv">l</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
+<span class="nf">assume</span><span class="p">(</span><span class="nv">R</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="no">%pi</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="no">%pi</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="no">%pi</span><span class="p">)$</span>
+<span class="nf">simp_</span><span class="p">(</span><span class="nv">e</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">trigsimp</span><span class="p">(</span><span class="nv">e</span><span class="p">))$</span>
 
-<span class="nf">assume</span><span class="p">(</span><span class="nv">R0</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="no">%pi</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">ch</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">ch</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="no">%pi</span><span class="p">,</span><span class="w"> </span><span class="nv">te</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">te</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="no">%pi</span><span class="p">)$</span>
+<span class="nf">christoffel</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">x</span><span class="p">),</span><span class="w"> </span><span class="nv">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">invert</span><span class="p">(</span><span class="nv">g</span><span class="p">))],</span>
+<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">simp_</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nv">h</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">l</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">j</span><span class="p">][</span><span class="nv">l</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">l</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span>
+<span class="w">    </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">[</span><span class="nv">l</span><span class="p">])),</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">))$</span>
 
-<span class="cm">/* --- The constant-curvature form of the Riemann tensor --- */</span>
-<span class="cm">/* Our index order is Rm[i][j][k][l] = Rm_{ijkl} with the lowered index LAST</span>
-<span class="cm">   (4.04).  In that convention the model form reads</span>
-<span class="cm">      Rm_{ijkl} = K ( g_{il} g_{jk} − g_{ik} g_{jl} ),</span>
-<span class="cm">   which is the standard  K(g_ik g_jl − g_il g_jk)  with the last two</span>
-<span class="cm">   indices swapped.  We test both orderings and report which matches, rather</span>
-<span class="cm">   than asserting one. */</span>
-<span class="nf">model_form</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">K</span><span class="p">,</span><span class="w"> </span><span class="nv">sgn</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">g</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
-<span class="w">    </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nv">sgn</span><span class="o">*</span><span class="nv">K</span><span class="o">*</span><span class="p">(</span><span class="w"> </span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">]</span><span class="o">*</span><span class="nv">g</span><span class="p">[</span><span class="nv">j</span><span class="p">][</span><span class="nv">l</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">l</span><span class="p">]</span><span class="o">*</span><span class="nv">g</span><span class="p">[</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">]</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">),</span>
-<span class="w">    </span><span class="nv">l</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
+<span class="cm">/* The components R_ijkl with the last index lowered, as in 4.04 */</span>
+<span class="nf">curvature_low</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">x</span><span class="p">),</span><span class="w"> </span><span class="nv">G</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">christoffel</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">),</span><span class="w"> </span><span class="nv">up</span><span class="p">],</span>
+<span class="w">  </span><span class="nv">up</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">simp_</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span>
+<span class="w">       </span><span class="o">+</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">G</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">G</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">)),</span>
+<span class="w">       </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span>
+<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">simp_</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">up</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">)),</span>
+<span class="w">       </span><span class="nv">l</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">))$</span>
 
-<span class="nf">maxdev</span><span class="p">(</span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="nv">B</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">m</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="nv">i</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">j</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">k</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">l</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="k">do</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nf">ts</span><span class="p">(</span><span class="nv">A</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">][</span><span class="nv">l</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">B</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">][</span><span class="nv">l</span><span class="p">])</span><span class="w"> </span><span class="o">#</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">m</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">  </span><span class="nv">m</span><span class="w"> </span><span class="p">)$</span>
+<span class="cm">/* Count the components for which R_ijkl differs from K (g_il g_jk - g_ik g_jl) */</span>
+<span class="nf">compare</span><span class="p">(</span><span class="nv">name</span><span class="p">,</span><span class="w"> </span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">K</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">x</span><span class="p">),</span><span class="w"> </span><span class="nv">Rm</span><span class="p">,</span><span class="w"> </span><span class="nv">bad</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span>
+<span class="w">  </span><span class="nv">Rm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">curvature_low</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">),</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="nv">n</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">j</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="nv">n</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">k</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="nv">n</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">l</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="nv">n</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nf">simp_</span><span class="p">(</span><span class="nv">Rm</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">][</span><span class="nv">l</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">K</span><span class="o">*</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">l</span><span class="p">]</span><span class="o">*</span><span class="nv">g</span><span class="p">[</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">]</span><span class="o">*</span><span class="nv">g</span><span class="p">[</span><span class="nv">j</span><span class="p">][</span><span class="nv">l</span><span class="p">]))</span><span class="w"> </span><span class="o">#</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">bad</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">bad</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="nv">name</span><span class="p">,</span><span class="w"> </span><span class="s">"  K = "</span><span class="p">,</span><span class="w"> </span><span class="nv">K</span><span class="p">,</span><span class="w"> </span><span class="s">"   components that differ: "</span><span class="p">,</span><span class="w"> </span><span class="nv">bad</span><span class="p">,</span><span class="w"> </span><span class="s">" of "</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="o">^</span><span class="mi">4</span><span class="p">))$</span>
 
-<span class="nf">check_form</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">,</span><span class="w"> </span><span class="nv">K</span><span class="p">,</span><span class="w"> </span><span class="nv">label</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">Rm</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">Rm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">riem_low_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   "</span><span class="p">,</span><span class="w"> </span><span class="nv">label</span><span class="p">,</span><span class="w"> </span><span class="s">":  mismatches with +K(g_ik g_jl − g_il g_jk) = "</span><span class="p">,</span>
-<span class="w">        </span><span class="nf">maxdev</span><span class="p">(</span><span class="nv">Rm</span><span class="p">,</span><span class="w"> </span><span class="nf">model_form</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">K</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="nv">n_</span><span class="p">),</span>
-<span class="w">        </span><span class="s">" ;  with −K(...) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">maxdev</span><span class="p">(</span><span class="nv">Rm</span><span class="p">,</span><span class="w"> </span><span class="nf">model_form</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">K</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="nv">n_</span><span class="p">))</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">"Rm_{ijkl} = ±K (g_ik g_jl − g_il g_jk)  —  which sign fits?"</span><span class="p">)$</span>
-<span class="nf">check_form</span><span class="p">(</span><span class="nf">matrix</span><span class="p">([</span><span class="nv">R0</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="nv">R0</span><span class="o">^</span><span class="mi">2</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">]),</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="nv">v</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="nv">R0</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s">"S²(R₀)     "</span><span class="p">)$</span>
-<span class="nf">check_form</span><span class="p">(</span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="o">/</span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="o">/</span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">]),</span><span class="w">        </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="nv">y</span><span class="p">],</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w">     </span><span class="s">"H²         "</span><span class="p">)$</span>
-<span class="nf">check_form</span><span class="p">(</span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="nv">rr</span><span class="o">^</span><span class="mi">2</span><span class="p">]),</span><span class="w">             </span><span class="p">[</span><span class="nv">rr</span><span class="p">,</span><span class="nv">th</span><span class="p">],</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="s">"E² (polar) "</span><span class="p">)$</span>
-<span class="nf">check_form</span><span class="p">(</span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="nf">sin</span><span class="p">(</span><span class="nv">ch</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="nf">sin</span><span class="p">(</span><span class="nv">ch</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">te</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">]),</span>
-<span class="w">           </span><span class="p">[</span><span class="nv">ch</span><span class="p">,</span><span class="nv">te</span><span class="p">,</span><span class="nv">ph</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"S³(1)      "</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"Zero mismatches in the −K column throughout: with the lowered index"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"in the LAST slot the model form carries a minus sign relative to the"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"textbook statement, which places it FIRST.  Same tensor, same K —"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"only the index convention differs.  (4.04 recorded the same trap.)"</span><span class="p">)$</span>
+<span class="nf">compare</span><span class="p">(</span><span class="s">"sphere of radius R     "</span><span class="p">,</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="nv">R</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">R</span><span class="o">^</span><span class="mi">2</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">]),</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="nv">R</span><span class="o">^</span><span class="mi">2</span><span class="p">)$</span>
+<span class="nf">compare</span><span class="p">(</span><span class="s">"plane, polar           "</span><span class="p">,</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">r</span><span class="o">^</span><span class="mi">2</span><span class="p">]),</span><span class="w"> </span><span class="p">[</span><span class="nv">r</span><span class="p">,</span><span class="w"> </span><span class="nv">th</span><span class="p">],</span><span class="w"> </span><span class="mi">0</span><span class="p">)$</span>
+<span class="nf">compare</span><span class="p">(</span><span class="s">"hyperbolic half-plane  "</span><span class="p">,</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="o">/</span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">]),</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">],</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)$</span>
+<span class="nf">compare</span><span class="p">(</span><span class="s">"unit sphere S^3        "</span><span class="p">,</span>
+<span class="w">        </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">a</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">a</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">b</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">]),</span><span class="w"> </span><span class="p">[</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">,</span><span class="w"> </span><span class="nv">c</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">)$</span>
+<span class="nf">compare</span><span class="p">(</span><span class="s">"hyperbolic space H^3   "</span><span class="p">,</span><span class="w"> </span><span class="nf">ident</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">/</span><span class="nv">z</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">],</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)$</span>
 </pre></div>
 </div>
 </div>
@@ -7896,302 +7859,371 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Rm_{ijkl} = ±K (g_ik g_jl − g_il g_jk)  —  which sign fits?
-    S²(R₀)      :  mismatches with +K(g_ik g_jl − g_il g_jk) =  4
-    ;  with −K(...) =  0
-    H²          :  mismatches with +K(g_ik g_jl − g_il g_jk) =  4
-    ;  with −K(...) =  0
-    E² (polar)  :  mismatches with +K(g_ik g_jl − g_il g_jk) =  0
-    ;  with −K(...) =  0
-    S³(1)       :  mismatches with +K(g_ik g_jl − g_il g_jk) =  12
-    ;  with −K(...) =  0
-Zero mismatches in the −K column throughout: with the lowered index
-in the LAST slot the model form carries a minus sign relative to the
-textbook statement, which places it FIRST.  Same tensor, same K —
-only the index convention differs.  (4.04 recorded the same trap.)</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2584ad99">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Killing fields: the Erlangen group, recovered from the metric --- */</span>
-<span class="cm">/* X is Killing iff the Lie derivative of g along X vanishes:</span>
-<span class="cm">      (L_X g)_ij = X^k ∂_k g_ij + g_kj ∂_i X^k + g_ik ∂_j X^k = 0. */</span>
-<span class="nf">lie_g</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">,</span><span class="w"> </span><span class="nv">X</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">genmatrix</span><span class="p">(</span><span class="w"> </span><span class="nf">lambda</span><span class="p">([</span><span class="nv">i</span><span class="p">,</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nf">ts</span><span class="p">(</span>
-<span class="w">      </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">X</span><span class="p">[</span><span class="nv">k</span><span class="p">]</span><span class="o">*</span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">k</span><span class="p">]),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span>
-<span class="w">    </span><span class="o">+</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">g</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">j</span><span class="p">]</span><span class="o">*</span><span class="nf">diff</span><span class="p">(</span><span class="nv">X</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">i</span><span class="p">]),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span>
-<span class="w">    </span><span class="o">+</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">]</span><span class="o">*</span><span class="nf">diff</span><span class="p">(</span><span class="nv">X</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">j</span><span class="p">]),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)),</span><span class="w"> </span><span class="nv">n_</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">"EUCLIDEAN PLANE, g = dx² + dy²"</span><span class="p">)$</span>
-<span class="nv">gE</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">X</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">]]</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   X = "</span><span class="p">,</span><span class="w"> </span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="s">"   L_X g = "</span><span class="p">,</span><span class="w"> </span><span class="nf">lie_g</span><span class="p">(</span><span class="nv">gE</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="nv">y</span><span class="p">],</span><span class="w"> </span><span class="nv">X</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   two translations and one rotation: dim Isom = 3 = ½n(n+1) ✓"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   that is E(2), the group of 1.02–1.04."</span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"UNIT SPHERE, g = du² + sin²u dv²   (u polar, v azimuthal)"</span><span class="p">)$</span>
-<span class="nv">gS</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">])$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">X</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span>
-<span class="w">          </span><span class="p">[</span><span class="nf">sin</span><span class="p">(</span><span class="nv">v</span><span class="p">),</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">v</span><span class="p">)</span><span class="o">*</span><span class="nf">cos</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">/</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)],</span>
-<span class="w">          </span><span class="p">[</span><span class="nf">cos</span><span class="p">(</span><span class="nv">v</span><span class="p">),</span><span class="w"> </span><span class="o">-</span><span class="nf">sin</span><span class="p">(</span><span class="nv">v</span><span class="p">)</span><span class="o">*</span><span class="nf">cos</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">/</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)]]</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="p">(</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   X = "</span><span class="p">,</span><span class="w"> </span><span class="nv">X</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"      L_X g = "</span><span class="p">,</span><span class="w"> </span><span class="nf">lie_g</span><span class="p">(</span><span class="nv">gS</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="nv">v</span><span class="p">],</span><span class="w"> </span><span class="nv">X</span><span class="p">))</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   the three rotations about the coordinate axes: dim = 3 ✓"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   that is SO(3), the group of 2.07."</span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"HYPERBOLIC HALF-PLANE, g = (dx² + dy²)/y²"</span><span class="p">)$</span>
-<span class="nv">gH</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="o">/</span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="o">/</span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">])$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">X</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="o">^</span><span class="mi">2</span><span class="o">-</span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">x</span><span class="o">*</span><span class="nv">y</span><span class="p">]]</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   X = "</span><span class="p">,</span><span class="w"> </span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="s">"   L_X g = "</span><span class="p">,</span><span class="w"> </span><span class="nf">lie_g</span><span class="p">(</span><span class="nv">gH</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="nv">y</span><span class="p">],</span><span class="w"> </span><span class="nv">X</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   translation, dilation, special conformal: dim = 3 ✓"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   these are the generators of PSL₂(ℝ), the group of 2.06."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   In the complex coordinate z = x + iy the three fields are"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   1, z and z², whose flows are z ↦ z+t, z ↦ e^t z and"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   z ↦ z/(1−tz) — Möbius transformations, which is exactly what"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   2.06 obtained from circle geometry with no metric in sight."</span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"A SURFACE THAT IS NOT A SPACE FORM: torus of revolution"</span><span class="p">)$</span>
-<span class="nv">gT</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,(</span><span class="mi">2</span><span class="o">+</span><span class="nf">cos</span><span class="p">(</span><span class="nv">u</span><span class="p">))</span><span class="o">^</span><span class="mi">2</span><span class="p">])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   X = "</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="s">"   L_X g = "</span><span class="p">,</span><span class="w"> </span><span class="nf">lie_g</span><span class="p">(</span><span class="nv">gT</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="nv">v</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]),</span>
-<span class="w">      </span><span class="s">"   (rotation ✓)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   X = "</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="s">"   L_X g = "</span><span class="p">,</span><span class="w"> </span><span class="nf">lie_g</span><span class="p">(</span><span class="nv">gT</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="nv">v</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      not Killing — the offending entry is ∂_u(f²) ≠ 0."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Its curvature is non-constant (4.06), so dim Isom &lt; 3, because"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   maximal symmetry forces constant curvature.  The converse needs"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   more: the flat torus has K = 0 everywhere, and dim Isom = 2."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>EUCLIDEAN PLANE, g = dx² + dy²
-   X =  [1,0]    L_X g =  matrix([0,0],[0,0])
-   X =  [0,1]    L_X g =  matrix([0,0],[0,0])
-   X =  [-y,x]    L_X g =  matrix([0,0],[0,0])
-   two translations and one rotation: dim Isom = 3 = ½n(n+1) ✓
-   that is E(2), the group of 1.02–1.04.
-UNIT SPHERE, g = du² + sin²u dv²   (u polar, v azimuthal)
-   X =  [0,1]
-      L_X g =  matrix([0,0],[0,0])
-   X =  [sin(v),(cos(u)*cos(v))/sin(u)]
-      L_X g =  matrix([0,0],[0,0])
-   X =  [cos(v),-((cos(u)*sin(v))/sin(u))]
-      L_X g =  matrix([0,0],[0,0])
-   the three rotations about the coordinate axes: dim = 3 ✓
-   that is SO(3), the group of 2.07.
-HYPERBOLIC HALF-PLANE, g = (dx² + dy²)/y²
-   X =  [1,0]    L_X g =  matrix([0,0],[0,0])
-   X =  [x,y]    L_X g =  matrix([0,0],[0,0])
-   X =  [x^2-y^2,2*x*y]    L_X g =  matrix([0,0],[0,0])
-   translation, dilation, special conformal: dim = 3 ✓
-   these are the generators of PSL₂(ℝ), the group of 2.06.
-   In the complex coordinate z = x + iy the three fields are
-   1, z and z², whose flows are z ↦ z+t, z ↦ e^t z and
-   z ↦ z/(1−tz) — Möbius transformations, which is exactly what
-   2.06 obtained from circle geometry with no metric in sight.
-A SURFACE THAT IS NOT A SPACE FORM: torus of revolution
-   X =  [0,1]    L_X g =  matrix([0,0],[0,0])    (rotation ✓)
-   X =  [1,0]    L_X g =  matrix([0,0],[0,(-(2*cos(u))-4)*sin(u)])
-      not Killing — the offending entry is ∂_u(f²) ≠ 0.
-   Its curvature is non-constant (4.06), so dim Isom &lt; 3, because
-   maximal symmetry forces constant curvature.  The converse needs
-   more: the flat torus has K = 0 everywhere, and dim Isom = 2.</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9ca66ed7">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Which topologies admit which curvature?  Gauss–Bonnet decides. --- */</span>
-<span class="cm">/* For a closed surface of constant curvature K,  K·Area = 2πχ  (3.08),</span>
-<span class="cm">   so the SIGN of K is forced by the topology and nothing else. */</span>
-<span class="nf">chi</span><span class="p">(</span><span class="nv">gen</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">gen</span><span class="p">$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"closed orientable surfaces, constant curvature:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   genus   χ    sign of K   model geometry"</span><span class="p">)$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">gen</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">c</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">c</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">chi</span><span class="p">(</span><span class="nv">gen</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   "</span><span class="p">,</span><span class="w"> </span><span class="nv">gen</span><span class="p">,</span><span class="w"> </span><span class="s">"     "</span><span class="p">,</span><span class="w"> </span><span class="nv">c</span><span class="p">,</span><span class="w"> </span><span class="s">"    "</span><span class="p">,</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="nv">c</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="s">" K &gt; 0 "</span><span class="w"> </span><span class="k">elseif</span><span class="w"> </span><span class="nv">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="s">" K = 0 "</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">" K &lt; 0 "</span><span class="p">,</span>
-<span class="w">        </span><span class="s">"   "</span><span class="p">,</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="nv">c</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="s">"S²"</span><span class="w"> </span><span class="k">elseif</span><span class="w"> </span><span class="nv">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="s">"E²"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"H²"</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"Exactly one genus is spherical and exactly one is flat; every other"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"closed orientable surface is hyperbolic.  Hyperbolic geometry is the"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"generic case — which is why 6.04 spends its time there."</span><span class="p">)$</span>
-
-<span class="cm">/* Areas, normalised to K = −1 */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"hyperbolic surfaces with K = −1:  Area = 2π|χ| = 4π(g−1)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   genus    Gauss–Bonnet 2π|χ|      polygon area (4g−2)π − 2π"</span><span class="p">)$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">gen</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   "</span><span class="p">,</span><span class="w"> </span><span class="nv">gen</span><span class="p">,</span><span class="w"> </span><span class="s">"        "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="o">*</span><span class="nf">abs</span><span class="p">(</span><span class="nf">chi</span><span class="p">(</span><span class="nv">gen</span><span class="p">))),</span>
-<span class="w">        </span><span class="s">"          "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">((</span><span class="mi">4</span><span class="o">*</span><span class="nv">gen</span><span class="o">-</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="no">%pi</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="p">))</span><span class="w"> </span><span class="p">$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"The second column is independent: a genus-g surface is a regular"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"hyperbolic 4g-gon with its sides glued, all 4g vertices meeting at one"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"point so the angles sum to 2π, and the area of a hyperbolic m-gon is"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"(m−2)π − Σangles.  Two unrelated routes, identical numbers."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   genus 2: an octagon with all angles π/4, area = 6π − 2π = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">float</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="no">%pi</span><span class="p">))$</span>
-
-<span class="cm">/* --- The complete lists in dimension 2 --- */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"COMPLETE 2-DIMENSIONAL SPACE FORMS (all quotients of a model):"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K &gt; 0 :  S²,  ℝP² = S²/±                              — 2 of them"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K = 0 :  E²,  cylinder,  Möbius band,  torus,  Klein bottle"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"                                                          — 5 of them"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K &lt; 0 :  infinitely many — every genus ≥ 2 surface, and"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"            for each genus a whole moduli space of them"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"The geometry is determined by K alone; the topology is the choice of"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"discrete group Γ.  That is the Killing–Hopf theorem in one sentence."</span><span class="p">)$</span>
-
-<span class="cm">/* --- Sanity: quotients really do inherit the curvature --- */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"Quotients are LOCAL isometries, so curvature is inherited exactly:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   flat torus ℝ²/ℤ²      : g = dx² + dy² in every chart, so K = 0"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   ℝP² = S²(1)/±         : K = 1, but diam = π/2, not π (4.06)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"Curvature is local; topology is global.  Constant curvature pins down"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"the first completely and constrains — but does not determine — the second."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>closed orientable surfaces, constant curvature:
-   genus   χ    sign of K   model geometry
-    0       2       K &gt; 0      S²
-    1       0       K = 0      E²
-    2       -2       K &lt; 0      H²
-    3       -4       K &lt; 0      H²
-    4       -6       K &lt; 0      H²
-Exactly one genus is spherical and exactly one is flat; every other
-closed orientable surface is hyperbolic.  Hyperbolic geometry is the
-generic case — which is why 6.04 spends its time there.
-hyperbolic surfaces with K = −1:  Area = 2π|χ| = 4π(g−1)
-   genus    Gauss–Bonnet 2π|χ|      polygon area (4g−2)π − 2π
-    2          12.566370614359172            12.566370614359172
-    3          25.132741228718345            25.132741228718345
-    4          37.69911184307752            37.69911184307752
-    5          50.26548245743669            50.26548245743669
-The second column is independent: a genus-g surface is a regular
-hyperbolic 4g-gon with its sides glued, all 4g vertices meeting at one
-point so the angles sum to 2π, and the area of a hyperbolic m-gon is
-(m−2)π − Σangles.  Two unrelated routes, identical numbers.
-   genus 2: an octagon with all angles π/4, area = 6π − 2π =
-  12.566370614359172
-COMPLETE 2-DIMENSIONAL SPACE FORMS (all quotients of a model):
-   K &gt; 0 :  S²,  ℝP² = S²/±                              — 2 of them
-   K = 0 :  E²,  cylinder,  Möbius band,  torus,  Klein bottle
-                                                          — 5 of them
-   K &lt; 0 :  infinitely many — every genus ≥ 2 surface, and
-            for each genus a whole moduli space of them
-The geometry is determined by K alone; the topology is the choice of
-discrete group Γ.  That is the Killing–Hopf theorem in one sentence.
-Quotients are LOCAL isometries, so curvature is inherited exactly:
-   flat torus ℝ²/ℤ²      : g = dx² + dy² in every chart, so K = 0
-   ℝP² = S²(1)/±         : K = 1, but diam = π/2, not π (4.06)
-Curvature is local; topology is global.  Constant curvature pins down
-the first completely and constrains — but does not determine — the second.</pre>
+<pre>sphere of radius R        K =  1/R^2    components that differ:  0  of  16
+plane, polar              K =  0    components that differ:  0  of  16
+hyperbolic half-plane     K =  -1    components that differ:  0  of  16
+unit sphere S^3           K =  1    components that differ:  0  of  81
+hyperbolic space H^3      K =  -1    components that differ:  0  of  81</pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6c08b6a9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=509b9066">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><p>$$\dim\mathrm{Isom}(M) = \tfrac12 n(n+1) \qquad \Longrightarrow \qquad R_{ijkl} = K\,(g_{il}g_{jk} - g_{ik}g_{jl})$$</p>
-<p>The converse holds when $M$ is also complete and simply connected.</p>
-<p><strong>The model form, checked rather than asserted.</strong> Both sign conventions were tested against the computed Riemann tensor for $S^2(R_0)$, $H^2$, $E^2$ and $S^3$. With the lowered index in the <strong>last</strong> slot — this repo's convention since 4.04 — the fit is the <em>negative</em> of the textbook expression, with zero mismatches out of 16 (and 81 for $S^3$). The textbook form lowers into the first slot. Same tensor, same $K$; the sign is bookkeeping, and 4.04 was caught by exactly this before.</p>
-<p><strong>Stage 2's three groups, recovered from three metrics.</strong> The Killing equation $\mathcal{L}_Xg = 0$ was solved by verification on each model, and each has a 3-dimensional solution space — the maximum $\tfrac12 n(n+1)$ for $n=2$:</p>
+<p>The formula holds for all five.</p>
+<p>Our definition asks for two things: that $K$ does not depend on the plane, and that it does not depend on the point. In dimension 3 or more the second follows from the first.</p>
+<blockquote>
+<p><strong>Schur's lemma (quoted).</strong> Let $M$ be connected, of dimension $n \ge 3$. If the sectional curvature at each point is the same for all planes at that point, then it is also the same at all points.</p>
+</blockquote>
+<p>Lee proves this in Chapter 7, using an identity for the derivatives of the curvature tensor. In dimension 2 there is only one plane at each point, so the hypothesis always holds and tells us nothing. The torus of revolution in 4.06 shows that the conclusion is then false.</p>
+<h2 id="2.-The-symmetries-of-a-metric">2. The symmetries of a metric<a class="anchor-link" href="#2.-The-symmetries-of-a-metric">¶</a></h2><p>Klein described a geometry by its group of transformations (2.01). For a manifold with a metric, the natural group is the group of <strong>isometries</strong>, the diffeomorphisms $\varphi : M \to M$ that preserve the metric (4.01). We can look for them by looking first at families of isometries.</p>
+<p><strong>Example.</strong> On the hyperbolic half-plane, with $ds^2 = (dx^2 + dy^2)/y^2$, the map $\varphi_t(x,y) = (e^tx, e^ty)$ is an isometry for each $t$, because the factor $e^{2t}$ cancels between numerator and denominator. As $t$ varies, each point moves along a curve. Its velocity at $t = 0$ is the vector $x\,\partial_x + y\,\partial_y$. So the family gives a vector field.</p>
+<p>In general, let $X$ be a vector field, and let $\varphi_t(p)$ be the point reached from $p$ after time $t$ along the curve whose velocity is $X$ at each of its points. The maps $\varphi_t$ are called the <strong>flow</strong> of $X$.</p>
+<blockquote>
+<p><strong>Definition.</strong> $X$ is a <strong>Killing field</strong> if its flow consists of isometries.</p>
+</blockquote>
+<p>The name is that of the mathematician Wilhelm Killing.</p>
+<p><strong>The equation.</strong> The condition that $\varphi_t$ is an isometry reads, in coordinates,</p>
+<p>$$g_{ij}(\varphi_t(x))\,\frac{\partial\varphi_t^i}{\partial x^a}\,\frac{\partial\varphi_t^j}{\partial x^b} = g_{ab}(x) .$$</p>
+<p>For small $t$ we have $\varphi_t^i(x) = x^i + t\,X^i(x) + \cdots$. We differentiate at $t = 0$ with the product rule. The first factor gives $X^k\partial_kg_{ab}$, and the others give the derivatives of $X$. The result is the <strong>Killing equation</strong></p>
+<p>$$X^k\,\partial_kg_{ab} + g_{kb}\,\partial_aX^k + g_{ak}\,\partial_bX^k = 0 .$$</p>
+<p>Conversely, a field that satisfies this equation is a Killing field. Since $\varphi_{t+h} = \varphi_h\circ\varphi_t$, the derivative of the left-hand side of the isometry condition is zero for every $t$, so that side keeps the value it has at $t = 0$, which is $g_{ab}$.</p>
+<p>The equation is linear in $X$, so the Killing fields form a vector space. The next cell tests three fields on each of the three model surfaces.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=aed9625f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* Left-hand side of the Killing equation, as a matrix with rows a and columns b */</span>
+<span class="nf">killing</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">X</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">x</span><span class="p">)],</span>
+<span class="w">  </span><span class="nf">genmatrix</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">],</span><span class="w"> </span><span class="nf">simp_</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nv">X</span><span class="p">[</span><span class="nv">k</span><span class="p">]</span><span class="o">*</span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">a</span><span class="p">][</span><span class="nv">b</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">[</span><span class="nv">k</span><span class="p">])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">g</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">b</span><span class="p">]</span><span class="o">*</span><span class="nf">diff</span><span class="p">(</span><span class="nv">X</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">[</span><span class="nv">a</span><span class="p">])</span>
+<span class="w">                                     </span><span class="o">+</span><span class="w"> </span><span class="nv">g</span><span class="p">[</span><span class="nv">a</span><span class="p">][</span><span class="nv">k</span><span class="p">]</span><span class="o">*</span><span class="nf">diff</span><span class="p">(</span><span class="nv">X</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">[</span><span class="nv">b</span><span class="p">]),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">))),</span><span class="w"> </span><span class="nv">n</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">))$</span>
+
+<span class="nv">g_E</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ident</span><span class="p">(</span><span class="mi">2</span><span class="p">)$</span><span class="w">   </span><span class="nv">g_S</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">])$</span><span class="w">   </span><span class="nv">g_H</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ident</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">$</span>
+<span class="k">for</span><span class="w"> </span><span class="nv">X</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">]]</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"plane,      X = "</span><span class="p">,</span><span class="w"> </span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="s">"  "</span><span class="p">,</span><span class="w"> </span><span class="nf">killing</span><span class="p">(</span><span class="nv">g_E</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">],</span><span class="w"> </span><span class="nv">X</span><span class="p">))$</span>
+<span class="k">for</span><span class="w"> </span><span class="nv">X</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nf">sin</span><span class="p">(</span><span class="nv">v</span><span class="p">),</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">v</span><span class="p">)</span><span class="o">*</span><span class="nf">cos</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">/</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)],</span><span class="w"> </span><span class="p">[</span><span class="nf">cos</span><span class="p">(</span><span class="nv">v</span><span class="p">),</span><span class="w"> </span><span class="o">-</span><span class="nf">sin</span><span class="p">(</span><span class="nv">v</span><span class="p">)</span><span class="o">*</span><span class="nf">cos</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">/</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)]]</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"sphere,     X = "</span><span class="p">,</span><span class="w"> </span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="s">"  "</span><span class="p">,</span><span class="w"> </span><span class="nf">killing</span><span class="p">(</span><span class="nv">g_S</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">],</span><span class="w"> </span><span class="nv">X</span><span class="p">))$</span>
+<span class="k">for</span><span class="w"> </span><span class="nv">X</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">x</span><span class="o">*</span><span class="nv">y</span><span class="p">]]</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"half-plane, X = "</span><span class="p">,</span><span class="w"> </span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="s">"  "</span><span class="p">,</span><span class="w"> </span><span class="nf">killing</span><span class="p">(</span><span class="nv">g_H</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">],</span><span class="w"> </span><span class="nv">X</span><span class="p">))$</span>
+
+<span class="cm">/* The sphere fields as vectors in space, compared with rotation velocities e x sigma */</span>
+<span class="nv">sigma</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">*</span><span class="nf">cos</span><span class="p">(</span><span class="nv">v</span><span class="p">),</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">v</span><span class="p">),</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">u</span><span class="p">)]$</span>
+<span class="nf">cr</span><span class="p">(</span><span class="nv">p</span><span class="p">,</span><span class="w"> </span><span class="nv">q</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">[</span><span class="nv">p</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="nv">q</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">*</span><span class="nv">q</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">*</span><span class="nv">q</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="nv">q</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="nv">q</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="nv">q</span><span class="p">[</span><span class="mi">1</span><span class="p">]]$</span>
+<span class="nf">push</span><span class="p">(</span><span class="nv">X</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nv">X</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="nf">diff</span><span class="p">(</span><span class="nv">sigma</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">X</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="nf">diff</span><span class="p">(</span><span class="nv">sigma</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"sphere fields minus rotation velocities: "</span><span class="p">,</span>
+<span class="w">  </span><span class="nf">simp_</span><span class="p">(</span><span class="nf">push</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">cr</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">sigma</span><span class="p">)),</span>
+<span class="w">  </span><span class="nf">simp_</span><span class="p">(</span><span class="nf">push</span><span class="p">([</span><span class="nf">sin</span><span class="p">(</span><span class="nv">v</span><span class="p">),</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">v</span><span class="p">)</span><span class="o">*</span><span class="nf">cos</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">/</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">cr</span><span class="p">([</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="nv">sigma</span><span class="p">)),</span>
+<span class="w">  </span><span class="nf">simp_</span><span class="p">(</span><span class="nf">push</span><span class="p">([</span><span class="nf">cos</span><span class="p">(</span><span class="nv">v</span><span class="p">),</span><span class="w"> </span><span class="o">-</span><span class="nf">sin</span><span class="p">(</span><span class="nv">v</span><span class="p">)</span><span class="o">*</span><span class="nf">cos</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">/</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">cr</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="nv">sigma</span><span class="p">)))$</span>
+
+<span class="cm">/* The third half-plane field is w^2 in the complex coordinate w = x + iy. Its flow: */</span>
+<span class="nv">flow</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">w</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">t</span><span class="o">*</span><span class="nv">w</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"flow of w^2:  d(flow)/dt - flow^2 = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">flow</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">flow</span><span class="o">^</span><span class="mi">2</span><span class="p">),</span>
+<span class="w">      </span><span class="s">"   at t = 0: "</span><span class="p">,</span><span class="w"> </span><span class="nf">subst</span><span class="p">(</span><span class="nv">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">flow</span><span class="p">))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>plane,      X =  [1,0]    matrix([0,0],[0,0])
+plane,      X =  [0,1]    matrix([0,0],[0,0])
+plane,      X =  [-y,x]    matrix([0,0],[0,0])
+sphere,     X =  [0,1]    matrix([0,0],[0,0])
+sphere,     X =  [sin(v),(cos(u)*cos(v))/sin(u)]    matrix([0,0],[0,0])
+sphere,     X =  [cos(v),-((cos(u)*sin(v))/sin(u))]    matrix([0,0],[0,0])
+half-plane, X =  [1,0]    matrix([0,0],[0,0])
+half-plane, X =  [x,y]    matrix([0,0],[0,0])
+half-plane, X =  [x^2-y^2,2*x*y]    matrix([0,0],[0,0])
+sphere fields minus rotation velocities:  [0,0,0] [0,0,0] [0,0,0]
+flow of w^2:  d(flow)/dt - flow^2 =  0    at t = 0:  w</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3a9aa7d6">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>All nine fields satisfy the equation. We can recognise the flows.</p>
+<ul>
+<li><strong>Plane.</strong> The fields $\partial_x$ and $\partial_y$ generate translations, and $-y\,\partial_x + x\,\partial_y$ generates rotations about the origin. Together they give the rotations and translations of $E(2)$, the group of 1.02.</li>
+<li><strong>Sphere.</strong> A rotation about the axis $e$ moves the point $\sigma$ with velocity $e\times\sigma$. The cell shows that the three fields are the rotations about the axes $e_3$, $-e_1$ and $e_2$. Together they give $SO(3)$, the group of 2.07.</li>
+<li><strong>Half-plane.</strong> In the complex coordinate $w = x + iy$ the three fields are $1$, $w$ and $w^2$. Their flows are $w \mapsto w + t$, $w \mapsto e^tw$ and $w \mapsto w/(1 - tw)$. These are Möbius transformations with real coefficients, and they generate $PSL_2(\mathbb R)$, the group of 2.06.</li>
+</ul>
+<p>In 2.06 we chose the group first and took the metric that it preserves. Here we started from the metric and found the group.</p>
+<h2 id="3.-How-many-symmetries-can-a-space-have?">3. How many symmetries can a space have?<a class="anchor-link" href="#3.-How-many-symmetries-can-a-space-have?">¶</a></h2><p>Each of the three surfaces has a three-dimensional space of Killing fields. We now show that a surface cannot have more.</p>
+<p>An isometry preserves the metric, so it preserves the Levi-Civita connection and carries geodesics to geodesics. Therefore, for each point $p$ and tangent vector $v$,</p>
+<p>$$\varphi(\exp_p(v)) = \exp_{\varphi(p)}\bigl(d\varphi_p(v)\bigr) .$$</p>
+<p>This formula says that near $p$ the isometry is determined by the point $\varphi(p)$ and the linear map $d\varphi_p$. If $M$ is connected, we can repeat the argument from point to point, so $\varphi$ is determined on the whole of $M$.</p>
+<p>Let us count the parameters. The point $\varphi(p)$ has $n$ coordinates. The map $d\varphi_p$ preserves inner products, so in orthonormal bases it is an orthogonal matrix, and these form a family of dimension $\tfrac12n(n-1)$. The total is</p>
+<p>$$n + \tfrac12n(n-1) = \tfrac12n(n+1) .$$</p>
+<blockquote>
+<p><strong>Theorem.</strong> The isometry group of a connected $n$-dimensional manifold with a metric has dimension at most $\tfrac12n(n+1)$. If the dimension is equal to $\tfrac12n(n+1)$, then $M$ has constant curvature.</p>
+</blockquote>
+<p>Our count explains the first statement. A full proof must also show that the isometries form a manifold, which is a theorem of Myers and Steenrod that we quote.</p>
+<p>For the second statement, suppose that the maximum is attained. Then the isometries that fix $p$ must provide all $\tfrac12n(n-1)$ parameters, so their differentials include every rotation of the tangent space. A rotation can carry any plane at $p$ to any other, and isometries preserve curvature, so all planes at $p$ have the same sectional curvature. The images of $p$ must provide the other $n$ parameters, so they fill an open set around $p$. The same holds at every point. As $M$ is connected, an isometry can carry $p$ to any other point, and the curvature is the same at all points.</p>
+<p>For $n = 2$ the maximum is 3, and our three surfaces attain it.</p>
+<p><strong>The converse is false.</strong> The flat torus $\mathbb R^2/\mathbb Z^2$ has constant curvature 0. A Killing field on the torus is a Killing field on the plane that is unchanged by the translations in $\mathbb Z^2$. The Killing fields of the plane are the combinations of the three that we found, because there cannot be more than three independent ones. The field $-y\,\partial_x + x\,\partial_y$ takes different values at $(x,y)$ and $(x+1,y)$, so only the combinations of $\partial_x$ and $\partial_y$ remain. The isometry group of the torus has dimension 2.</p>
+<h2 id="4.-Quotients">4. Quotients<a class="anchor-link" href="#4.-Quotients">¶</a></h2><p>The torus is made from the plane by identifying points that differ by a translation in $\mathbb Z^2$. We can do the same with other groups.</p>
+<p>Let $\Gamma$ be a group of isometries of $M$. (This is the usual letter. It has nothing to do with the Christoffel symbols.) We identify $p$ with $\gamma(p)$ for every $\gamma$ in $\Gamma$, and write $M/\Gamma$ for the resulting space, the <strong>quotient</strong> of $M$ by $\Gamma$. We want $M/\Gamma$ to be a manifold that looks, near each point, just like $M$. Two things can go wrong.</p>
+<ul>
+<li><strong>A point may be fixed.</strong> Let $\Gamma$ consist of the identity and the rotation of the plane by $\pi$ about the origin. The quotient is a cone, which has a corner at the image of the origin. To prevent this, we ask that no element of $\Gamma$ except the identity has a fixed point. We then say that $\Gamma$ acts <strong>freely</strong>.</li>
+<li><strong>The images of a point may crowd together.</strong> Let $\Gamma$ consist of the translations of the line $\mathbb R$ by $m + n\sqrt2$, for integers $m$ and $n$. No translation except the identity has a fixed point, but there are images of 0 as close to 0 as we like. To prevent this, we ask that for each compact set $C$ in $M$ only finitely many elements $\gamma$ satisfy $\gamma(C)\cap C \neq \varnothing$. We then say that $\Gamma$ acts <strong>properly discontinuously</strong>.</li>
+</ul>
+<blockquote>
+<p><strong>Theorem (quoted).</strong> If a group $\Gamma$ of isometries of $M$ acts freely and properly discontinuously, then $M/\Gamma$ is a manifold, and it has a unique metric for which the projection $M \to M/\Gamma$ is an isometry near each point. If $M$ is simply connected, then $M$ is the universal cover of $M/\Gamma$, and $\pi_1(M/\Gamma)$ is isomorphic to $\Gamma$.</p>
+</blockquote>
+<p>The curvature at a point depends only on the metric near that point, so $M/\Gamma$ has the same curvature as $M$. If $M$ has constant curvature, so has $M/\Gamma$.</p>
+<p><strong>Example.</strong> Let $\Gamma$ consist of the identity and the map $x \mapsto -x$ on the unit sphere $S^n$. The quotient is $\mathbb{RP}^n$, with constant curvature 1. In 4.06 we saw that $\pi_1(\mathbb{RP}^2)$ has two elements, in agreement with the theorem.</p>
+<h2 id="5.-The-classification">5. The classification<a class="anchor-link" href="#5.-The-classification">¶</a></h2><p>We write $S^n(R)$ for the sphere of radius $R$ in $\mathbb R^{n+1}$, and $H^n(R)$ for hyperbolic space with its metric multiplied by $R^2$. Multiplying a metric by $R^2$ divides its curvature by $R^2$, so these spaces have curvature $1/R^2$ and $-1/R^2$.</p>
+<blockquote>
+<p><strong>Theorem (Killing-Hopf, quoted).</strong> Let $M$ be a complete, simply connected manifold of dimension $n \ge 2$ with constant curvature $K$. Then $M$ is isometric to</p>
+<ul>
+<li>$S^n(1/\sqrt K)$ if $K &gt; 0$,</li>
+<li>Euclidean space $\mathbb E^n$ if $K = 0$,</li>
+<li>$H^n(1/\sqrt{-K})$ if $K &lt; 0$.</li>
+</ul>
+</blockquote>
+<p>Lee proves this in Chapter 12. The idea is to compare $M$ with the model through their exponential maps. By 4.06 the lengths of Jacobi fields depend only on $K$. These lengths give the metric in terms of the distance and direction from a point, so the two metrics agree there.</p>
+<p>A complete, connected manifold of constant curvature is called a <strong>space form</strong>. If $M$ is a space form, its universal cover is complete, simply connected and of the same curvature, so it is one of the three models. It follows that every space form is a quotient $\tilde M/\Gamma$ of a model by a group that acts freely and properly discontinuously. The number $K$ fixes the model, and the group $\Gamma$ fixes the shape of the whole space.</p>
+<p><strong>Surfaces with $K &gt; 0$.</strong> There are two, the sphere and $\mathbb{RP}^2$. To see this, let $\Gamma$ act freely on $S^2$ by orthogonal matrices. An orthogonal $3\times3$ matrix with determinant 1 is a rotation (1.03) and fixes the points on its axis, so $\Gamma$ contains no such matrix except the identity. If $\gamma$ in $\Gamma$ is not the identity, then $\gamma^2$ has determinant 1, and therefore $\gamma^2 = I$. The eigenvalues of $\gamma$ are then $\pm1$, and $1$ is excluded because it would give a fixed point. So $\gamma = -I$.</p>
+<p><strong>Surfaces with $K = 0$.</strong> Among the isometries of the plane, only translations and glide reflections have no fixed points (1.02). The groups that they form give five surfaces. We quote the fact that the list is complete.</p>
 <table>
 <thead>
 <tr>
-<th>model</th>
-<th>Killing fields</th>
-<th>group</th>
-<th>built in</th>
+<th>surface</th>
+<th>$\Gamma$ is generated by</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>$\mathbb{E}^2$</td>
-<td>$\partial_x,\ \partial_y,\ -y\partial_x + x\partial_y$</td>
-<td>$E(2)$</td>
-<td>1.02–1.04</td>
+<td>plane</td>
+<td>the identity</td>
 </tr>
 <tr>
-<td>$S^2$</td>
-<td>the three axis rotations</td>
-<td>$SO(3)$</td>
-<td>2.07</td>
+<td>cylinder</td>
+<td>one translation</td>
 </tr>
 <tr>
-<td>$H^2$</td>
-<td>$1,\ z,\ z^2$ in $z = x+iy$</td>
-<td>$PSL_2(\mathbb{R})$</td>
-<td>2.06</td>
+<td>Möbius band</td>
+<td>one glide reflection</td>
+</tr>
+<tr>
+<td>torus</td>
+<td>two independent translations</td>
+</tr>
+<tr>
+<td>Klein bottle</td>
+<td>a glide reflection and a translation at right angles to it</td>
 </tr>
 </tbody>
 </table>
-<p>The hyperbolic case is the sharpest. The fields $1, z, z^2$ have flows $z \mapsto z+t$, $z \mapsto e^tz$, $z \mapsto z/(1-tz)$ — Möbius transformations, which 2.06 derived from circle geometry with no metric anywhere in the argument. <strong>Klein's group and Riemann's metric are two descriptions of one object.</strong></p>
-<p>The torus of revolution is the control: its rotation field is Killing, but $\partial_u$ is not, and its curvature is non-constant (4.06). Maximal symmetry forces constant curvature. The converse fails for quotients: the flat torus has $K = 0$ everywhere, but its isometry group has dimension 2, because the rotations of the plane do not descend to it.</p>
-<p><strong>Gauss–Bonnet decides the topology.</strong> For a closed surface $K\cdot\mathrm{Area} = 2\pi\chi$, so the sign of $K$ is fixed by the genus and nothing else: genus 0 spherical, genus 1 flat, <strong>every other closed orientable surface hyperbolic</strong>. Hyperbolic geometry is not an exotic case but the generic one.</p>
-<p>The areas were computed twice by unrelated routes — $2\pi|\chi| = 4\pi(g-1)$ from Gauss–Bonnet, and $(4g-2)\pi - 2\pi$ from the hyperbolic area of the regular $4g$-gon whose sides are glued — with identical output at every genus. Genus 2: an octagon with all angles $\pi/4$, area $4\pi$.</p>
-<p><strong>The complete lists in dimension 2.</strong> Two spherical space forms ($S^2$, $\mathbb{RP}^2$); five flat ones ($\mathbb{E}^2$, cylinder, Möbius band, torus, Klein bottle); infinitely many hyperbolic, with a moduli space at each genus. The geometry is $K$; the topology is $\Gamma$.</p>
-<p><strong>Stage 4 closes here.</strong> It began with a metric and no ambient space (4.01), built the connection it forces (4.02), the geodesics that connection defines (4.03), the curvature that survives coordinate change (4.04), the traces that make curvature usable (4.05), and the comparison theorems that turn curvature bounds into topology (4.06). This notebook shows that in the maximally symmetric case the whole apparatus collapses back onto the three geometries of Stage 2.</p>
-<h2 id="Next">Next<a class="anchor-link" href="#Next">¶</a></h2><p><strong>Stage 5 — Lie Groups, Bundles and Curvature as a Field</strong> takes the isometry groups seriously as geometric objects. The Killing fields computed here are the Lie algebra of $\mathrm{Isom}(M)$; Stage 5 gives them their own geometry, and reinterprets curvature as the field strength of a connection on a principal bundle — the language in which gauge theory and general relativity are the same construction.</p>
-<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><ul>
-<li>★ Lee, J.M. (2018) <em>Introduction to Riemannian Manifolds</em>. Cham: Springer. doi:10.1007/978-3-319-91755-9. Chapter 8 for the constant-curvature form of $Rm$ and Schur's lemma; Chapter 3 §"Model Riemannian Manifolds" for the three models and their isometry groups.</li>
-<li>Wolf, J.A. (2011) <em>Spaces of Constant Curvature</em>. 6th edn. Providence: AMS Chelsea. The classification of space forms in full, in every dimension. This is the reference the Killing–Hopf theorem lives in.</li>
-<li>★ Stillwell, J. (2005) <em>The Four Pillars of Geometry</em>. Undergraduate Texts in Mathematics. New York: Springer. doi:10.1007/0-387-29052-4. Chapters 8–9 for the transformation-group view of the same three geometries, at the level Stage 2 works at.</li>
-<li>★ Hartshorne, R. (2000) <em>Geometry: Euclid and Beyond</em>. Undergraduate Texts in Mathematics. New York: Springer. doi:10.1007/978-0-387-22676-7. Chapter 7 for non-Euclidean geometry reached axiomatically rather than metrically — the third route to the same list.</li>
-<li>Thurston, W.P. (1997) <em>Three-Dimensional Geometry and Topology</em>. Princeton: Princeton University Press. Where this story goes in dimension 3, and the setting for 6.04.</li>
+<p>The cylinder and the Möbius band in this list have infinite width, since a space form must be complete.</p>
+<p><strong>Surfaces with $K &lt; 0$.</strong> There are infinitely many. We construct some of them next.</p>
+<h2 id="6.-Closed-surfaces">6. Closed surfaces<a class="anchor-link" href="#6.-Closed-surfaces">¶</a></h2><p>A closed surface is one that is compact and has no boundary. A closed orientable surface is determined up to diffeomorphism by its genus $g$, the number of holes, and its Euler characteristic is $\chi = 2 - 2g$ (3.08). If it has a metric of constant curvature $K$, the Gauss-Bonnet theorem gives</p>
+<p>$$K\cdot\mathrm{Area} = 2\pi\chi = 4\pi(1 - g) .$$</p>
+<p>So the genus decides the sign of $K$. It is positive for the sphere, zero for the torus, and negative when $g \ge 2$. In the last case the area for $K = -1$ is $4\pi(g-1)$.</p>
+<p>This does not yet show that a surface of genus $g \ge 2$ has a metric of constant negative curvature. We can construct one from a polygon.</p>
+<p><strong>The construction.</strong> A surface of genus $g$ is obtained from a polygon with $4g$ sides by gluing the sides in pairs, in such a way that all the vertices become one point. For genus 1 this is the square that gives the torus. If we want the result to be smooth at that point, the angles of the polygon must add up to $2\pi$.</p>
+<p>In the Euclidean plane the angles of a polygon with $4g$ sides add up to $(4g-2)\pi$, which is $2\pi$ only when $g = 1$. In the hyperbolic plane we have more freedom. A very small regular polygon has almost the Euclidean angles. As it grows its angles decrease, and they approach zero as the vertices move off to infinity. For $g \ge 2$ the sum therefore takes the value $2\pi$ at one size in between.</p>
+<p>At that size we can glue the sides by isometries, and the hyperbolic metric extends over the seams and the vertex. The result is a closed surface of genus $g$ with $K = -1$.</p>
+<p><strong>The area.</strong> In 2.06 we saw that a hyperbolic triangle has area $\pi$ minus the sum of its angles. A polygon with $m$ sides can be cut into $m - 2$ triangles, so its area is $(m-2)\pi$ minus the sum of its angles. With $m = 4g$ and angle sum $2\pi$ this is $(4g-4)\pi$, in agreement with Gauss-Bonnet.</p>
+<p>We can check this by integration. We cut the polygon into $m$ equal triangles that meet at its centre. By hyperbolic trigonometry the distance $a$ from the centre to a side satisfies $\cosh a = \cot(\pi/m)$, and the side is the curve $\tanh r = \tanh a/\cos\varphi$ in polar coordinates, with $|\varphi| \le \pi/m$. A disc sector of radius $r$ and angle $d\varphi$ has area $(\cosh r - 1)\,d\varphi$, by 4.06. The next cell integrates this, and draws the octagon for genus 2 in the Poincaré disc. Sides of the same colour are glued together.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=63cb9e62">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* Area of the regular hyperbolic 4g-gon with angle sum 2 pi, by numerical integration */</span>
+<span class="nf">apothem</span><span class="p">(</span><span class="nv">m</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="nf">acosh</span><span class="p">(</span><span class="nf">cot</span><span class="p">(</span><span class="no">%pi</span><span class="o">/</span><span class="nv">m</span><span class="p">)))$</span>
+<span class="nf">r_side</span><span class="p">(</span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="nv">phi</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">atanh</span><span class="p">(</span><span class="nf">tanh</span><span class="p">(</span><span class="nf">apothem</span><span class="p">(</span><span class="nv">m</span><span class="p">))</span><span class="o">/</span><span class="nf">cos</span><span class="p">(</span><span class="nv">phi</span><span class="p">))$</span>
+<span class="k">for</span><span class="w"> </span><span class="nv">g</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">4</span><span class="o">*</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">A</span><span class="p">],</span>
+<span class="w">  </span><span class="nv">A</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">quad_qags</span><span class="p">(</span><span class="nf">cosh</span><span class="p">(</span><span class="nf">r_side</span><span class="p">(</span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="nv">phi</span><span class="p">))</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">phi</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="o">-</span><span class="no">%pi</span><span class="o">/</span><span class="nv">m</span><span class="p">),</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="no">%pi</span><span class="o">/</span><span class="nv">m</span><span class="p">))[</span><span class="mi">1</span><span class="p">],</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"genus "</span><span class="p">,</span><span class="w"> </span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="s">"   polygon with "</span><span class="p">,</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="s">" sides:  area "</span><span class="p">,</span><span class="w"> </span><span class="nv">m</span><span class="o">*</span><span class="nv">A</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"    4 pi (g-1) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="no">%pi</span><span class="o">*</span><span class="p">(</span><span class="nv">g</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))))$</span>
+
+<span class="cm">/* The octagon in the Poincare disc: hyperbolic distance r is at radius tanh(r/2) */</span>
+<span class="nf">side_pts</span><span class="p">(</span><span class="nv">i</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">block</span><span class="p">([</span><span class="nv">phi</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="o">-</span><span class="no">%pi</span><span class="o">/</span><span class="mi">8</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="no">%pi</span><span class="o">/</span><span class="mi">4</span><span class="o">*</span><span class="nv">j</span><span class="o">/</span><span class="mi">40</span><span class="p">),</span><span class="w"> </span><span class="nv">s</span><span class="p">],</span>
+<span class="w">    </span><span class="nv">s</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">tanh</span><span class="p">(</span><span class="nf">r_side</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="nv">phi</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">),</span>
+<span class="w">    </span><span class="nf">float</span><span class="p">([</span><span class="nv">s</span><span class="o">*</span><span class="nf">cos</span><span class="p">(</span><span class="nv">phi</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">i</span><span class="o">*</span><span class="no">%pi</span><span class="o">/</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="nv">s</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">phi</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">i</span><span class="o">*</span><span class="no">%pi</span><span class="o">/</span><span class="mi">4</span><span class="p">)])),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">)$</span>
+<span class="nv">colour</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s">"#f47230"</span><span class="p">,</span><span class="w"> </span><span class="s">"#257de0"</span><span class="p">,</span><span class="w"> </span><span class="s">"#f47230"</span><span class="p">,</span><span class="w"> </span><span class="s">"#257de0"</span><span class="p">,</span><span class="w"> </span><span class="s">"#008a17"</span><span class="p">,</span><span class="w"> </span><span class="s">"#8a4fd0"</span><span class="p">,</span><span class="w"> </span><span class="s">"#008a17"</span><span class="p">,</span><span class="w"> </span><span class="s">"#8a4fd0"</span><span class="p">]$</span>
+<span class="nv">rim</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">float</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="o">*</span><span class="nv">j</span><span class="o">/</span><span class="mi">120</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">120</span><span class="p">)$</span>
+<span class="nf">ax_draw2d</span><span class="p">(</span>
+<span class="w">  </span><span class="nf">lines</span><span class="p">(</span><span class="nf">cos</span><span class="p">(</span><span class="nv">rim</span><span class="p">),</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">rim</span><span class="p">),</span><span class="w"> </span><span class="nv">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"#999999"</span><span class="p">,</span><span class="w"> </span><span class="nv">line_width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span>
+<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">block</span><span class="p">([</span><span class="nv">p</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">side_pts</span><span class="p">(</span><span class="nv">i</span><span class="p">)],</span>
+<span class="w">    </span><span class="nf">lines</span><span class="p">(</span><span class="nf">map</span><span class="p">(</span><span class="nv">first</span><span class="p">,</span><span class="w"> </span><span class="nv">p</span><span class="p">),</span><span class="w"> </span><span class="nf">map</span><span class="p">(</span><span class="nv">second</span><span class="p">,</span><span class="w"> </span><span class="nv">p</span><span class="p">),</span><span class="w"> </span><span class="nv">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">colour</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">line_width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">)),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">),</span>
+<span class="w">  </span><span class="nv">xrange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">1.05</span><span class="p">,</span><span class="w"> </span><span class="mf">1.05</span><span class="p">],</span><span class="w"> </span><span class="nv">yrange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">1.05</span><span class="p">,</span><span class="w"> </span><span class="mf">1.05</span><span class="p">],</span><span class="w"> </span><span class="nv">aspect_ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">true</span><span class="p">,</span><span class="w"> </span><span class="nv">showlegend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nv">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"A hyperbolic octagon with eight angles of 45 degrees"</span><span class="p">)$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>genus  2    polygon with  8  sides:  area  12.566370614359267
+          4 pi (g-1) =  12.566370614359172
+genus  3    polygon with  12  sides:  area  25.132741228718306
+          4 pi (g-1) =  25.132741228718345
+genus  4    polygon with  16  sides:  area  37.69911184307789
+          4 pi (g-1) =  37.69911184307752
+genus  5    polygon with  20  sides:  area  50.26548245743694
+          4 pi (g-1) =  50.26548245743669</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-OutputArea-output" data-mime-type="application/x-maxima-plotly" tabindex="0">
+<div class="maxima-plotly" style="min-height: 700px">
+<script class="maxima-plotly-figure" type="application/json">{"data":[{"x":[1.0,0.9986295,0.9945219,0.9876883,0.9781476,0.9659258,0.9510565,0.9335804,0.9135455,0.8910065,0.8660254,0.8386706,0.809017,0.777146,0.7431448,0.7071068,0.6691306,0.6293204,0.5877853,0.544639,0.5,0.4539905,0.4067366,0.3583679,0.309017,0.258819,0.2079117,0.1564345,0.1045285,0.05233596,6.123234e-17,-0.05233596,-0.1045285,-0.1564345,-0.2079117,-0.258819,-0.309017,-0.3583679,-0.4067366,-0.4539905,-0.5,-0.544639,-0.5877853,-0.6293204,-0.6691306,-0.7071068,-0.7431448,-0.777146,-0.809017,-0.8386706,-0.8660254,-0.8910065,-0.9135455,-0.9335804,-0.9510565,-0.9659258,-0.9781476,-0.9876883,-0.9945219,-0.9986295,-1.0,-0.9986295,-0.9945219,-0.9876883,-0.9781476,-0.9659258,-0.9510565,-0.9335804,-0.9135455,-0.8910065,-0.8660254,-0.8386706,-0.809017,-0.777146,-0.7431448,-0.7071068,-0.6691306,-0.6293204,-0.5877853,-0.544639,-0.5,-0.4539905,-0.4067366,-0.3583679,-0.309017,-0.258819,-0.2079117,-0.1564345,-0.1045285,-0.05233596,-1.83697e-16,0.05233596,0.1045285,0.1564345,0.2079117,0.258819,0.309017,0.3583679,0.4067366,0.4539905,0.5,0.544639,0.5877853,0.6293204,0.6691306,0.7071068,0.7431448,0.777146,0.809017,0.8386706,0.8660254,0.8910065,0.9135455,0.9335804,0.9510565,0.9659258,0.9781476,0.9876883,0.9945219,0.9986295,1.0],"y":[0.0,0.05233596,0.1045285,0.1564345,0.2079117,0.258819,0.309017,0.3583679,0.4067366,0.4539905,0.5,0.544639,0.5877853,0.6293204,0.6691306,0.7071068,0.7431448,0.777146,0.809017,0.8386706,0.8660254,0.8910065,0.9135455,0.9335804,0.9510565,0.9659258,0.9781476,0.9876883,0.9945219,0.9986295,1.0,0.9986295,0.9945219,0.9876883,0.9781476,0.9659258,0.9510565,0.9335804,0.9135455,0.8910065,0.8660254,0.8386706,0.809017,0.777146,0.7431448,0.7071068,0.6691306,0.6293204,0.5877853,0.544639,0.5,0.4539905,0.4067366,0.3583679,0.309017,0.258819,0.2079117,0.1564345,0.1045285,0.05233596,1.224647e-16,-0.05233596,-0.1045285,-0.1564345,-0.2079117,-0.258819,-0.309017,-0.3583679,-0.4067366,-0.4539905,-0.5,-0.544639,-0.5877853,-0.6293204,-0.6691306,-0.7071068,-0.7431448,-0.777146,-0.809017,-0.8386706,-0.8660254,-0.8910065,-0.9135455,-0.9335804,-0.9510565,-0.9659258,-0.9781476,-0.9876883,-0.9945219,-0.9986295,-1.0,-0.9986295,-0.9945219,-0.9876883,-0.9781476,-0.9659258,-0.9510565,-0.9335804,-0.9135455,-0.8910065,-0.8660254,-0.8386706,-0.809017,-0.777146,-0.7431448,-0.7071068,-0.6691306,-0.6293204,-0.5877853,-0.544639,-0.5,-0.4539905,-0.4067366,-0.3583679,-0.309017,-0.258819,-0.2079117,-0.1564345,-0.1045285,-0.05233596,-2.449294e-16],"type":"scatter","mode":"lines","line":{"color":"#999999","width":1},"name":"lines"},{"x":[0.776887,0.739253,0.7090582,0.6834434,0.6610041,0.6409251,0.6226826,0.6059163,0.5903658,0.5758354,0.5621739,0.5492616,0.5370018,0.5253151,0.5141352,0.5034067,0.4930822,0.483121,0.4734882,0.4641533,0.4550899,0.4462748,0.437688,0.429312,0.421132,0.4131352,0.4053115,0.3976531,0.3901547,0.382814,0.3756326,0.3686162,0.3617766,0.3551337,0.348719,0.3425816,0.3367984,0.3314938,0.3268803,0.3233559,0.3217971],"y":[0.3217971,0.3233559,0.3268803,0.3314938,0.3367984,0.3425816,0.348719,0.3551337,0.3617766,0.3686162,0.3756326,0.382814,0.3901547,0.3976531,0.4053115,0.4131352,0.421132,0.429312,0.437688,0.4462748,0.4550899,0.4641533,0.4734882,0.483121,0.4930822,0.5034067,0.5141352,0.5253151,0.5370018,0.5492616,0.5621739,0.5758354,0.5903658,0.6059163,0.6226826,0.6409251,0.6610041,0.6834434,0.7090582,0.739253,0.776887],"type":"scatter","mode":"lines","line":{"color":"#f47230","width":4},"name":"lines"},{"x":[0.3217971,0.2940837,0.2702406,0.2488659,0.229248,0.2109607,0.1937215,0.1773301,0.1616369,0.1465261,0.1319046,0.1176962,0.1038366,0.09027064,0.07694998,0.06383159,0.05087649,0.0380487,0.02531457,0.01264202,0.0,-0.01264202,-0.02531457,-0.0380487,-0.05087649,-0.06383159,-0.07694998,-0.09027064,-0.1038366,-0.1176962,-0.1319046,-0.1465261,-0.1616369,-0.1773301,-0.1937215,-0.2109607,-0.229248,-0.2488659,-0.2702406,-0.2940837,-0.3217971],"y":[0.776887,0.7513779,0.7325191,0.717669,0.7055529,0.6954443,0.6868847,0.679565,0.6732663,0.6678281,0.6631294,0.659077,0.6555986,0.652637,0.6501471,0.648093,0.646447,0.6451876,0.6442989,0.6437699,0.6435943,0.6437699,0.6442989,0.6451876,0.646447,0.648093,0.6501471,0.652637,0.6555986,0.659077,0.6631294,0.6678281,0.6732663,0.679565,0.6868847,0.6954443,0.7055529,0.717669,0.7325191,0.7513779,0.776887],"type":"scatter","mode":"lines","line":{"color":"#257de0","width":4},"name":"lines"},{"x":[-0.3217971,-0.3233559,-0.3268803,-0.3314938,-0.3367984,-0.3425816,-0.348719,-0.3551337,-0.3617766,-0.3686162,-0.3756326,-0.382814,-0.3901547,-0.3976531,-0.4053115,-0.4131352,-0.421132,-0.429312,-0.437688,-0.4462748,-0.4550899,-0.4641533,-0.4734882,-0.483121,-0.4930822,-0.5034067,-0.5141352,-0.5253151,-0.5370018,-0.5492616,-0.5621739,-0.5758354,-0.5903658,-0.6059163,-0.6226826,-0.6409251,-0.6610041,-0.6834434,-0.7090582,-0.739253,-0.776887],"y":[0.776887,0.739253,0.7090582,0.6834434,0.6610041,0.6409251,0.6226826,0.6059163,0.5903658,0.5758354,0.5621739,0.5492616,0.5370018,0.5253151,0.5141352,0.5034067,0.4930822,0.483121,0.4734882,0.4641533,0.4550899,0.4462748,0.437688,0.429312,0.421132,0.4131352,0.4053115,0.3976531,0.3901547,0.382814,0.3756326,0.3686162,0.3617766,0.3551337,0.348719,0.3425816,0.3367984,0.3314938,0.3268803,0.3233559,0.3217971],"type":"scatter","mode":"lines","line":{"color":"#f47230","width":4},"name":"lines"},{"x":[-0.776887,-0.7513779,-0.7325191,-0.717669,-0.7055529,-0.6954443,-0.6868847,-0.679565,-0.6732663,-0.6678281,-0.6631294,-0.659077,-0.6555986,-0.652637,-0.6501471,-0.648093,-0.646447,-0.6451876,-0.6442989,-0.6437699,-0.6435943,-0.6437699,-0.6442989,-0.6451876,-0.646447,-0.648093,-0.6501471,-0.652637,-0.6555986,-0.659077,-0.6631294,-0.6678281,-0.6732663,-0.679565,-0.6868847,-0.6954443,-0.7055529,-0.717669,-0.7325191,-0.7513779,-0.776887],"y":[0.3217971,0.2940837,0.2702406,0.2488659,0.229248,0.2109607,0.1937215,0.1773301,0.1616369,0.1465261,0.1319046,0.1176962,0.1038366,0.09027064,0.07694998,0.06383159,0.05087649,0.0380487,0.02531457,0.01264202,0.0,-0.01264202,-0.02531457,-0.0380487,-0.05087649,-0.06383159,-0.07694998,-0.09027064,-0.1038366,-0.1176962,-0.1319046,-0.1465261,-0.1616369,-0.1773301,-0.1937215,-0.2109607,-0.229248,-0.2488659,-0.2702406,-0.2940837,-0.3217971],"type":"scatter","mode":"lines","line":{"color":"#257de0","width":4},"name":"lines"},{"x":[-0.776887,-0.739253,-0.7090582,-0.6834434,-0.6610041,-0.6409251,-0.6226826,-0.6059163,-0.5903658,-0.5758354,-0.5621739,-0.5492616,-0.5370018,-0.5253151,-0.5141352,-0.5034067,-0.4930822,-0.483121,-0.4734882,-0.4641533,-0.4550899,-0.4462748,-0.437688,-0.429312,-0.421132,-0.4131352,-0.4053115,-0.3976531,-0.3901547,-0.382814,-0.3756326,-0.3686162,-0.3617766,-0.3551337,-0.348719,-0.3425816,-0.3367984,-0.3314938,-0.3268803,-0.3233559,-0.3217971],"y":[-0.3217971,-0.3233559,-0.3268803,-0.3314938,-0.3367984,-0.3425816,-0.348719,-0.3551337,-0.3617766,-0.3686162,-0.3756326,-0.382814,-0.3901547,-0.3976531,-0.4053115,-0.4131352,-0.421132,-0.429312,-0.437688,-0.4462748,-0.4550899,-0.4641533,-0.4734882,-0.483121,-0.4930822,-0.5034067,-0.5141352,-0.5253151,-0.5370018,-0.5492616,-0.5621739,-0.5758354,-0.5903658,-0.6059163,-0.6226826,-0.6409251,-0.6610041,-0.6834434,-0.7090582,-0.739253,-0.776887],"type":"scatter","mode":"lines","line":{"color":"#008a17","width":4},"name":"lines"},{"x":[-0.3217971,-0.2940837,-0.2702406,-0.2488659,-0.229248,-0.2109607,-0.1937215,-0.1773301,-0.1616369,-0.1465261,-0.1319046,-0.1176962,-0.1038366,-0.09027064,-0.07694998,-0.06383159,-0.05087649,-0.0380487,-0.02531457,-0.01264202,0.0,0.01264202,0.02531457,0.0380487,0.05087649,0.06383159,0.07694998,0.09027064,0.1038366,0.1176962,0.1319046,0.1465261,0.1616369,0.1773301,0.1937215,0.2109607,0.229248,0.2488659,0.2702406,0.2940837,0.3217971],"y":[-0.776887,-0.7513779,-0.7325191,-0.717669,-0.7055529,-0.6954443,-0.6868847,-0.679565,-0.6732663,-0.6678281,-0.6631294,-0.659077,-0.6555986,-0.652637,-0.6501471,-0.648093,-0.646447,-0.6451876,-0.6442989,-0.6437699,-0.6435943,-0.6437699,-0.6442989,-0.6451876,-0.646447,-0.648093,-0.6501471,-0.652637,-0.6555986,-0.659077,-0.6631294,-0.6678281,-0.6732663,-0.679565,-0.6868847,-0.6954443,-0.7055529,-0.717669,-0.7325191,-0.7513779,-0.776887],"type":"scatter","mode":"lines","line":{"color":"#8a4fd0","width":4},"name":"lines"},{"x":[0.3217971,0.3233559,0.3268803,0.3314938,0.3367984,0.3425816,0.348719,0.3551337,0.3617766,0.3686162,0.3756326,0.382814,0.3901547,0.3976531,0.4053115,0.4131352,0.421132,0.429312,0.437688,0.4462748,0.4550899,0.4641533,0.4734882,0.483121,0.4930822,0.5034067,0.5141352,0.5253151,0.5370018,0.5492616,0.5621739,0.5758354,0.5903658,0.6059163,0.6226826,0.6409251,0.6610041,0.6834434,0.7090582,0.739253,0.776887],"y":[-0.776887,-0.739253,-0.7090582,-0.6834434,-0.6610041,-0.6409251,-0.6226826,-0.6059163,-0.5903658,-0.5758354,-0.5621739,-0.5492616,-0.5370018,-0.5253151,-0.5141352,-0.5034067,-0.4930822,-0.483121,-0.4734882,-0.4641533,-0.4550899,-0.4462748,-0.437688,-0.429312,-0.421132,-0.4131352,-0.4053115,-0.3976531,-0.3901547,-0.382814,-0.3756326,-0.3686162,-0.3617766,-0.3551337,-0.348719,-0.3425816,-0.3367984,-0.3314938,-0.3268803,-0.3233559,-0.3217971],"type":"scatter","mode":"lines","line":{"color":"#008a17","width":4},"name":"lines"},{"x":[0.776887,0.7513779,0.7325191,0.717669,0.7055529,0.6954443,0.6868847,0.679565,0.6732663,0.6678281,0.6631294,0.659077,0.6555986,0.652637,0.6501471,0.648093,0.646447,0.6451876,0.6442989,0.6437699,0.6435943,0.6437699,0.6442989,0.6451876,0.646447,0.648093,0.6501471,0.652637,0.6555986,0.659077,0.6631294,0.6678281,0.6732663,0.679565,0.6868847,0.6954443,0.7055529,0.717669,0.7325191,0.7513779,0.776887],"y":[-0.3217971,-0.2940837,-0.2702406,-0.2488659,-0.229248,-0.2109607,-0.1937215,-0.1773301,-0.1616369,-0.1465261,-0.1319046,-0.1176962,-0.1038366,-0.09027064,-0.07694998,-0.06383159,-0.05087649,-0.0380487,-0.02531457,-0.01264202,0.0,0.01264202,0.02531457,0.0380487,0.05087649,0.06383159,0.07694998,0.09027064,0.1038366,0.1176962,0.1319046,0.1465261,0.1616369,0.1773301,0.1937215,0.2109607,0.229248,0.2488659,0.2702406,0.2940837,0.3217971],"type":"scatter","mode":"lines","line":{"color":"#8a4fd0","width":4},"name":"lines"}],"layout":{"showlegend":false,"title":{"text":"A hyperbolic octagon with eight angles of 45 degrees"},"width":700,"height":700,"plot_bgcolor":"white","paper_bgcolor":"white","xaxis":{"range":[-1.05,1.05],"gridcolor":"#ddd","linecolor":"#ddd","linewidth":1,"zerolinecolor":"black","zerolinewidth":1},"yaxis":{"range":[-1.05,1.05],"scaleanchor":"x","scaleratio":1.0,"gridcolor":"#ddd","linecolor":"#ddd","linewidth":1,"zerolinecolor":"black","zerolinewidth":1}}}</script>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=535b0b47">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The integrals agree with $4\pi(g-1)$. In the figure each angle of the octagon is $\pi/4$, so the eight angles fit together around one point.</p>
+<p>So each closed orientable surface has a metric of constant curvature: positive for genus 0, zero for genus 1, and negative for every other genus. For $g \ge 2$ there are many such metrics on the same surface, because polygons that are not regular can be used as well. We quote the fact that they form a family with $6g - 6$ real parameters.</p>
+<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><ul>
+<li>A manifold has constant curvature $K$ exactly when $R_{ijkl} = K(g_{il}g_{jk} - g_{ik}g_{jl})$. We proved this, and checked it for five metrics.</li>
+<li>A vector field generates isometries when it satisfies the Killing equation. For the plane, the sphere and the hyperbolic plane we found three independent solutions each. They give the groups $E(2)$, $SO(3)$ and $PSL_2(\mathbb R)$ of Stage 2.</li>
+<li>The isometry group has dimension at most $\tfrac12n(n+1)$. If it attains this, the curvature is constant. We gave the argument, which depends on a quoted theorem. The flat torus shows that the converse is false.</li>
+<li>A quotient by a group of isometries that acts freely and properly discontinuously has the same curvature as the original space.</li>
+<li>Every complete, simply connected manifold of constant curvature is a sphere, a Euclidean space or a hyperbolic space (quoted). Every other space form is a quotient of one of these.</li>
+<li>For a closed orientable surface, the genus decides the sign of $K$, by Gauss-Bonnet. We described how to construct a metric with $K = -1$ for each genus $g \ge 2$, and checked its area numerically.</li>
 </ul>
-<hr/>
-<p><em>Marked ★ = consulted directly while writing; the rest are standard references given from knowledge, not consulted here. Every code cell was executed. The sign of the constant-curvature form was determined by testing both options against computed output, not by recall.</em></p>
+<p>This completes Stage 4. In <strong>5.01</strong> we begin to study groups such as $SO(3)$ and $PSL_2(\mathbb R)$ as manifolds in their own right.</p>
+<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><p>A star (★) marks a book consulted while writing this notebook.</p>
+<ul>
+<li>★ Lee, J.M. (2018) <em>Introduction to Riemannian Manifolds</em>. Cham: Springer. doi:10.1007/978-3-319-91755-9. Chapter 3 describes the three models and their isometry groups. Chapter 8 treats sectional curvature and the form of the curvature tensor, and Chapter 12 proves the Killing-Hopf theorem.</li>
+<li>Wolf, J.A. (2011) <em>Spaces of Constant Curvature</em>. 6th edn. Providence: AMS Chelsea. The classification of space forms in every dimension.</li>
+<li>★ Stillwell, J. (2005) <em>The Four Pillars of Geometry</em>. Undergraduate Texts in Mathematics. New York: Springer. doi:10.1007/0-387-29052-4. Chapters 8 and 9 treat the same three geometries through their groups, at the level of Stage 2.</li>
+<li>★ Hartshorne, R. (2000) <em>Geometry: Euclid and Beyond</em>. Undergraduate Texts in Mathematics. New York: Springer. doi:10.1007/978-0-387-22676-7. Chapter 7 develops non-Euclidean geometry from axioms.</li>
+<li>Thurston, W.P. (1997) <em>Three-Dimensional Geometry and Topology</em>. Princeton: Princeton University Press. Constructions with polygons and polyhedra, and the case of dimension 3.</li>
+</ul>
 </div>
 </div>
 </div>
 </div>
 </main>
 </body>
+<script charset="utf-8" src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@3.5.0/plotly.min.js"></script>
+<script>
+/* Draw the Plotly charts that PlotlyToHtmlPreprocessor embedded as JSON.
+   Charts are drawn as they approach the viewport, so a page with many
+   plots stays responsive while it loads. */
+(function() {
+    var config = {
+        responsive: true,
+        displaylogo: false,
+        scrollZoom: false,
+        modeBarButtonsToRemove: ["sendDataToCloud", "lasso2d", "select2d"]
+    };
+
+    function hasScaleAnchor(layout) {
+        return Object.keys(layout).some(function(key) {
+            return /^[xy]axis\d*$/.test(key) && layout[key] && layout[key].scaleanchor;
+        });
+    }
+
+    function draw(el) {
+        if (el.getAttribute("data-drawn")) return;
+        el.setAttribute("data-drawn", "1");
+        if (typeof Plotly === "undefined") return;  // keep any static fallback
+        var fig = JSON.parse(el.querySelector("script.maxima-plotly-figure").textContent);
+        var layout = fig.layout || {};
+        // Honour the figure's width as a maximum but shrink to fit narrow
+        // screens.  Equal-scale plots (an axis with scaleanchor) also
+        // shrink their height, or plotly.js squeezes them into a tall
+        // strip; other plots keep their authored height.
+        if (layout.width) {
+            el.style.maxWidth = layout.width + "px";
+            var scale = Math.min(1, el.clientWidth / layout.width);
+            if (layout.height && scale > 0 && hasScaleAnchor(layout)) {
+                layout.height = Math.round(layout.height * scale);
+                el.style.minHeight = layout.height + "px";
+            }
+            delete layout.width;
+        }
+        layout.autosize = true;
+        var target = document.createElement("div");
+        el.appendChild(target);
+        Plotly.newPlot(target, fig.data || [], layout, config).then(function() {
+            var fallback = el.querySelector(".maxima-plotly-fallback");
+            if (fallback) fallback.parentNode.removeChild(fallback);
+            // Animated figures (ax-plots animate) carry frames that the
+            // slider and play button refer to by name.
+            if (fig.frames && fig.frames.length) {
+                return Plotly.addFrames(target, fig.frames);
+            }
+        }).catch(function(err) {
+            console.error("maxima-nbconvert: Plotly chart failed to draw", err);
+        });
+    }
+
+    function start() {
+        var charts = Array.prototype.slice.call(document.querySelectorAll(".maxima-plotly"));
+        window.addEventListener("beforeprint", function() { charts.forEach(draw); });
+        if (!("IntersectionObserver" in window)) {
+            charts.forEach(draw);
+            return;
+        }
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    observer.unobserve(entry.target);
+                    draw(entry.target);
+                }
+            });
+        }, {rootMargin: "400px 0px"});
+        charts.forEach(function(el) { observer.observe(el); });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+})();
+</script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
     document.querySelectorAll('script[type="math/tex"]').forEach(function(el) {

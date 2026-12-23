@@ -7773,111 +7773,53 @@ a.anchor-link {
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=241a1de3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f7c52cd4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="5.03-%E2%80%94-Invariant-Metrics-and-Homogeneous-Spaces">5.03 — Invariant Metrics and Homogeneous Spaces<a class="anchor-link" href="#5.03-%E2%80%94-Invariant-Metrics-and-Homogeneous-Spaces">¶</a></h1><p>5.01 and 5.02 treated $G$ as an algebraic object. This notebook puts a <strong>metric</strong> on it and hands the whole of Stage 4 back.</p>
-<p><strong>Left-invariant metrics.</strong> Choose any inner product $\langle\cdot,\cdot\rangle$ on $\mathfrak g = T_eG$ and push it around by left translation: $\langle u,v\rangle_g := \langle (dL_{g^{-1}})u, (dL_{g^{-1}})v\rangle_e$. Every choice gives a Riemannian metric, and $G$ acts on itself by isometries. So a Lie group has as many left-invariant metrics as $\mathfrak g$ has inner products — a whole cone of them, most with nothing special about them.</p>
-<p><strong>Bi-invariant metrics</strong> are the good ones: invariant under left <em>and</em> right translation, equivalently under $\mathrm{Ad}$:</p>
-<p>$$\langle \mathrm{Ad}_g X, \mathrm{Ad}_g Y\rangle = \langle X, Y\rangle \quad\Longleftrightarrow\quad \langle [Z,X], Y\rangle + \langle X, [Z,Y]\rangle = 0.$$</p>
-<p>The infinitesimal form on the right says $\mathrm{ad}_Z$ is <strong>skew-adjoint</strong>. Such a metric exists precisely when $G$ is compact (up to abelian factors), and then everything simplifies at once:</p>
-<p>$$\nabla_XY = \tfrac12[X,Y], \qquad R(X,Y)Z = -\tfrac14[[X,Y],Z], \qquad K(X,Y) = \tfrac{\tfrac14\big|[X,Y]\big|^2}{|X|^2|Y|^2 - \langle X,Y\rangle^2}.$$</p>
-<p><strong>Curvature is the bracket.</strong> $K \ge 0$ always, and $K = 0$ exactly where $X$ and $Y$ commute. All of Stage 4's machinery collapses into algebra — no Christoffel symbols to compute, no coordinates to choose. And the group exponential of 5.02 coincides with the Riemannian $\exp_e$ of 4.03: <strong>one-parameter subgroups are geodesics</strong>.</p>
-<p><strong>The Killing form.</strong></p>
-<p>$$B(X,Y) = \operatorname{tr}(\mathrm{ad}_X\,\mathrm{ad}_Y)$$</p>
-<p>is the canonical $\mathrm{Ad}$-invariant bilinear form, built from nothing but the bracket. Cartan's criterion: $\mathfrak g$ is semisimple iff $B$ is non-degenerate. A connected semisimple group is <strong>compact</strong> iff $B$ is negative definite. (Without semisimplicity this fails: a torus is compact and has $B = 0$.) So $-B$ is a bi-invariant metric on a compact semisimple group, and 5.01's observation — compactness tracking the sign of curvature — becomes a computation.</p>
-<p><strong>Homogeneous spaces.</strong> If $G$ acts transitively on $M$ with stabiliser $H$ at a point, then $M \cong G/H$. This is Klein's Erlangen program (2.01) in Riemannian dress: the space is <em>reconstructed</em> from the group. Spheres, projective spaces and Grassmannians all arise this way, and a $G$-invariant metric on $G/H$ corresponds to an $\mathrm{Ad}(H)$-invariant inner product on $\mathfrak g/\mathfrak h$.</p>
+<h1 id="5.03:-Invariant-Metrics-and-Homogeneous-Spaces">5.03: Invariant Metrics and Homogeneous Spaces<a class="anchor-link" href="#5.03:-Invariant-Metrics-and-Homogeneous-Spaces">¶</a></h1><p>In 5.01 and 5.02 we studied a Lie group through its Lie algebra, using only matrix algebra. A Lie group is also a manifold, so we can put a Riemannian metric on it and ask for its geodesics and its curvature. In this notebook we do so for metrics that are compatible with the group structure.</p>
+<p>For such metrics the calculations of Stage 4 become algebra with the bracket. This gives examples of curvature in any dimension that need no coordinates. The last section then uses groups to describe spaces that are not groups themselves, such as the sphere. We shall need those descriptions in 5.04.</p>
+<p>The plan is as follows.</p>
+<ol>
+<li>We put a metric on the group of maps $x\mapsto ax+b$ and find the hyperbolic plane.</li>
+<li>We define left-invariant vector fields and compute their brackets.</li>
+<li>We ask for metrics that are invariant on both sides, and derive their connection, geodesics and curvature.</li>
+<li>We define the Killing form, which can be computed from the bracket alone, and use it to decide whether such a metric exists.</li>
+<li>We describe the sphere, and other spaces, as quotients of groups.</li>
+</ol>
+<h2 id="1.-A-metric-on-a-group">1. A metric on a group<a class="anchor-link" href="#1.-A-metric-on-a-group">¶</a></h2><p>The maps $x\mapsto ax+b$ of the real line, with $a&gt;0$, form a group under composition. We write $(a,b)$ for such a map. Applying $(a,b)$ first and then $(a_0,b_0)$ gives</p>
+<p>$$(a_0,b_0)(a,b) = (a_0a,\; a_0b + b_0), \qquad e = (1,0) .$$</p>
+<p>As a manifold this is the half-plane $a&gt;0$ with coordinates $a$ and $b$.</p>
+<p>We choose an inner product on the tangent space at $e$, say the one with length $\sqrt{u^2+v^2}$ for the vector $(u,v)$. We extend it to the whole group by requiring every left multiplication $L_g(h) = gh$ to be an isometry. The formula for the product shows that $L_{(a,b)}$ takes the velocity $(u,v)$ at $e$ to the velocity $(au,av)$ at $(a,b)$. This image must still have length $\sqrt{u^2+v^2}$, so a vector at $(a,b)$ has its usual length divided by $a$. The metric is</p>
+<p>$$ds^2 = \frac{da^2+db^2}{a^2} .$$</p>
+<p>This is the metric of the hyperbolic half-plane (4.01), with $a$ as the height. So the hyperbolic plane can be made into a Lie group in such a way that left multiplications are isometries.</p>
+<blockquote>
+<p><strong>Definition.</strong> A metric on a Lie group $G$ is <strong>left-invariant</strong> if every $L_g$ is an isometry.</p>
+</blockquote>
+<p>The construction works for every $G$. Each inner product on $\mathfrak g$, the tangent space at $e$, extends to exactly one left-invariant metric.</p>
+<p>Right multiplications need not be isometries of such a metric. In the example, right multiplication by $(a_0,b_0)$ sends $(a,b)$ to $(aa_0,\; ab_0+b)$. The next cell computes the metric pulled back by each kind of multiplication, as in 4.01, and subtracts the original metric.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dbec38ec">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=827cd428">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"linearalgebra"</span><span class="p">)$</span>
-<span class="nv">ratprint</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="no">false</span><span class="p">$</span>
-<span class="nv">linsolvewarn</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="no">false</span><span class="p">$</span><span class="w">    </span><span class="cm">/* else every coords() call reports eliminated</span>
-<span class="cm">                            dependent equations — hundreds of lines */</span>
-<span class="nf">br</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nv">X</span><span class="o">.</span><span class="nv">Y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">Y</span><span class="o">.</span><span class="nv">X</span><span class="w"> </span><span class="p">)$</span>
+<span class="nv">ratprint</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="no">false</span><span class="p">$</span><span class="w">   </span><span class="nv">linsolvewarn</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="no">false</span><span class="p">$</span>
 
-<span class="cm">/* coordinates of a matrix in a given basis of the algebra */</span>
-<span class="nf">coords</span><span class="p">(</span><span class="nv">M</span><span class="p">,</span><span class="w"> </span><span class="nv">basis</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n_</span><span class="p">,</span><span class="w"> </span><span class="nv">cs</span><span class="p">,</span><span class="w"> </span><span class="nv">eqs</span><span class="p">,</span><span class="w"> </span><span class="nv">sol</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">basis</span><span class="p">),</span>
-<span class="w">  </span><span class="nv">cs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">concat</span><span class="p">(</span><span class="nv">kk_</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">),</span>
-<span class="w">  </span><span class="nv">eqs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">flatten</span><span class="p">(</span><span class="w"> </span><span class="nf">args</span><span class="p">(</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="nv">cs</span><span class="p">[</span><span class="nv">i</span><span class="p">]</span><span class="o">*</span><span class="nv">basis</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">M</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">),</span>
-<span class="w">  </span><span class="nv">sol</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">linsolve</span><span class="p">(</span><span class="nv">eqs</span><span class="p">,</span><span class="w"> </span><span class="nv">cs</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">rhs</span><span class="p">(</span><span class="nv">sol</span><span class="p">[</span><span class="nv">i</span><span class="p">]),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="cm">/* matrix of ad_X in that basis: column j is the image of basis[j] */</span>
-<span class="nf">admat</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">basis</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="nv">matrix</span><span class="p">,</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">coords</span><span class="p">(</span><span class="w"> </span><span class="nf">br</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">basis</span><span class="p">[</span><span class="nv">j</span><span class="p">]),</span><span class="w"> </span><span class="nv">basis</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">basis</span><span class="p">))</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="cm">/* the Killing form B(X,Y) = tr(ad_X ad_Y) */</span>
-<span class="nf">killing</span><span class="p">(</span><span class="nv">basis</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n_</span><span class="p">],</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">basis</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">genmatrix</span><span class="p">(</span><span class="w"> </span><span class="nf">lambda</span><span class="p">([</span><span class="nv">i</span><span class="p">,</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">mat_trace</span><span class="p">(</span>
-<span class="w">      </span><span class="nf">admat</span><span class="p">(</span><span class="nv">basis</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">basis</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">admat</span><span class="p">(</span><span class="nv">basis</span><span class="p">[</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nv">basis</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">)),</span><span class="w"> </span><span class="nv">n_</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="nf">report</span><span class="p">(</span><span class="nv">basis</span><span class="p">,</span><span class="w"> </span><span class="nv">label</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">B</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">B</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">killing</span><span class="p">(</span><span class="nv">basis</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   "</span><span class="p">,</span><span class="w"> </span><span class="nv">label</span><span class="p">,</span><span class="w"> </span><span class="s">" :  B = "</span><span class="p">,</span><span class="w"> </span><span class="nv">B</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"      det B = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">determinant</span><span class="p">(</span><span class="nv">B</span><span class="p">)),</span>
-<span class="w">        </span><span class="s">"     eigenvalues = "</span><span class="p">,</span><span class="w"> </span><span class="nf">eigenvalues</span><span class="p">(</span><span class="nv">B</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">"Killing forms B(X,Y) = tr(ad_X ad_Y):"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-
-<span class="cm">/* so(3) */</span>
-<span class="nv">Lb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]),</span>
-<span class="w">       </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]),</span>
-<span class="w">       </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span><span class="w"> </span><span class="p">]$</span>
-<span class="nf">report</span><span class="p">(</span><span class="nv">Lb</span><span class="p">,</span><span class="w"> </span><span class="s">"so(3)  "</span><span class="p">)$</span>
-
-<span class="cm">/* su(2) */</span>
-<span class="nv">Eb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="no">%i</span><span class="o">/</span><span class="mi">2</span><span class="p">],[</span><span class="o">-</span><span class="no">%i</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">]),</span>
-<span class="w">       </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">]),</span>
-<span class="w">       </span><span class="nf">matrix</span><span class="p">([</span><span class="o">-</span><span class="no">%i</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="no">%i</span><span class="o">/</span><span class="mi">2</span><span class="p">])</span><span class="w"> </span><span class="p">]$</span>
-<span class="nf">report</span><span class="p">(</span><span class="nv">Eb</span><span class="p">,</span><span class="w"> </span><span class="s">"su(2)  "</span><span class="p">)$</span>
-
-<span class="cm">/* sl(2,ℝ), basis h, e, f */</span>
-<span class="nv">Sb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]),</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span><span class="w"> </span><span class="p">]$</span>
-<span class="nf">report</span><span class="p">(</span><span class="nv">Sb</span><span class="p">,</span><span class="w"> </span><span class="s">"sl(2,ℝ)"</span><span class="p">)$</span>
-
-<span class="cm">/* the affine "ax+b" algebra: 2-dimensional, spanned by the translation</span>
-<span class="cm">   generator X = E₁₂ and the dilation generator Y = E₁₁ */</span>
-<span class="nv">Ab</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]),</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span><span class="w"> </span><span class="p">]$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   the affine algebra of x ↦ ax+b:  [X,Y] = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">coords</span><span class="p">(</span><span class="nf">br</span><span class="p">(</span><span class="nv">Ab</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="nv">Ab</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span><span class="w"> </span><span class="nv">Ab</span><span class="p">),</span><span class="w"> </span><span class="s">" in the basis (X,Y), i.e. [Y,X] = X —"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   the 2-dimensional non-abelian algebra, unique up to isomorphism."</span><span class="p">)$</span>
-<span class="nf">report</span><span class="p">(</span><span class="nv">Ab</span><span class="p">,</span><span class="w"> </span><span class="s">"aff(1) "</span><span class="p">)$</span>
-
-<span class="cm">/* Heisenberg: strictly upper triangular 3×3, nilpotent */</span>
-<span class="nv">Hb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]),</span>
-<span class="w">       </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]),</span>
-<span class="w">       </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span><span class="w"> </span><span class="p">]$</span>
-<span class="nf">report</span><span class="p">(</span><span class="nv">Hb</span><span class="p">,</span><span class="w"> </span><span class="s">"heis   "</span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"CARTAN'S CRITERIA, read off the table:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   so(3), su(2) : B = −2·I, negative definite ⟹ semisimple AND"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"                  compact.  −B is a bi-invariant metric."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   sl(2,ℝ)      : non-degenerate (det = −128) but INDEFINITE,"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"                  eigenvalues −4, 4, 8 ⟹ semisimple, not compact."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"                  No bi-invariant Riemannian metric exists."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   aff(1), heis : B degenerate ⟹ not semisimple.  For Heisenberg,"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"                  B vanishes identically — nilpotent algebras are"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"                  invisible to the Killing form."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"5.01 observed that compactness tracked the sign of the curvature."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"The Killing form is what makes that a computation rather than a"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"coincidence."</span><span class="p">)$</span>
+<span class="nf">metric</span><span class="p">(</span><span class="nv">a</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="o">/</span><span class="nv">a</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="nv">a</span><span class="o">^</span><span class="mi">2</span><span class="p">])$</span>
+<span class="cm">/* The metric pulled back by a map F of (a,b), minus the metric itself */</span>
+<span class="nf">change</span><span class="p">(</span><span class="nv">F</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">J</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="nf">diff</span><span class="p">(</span><span class="nv">F</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">a</span><span class="p">),</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">F</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">b</span><span class="p">)],</span><span class="w"> </span><span class="p">[</span><span class="nf">diff</span><span class="p">(</span><span class="nv">F</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">a</span><span class="p">),</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">F</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">b</span><span class="p">)])],</span>
+<span class="w">  </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">transpose</span><span class="p">(</span><span class="nv">J</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">metric</span><span class="p">(</span><span class="nv">F</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">J</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">metric</span><span class="p">(</span><span class="nv">a</span><span class="p">)))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"left multiplication  : "</span><span class="p">,</span><span class="w"> </span><span class="nf">change</span><span class="p">([</span><span class="nv">a0</span><span class="o">*</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">a0</span><span class="o">*</span><span class="nv">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">b0</span><span class="p">]))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"right multiplication : "</span><span class="p">,</span><span class="w"> </span><span class="nf">change</span><span class="p">([</span><span class="nv">a</span><span class="o">*</span><span class="nv">a0</span><span class="p">,</span><span class="w"> </span><span class="nv">a</span><span class="o">*</span><span class="nv">b0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">b</span><span class="p">]))$</span>
 </pre></div>
 </div>
 </div>
@@ -7890,458 +7832,367 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Killing forms B(X,Y) = tr(ad_X ad_Y):
-    so(3)    :  B =  matrix([-2,0,0],[0,-2,0],[0,0,-2])
-      det B =  -8      eigenvalues =  [-2]
-    su(2)    :  B =  matrix([-2,0,0],[0,-2,0],[0,0,-2])
-      det B =  -8      eigenvalues =  [-2]
-    sl(2,ℝ)  :  B =  matrix([8,0,0],[0,0,4],[0,4,0])
-      det B =  -128      eigenvalues =  [-4,4,8]
-   the affine algebra of x ↦ ax+b:  [X,Y] =
-  [-1,0]  in the basis (X,Y), i.e. [Y,X] = X —
-   the 2-dimensional non-abelian algebra, unique up to isomorphism.
-    aff(1)   :  B =  matrix([0,0],[0,1])
-      det B =  0      eigenvalues =  [0,1]
-    heis     :  B =  matrix([0,0,0],[0,0,0],[0,0,0])
-      det B =  0      eigenvalues =  [0]
-CARTAN'S CRITERIA, read off the table:
-   so(3), su(2) : B = −2·I, negative definite ⟹ semisimple AND
-                  compact.  −B is a bi-invariant metric.
-   sl(2,ℝ)      : non-degenerate (det = −128) but INDEFINITE,
-                  eigenvalues −4, 4, 8 ⟹ semisimple, not compact.
-                  No bi-invariant Riemannian metric exists.
-   aff(1), heis : B degenerate ⟹ not semisimple.  For Heisenberg,
-                  B vanishes identically — nilpotent algebras are
-                  invisible to the Killing form.
-5.01 observed that compactness tracked the sign of the curvature.
-The Killing form is what makes that a computation rather than a
-coincidence.</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bd53dacc">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- A bi-invariant metric on SU(2), and curvature from the bracket --- */</span>
-<span class="cm">/* ⟨X,Y⟩ = −2 tr(XY) makes the basis (E₁,E₂,E₃) orthonormal. */</span>
-<span class="nf">ip</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">mat_trace</span><span class="p">(</span><span class="nv">X</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">Y</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">"⟨X,Y⟩ = −2 tr(XY) on su(2):"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Gram matrix = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">genmatrix</span><span class="p">(</span><span class="w"> </span><span class="nf">lambda</span><span class="p">([</span><span class="nv">i</span><span class="p">,</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nf">ip</span><span class="p">(</span><span class="nv">Eb</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">Eb</span><span class="p">[</span><span class="nv">j</span><span class="p">])),</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span>
-<span class="w">      </span><span class="s">"   orthonormal ✓"</span><span class="p">)$</span>
-
-<span class="cm">/* bi-invariance ⟺ ad_Z skew-adjoint */</span>
-<span class="nv">bad</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">i</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">j</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">k</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">ip</span><span class="p">(</span><span class="nf">br</span><span class="p">(</span><span class="nv">Eb</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">Eb</span><span class="p">[</span><span class="nv">i</span><span class="p">]),</span><span class="w"> </span><span class="nv">Eb</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">ip</span><span class="p">(</span><span class="nv">Eb</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nf">br</span><span class="p">(</span><span class="nv">Eb</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">Eb</span><span class="p">[</span><span class="nv">j</span><span class="p">]))</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">#</span><span class="w"> </span><span class="mi">0</span>
-<span class="w">    </span><span class="k">then</span><span class="w"> </span><span class="nv">bad</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">bad</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"bi-invariance test ⟨[Z,X],Y⟩ + ⟨X,[Z,Y]⟩ = 0 over all 27 triples:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   violations = "</span><span class="p">,</span><span class="w"> </span><span class="nv">bad</span><span class="p">,</span><span class="w"> </span><span class="s">"   ⟹ the metric is bi-invariant."</span><span class="p">)$</span>
-
-<span class="cm">/* sectional curvature straight from the bracket */</span>
-<span class="nf">secK</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">4</span><span class="p">)</span><span class="o">*</span><span class="nf">ip</span><span class="p">(</span><span class="nf">br</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="nv">Y</span><span class="p">),</span><span class="w"> </span><span class="nf">br</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="nv">Y</span><span class="p">))</span>
-<span class="w">                       </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="nf">ip</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="nv">X</span><span class="p">)</span><span class="o">*</span><span class="nf">ip</span><span class="p">(</span><span class="nv">Y</span><span class="p">,</span><span class="nv">Y</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">ip</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="nv">Y</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"K(X,Y) = ¼|[X,Y]|² / (|X|²|Y|² − ⟨X,Y⟩²) on basis pairs:"</span><span class="p">)$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">i</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">j</span><span class="o">:</span><span class="nv">i</span><span class="o">+</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   K(E"</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="s">", E"</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="s">") = "</span><span class="p">,</span><span class="w"> </span><span class="nf">secK</span><span class="p">(</span><span class="nv">Eb</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">Eb</span><span class="p">[</span><span class="nv">j</span><span class="p">]))$</span>
-
-<span class="cm">/* and for a GENERIC pair — constant curvature, not just on the basis */</span>
-<span class="nv">Xg</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">x1</span><span class="o">*</span><span class="nv">Eb</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">x2</span><span class="o">*</span><span class="nv">Eb</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">x3</span><span class="o">*</span><span class="nv">Eb</span><span class="p">[</span><span class="mi">3</span><span class="p">]$</span>
-<span class="nv">Yg</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">y1</span><span class="o">*</span><span class="nv">Eb</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">y2</span><span class="o">*</span><span class="nv">Eb</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">y3</span><span class="o">*</span><span class="nv">Eb</span><span class="p">[</span><span class="mi">3</span><span class="p">]$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   generic X = Σxᵢ Eᵢ, Y = Σyᵢ Eᵢ :  K = "</span><span class="p">,</span><span class="w"> </span><span class="nf">secK</span><span class="p">(</span><span class="nv">Xg</span><span class="p">,</span><span class="w"> </span><span class="nv">Yg</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Constant, for every 2-plane at every point.  SU(2) with this"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   metric is a space form (4.07) — a round 3-sphere."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Why ¼: [X,Y] corresponds to x × y under 5.01's hat map, and"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   |x×y|² = |x|²|y|² − (x·y)², so the numerator and denominator"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   cancel exactly, leaving ¼ with nothing left over."</span><span class="p">)$</span>
-
-<span class="cm">/* which sphere? */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"K = 1/4 ⟹ radius 2, since K = 1/R² (3.04, 4.04)."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Check against 4.05: S = n(n−1)K with n = 3 gives "</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="o">*</span><span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">4</span><span class="p">),</span>
-<span class="w">      </span><span class="s">" for radius 2,"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   and rescaling the metric by ¼ gives K = 1 and S = "</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="o">*</span><span class="mi">2</span><span class="o">*</span><span class="mi">1</span><span class="p">,</span>
-<span class="w">      </span><span class="s">" — the value"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   4.05 computed for the unit 3-sphere by an entirely different route."</span><span class="p">)$</span>
-
-<span class="cm">/* geodesics */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"∇_X Y = ½[X,Y] for a bi-invariant metric, so ∇_X X = ½[X,X] = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">br</span><span class="p">(</span><span class="nv">Eb</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">Eb</span><span class="p">[</span><span class="mi">1</span><span class="p">]))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"Every left-invariant field is its own geodesic field: the"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"ONE-PARAMETER SUBGROUPS ARE GEODESICS, and the group exponential"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"of 5.02 coincides with the Riemannian exp_e of 4.03."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   exp(t E₃) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">matrixexp</span><span class="p">(</span><span class="nv">t</span><span class="o">*</span><span class="nv">Eb</span><span class="p">[</span><span class="mi">3</span><span class="p">])),</span>
-<span class="w">      </span><span class="s">"  — a great circle on S³."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>⟨X,Y⟩ = −2 tr(XY) on su(2):
-   Gram matrix =  matrix([1,0,0],[0,1,0],[0,0,1])    orthonormal ✓
-bi-invariance test ⟨[Z,X],Y⟩ + ⟨X,[Z,Y]⟩ = 0 over all 27 triples:
-   violations =  0    ⟹ the metric is bi-invariant.
-K(X,Y) = ¼|[X,Y]|² / (|X|²|Y|² − ⟨X,Y⟩²) on basis pairs:
-   K(E 1 , E 2 ) =  1/4
-   K(E 1 , E 3 ) =  1/4
-   K(E 2 , E 3 ) =  1/4
-   generic X = Σxᵢ Eᵢ, Y = Σyᵢ Eᵢ :  K =  1/4
-   Constant, for every 2-plane at every point.  SU(2) with this
-   metric is a space form (4.07) — a round 3-sphere.
-   Why ¼: [X,Y] corresponds to x × y under 5.01's hat map, and
-   |x×y|² = |x|²|y|² − (x·y)², so the numerator and denominator
-   cancel exactly, leaving ¼ with nothing left over.
-K = 1/4 ⟹ radius 2, since K = 1/R² (3.04, 4.04).
-   Check against 4.05: S = n(n−1)K with n = 3 gives  3/2  for radius 2,
-   and rescaling the metric by ¼ gives K = 1 and S =  6  — the value
-   4.05 computed for the unit 3-sphere by an entirely different route.
-∇_X Y = ½[X,Y] for a bi-invariant metric, so ∇_X X = ½[X,X] =
-  matrix([0,0],[0,0])
-Every left-invariant field is its own geodesic field: the
-ONE-PARAMETER SUBGROUPS ARE GEODESICS, and the group exponential
-of 5.02 coincides with the Riemannian exp_e of 4.03.
-Proviso: assuming 64*t # 0
-   exp(t E₃) =  matrix([%e^-((%i*t)/2),0],[0,%e^((%i*t)/2)])
-                 — a great circle on S³.</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=584e8886">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Left-invariant but NOT bi-invariant: the ax+b group --- */</span>
-<span class="cm">/* Is there a bi-invariant inner product on aff(1)?  The condition is</span>
-<span class="cm">   ad_Zᵀ G + G ad_Z = 0 for every Z, a linear system in the entries of G. */</span>
-<span class="nv">adX</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">admat</span><span class="p">(</span><span class="nv">Ab</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">Ab</span><span class="p">)$</span>
-<span class="nv">adY</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">admat</span><span class="p">(</span><span class="nv">Ab</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">Ab</span><span class="p">)$</span>
-<span class="nv">Gg</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="nv">pp</span><span class="p">,</span><span class="w"> </span><span class="nv">qq</span><span class="p">],[</span><span class="nv">qq</span><span class="p">,</span><span class="w"> </span><span class="nv">rr</span><span class="p">])$</span>
-<span class="nv">eqs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">append</span><span class="p">(</span><span class="w"> </span><span class="nf">flatten</span><span class="p">(</span><span class="nf">args</span><span class="p">(</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">adX</span><span class="p">)</span><span class="o">.</span><span class="nv">Gg</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">Gg</span><span class="o">.</span><span class="nv">adX</span><span class="w"> </span><span class="p">)),</span>
-<span class="w">              </span><span class="nf">flatten</span><span class="p">(</span><span class="nf">args</span><span class="p">(</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">adY</span><span class="p">)</span><span class="o">.</span><span class="nv">Gg</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">Gg</span><span class="o">.</span><span class="nv">adY</span><span class="w"> </span><span class="p">))</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"aff(1): ad_X = "</span><span class="p">,</span><span class="w"> </span><span class="nv">adX</span><span class="p">,</span><span class="w"> </span><span class="s">"   ad_Y = "</span><span class="p">,</span><span class="w"> </span><span class="nv">adY</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   bi-invariance equations: "</span><span class="p">,</span><span class="w"> </span><span class="nv">eqs</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   solution: "</span><span class="p">,</span><span class="w"> </span><span class="nf">linsolve</span><span class="p">(</span><span class="nv">eqs</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">pp</span><span class="p">,</span><span class="w"> </span><span class="nv">qq</span><span class="p">,</span><span class="w"> </span><span class="nv">rr</span><span class="p">]))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   p = q = 0 forced, so G = diag(0, r): DEGENERATE."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   No bi-invariant inner product on aff(1) is positive definite,"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   matching the degenerate Killing form found above."</span><span class="p">)$</span>
-
-<span class="cm">/* --- but there is a left-invariant one, and it is the hyperbolic plane --- */</span>
-<span class="cm">/* Group: (a,b) with a &gt; 0, acting on ℝ by x ↦ ax + b.</span>
-<span class="cm">   Product (a₀,b₀)·(a,b) = (a₀a, a₀b + b₀). */</span>
-<span class="nf">assume</span><span class="p">(</span><span class="nv">a</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">a0</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)$</span>
-<span class="nv">gL</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="o">/</span><span class="nv">a</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="nv">a</span><span class="o">^</span><span class="mi">2</span><span class="p">])$</span><span class="w">        </span><span class="cm">/* ds² = (da² + db²)/a² */</span>
-<span class="nv">Jac</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="nv">a0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">a0</span><span class="p">])$</span><span class="w">             </span><span class="cm">/* d of left translation */</span>
-<span class="nv">gAt</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="o">/</span><span class="p">(</span><span class="nv">a0</span><span class="o">*</span><span class="nv">a</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="p">(</span><span class="nv">a0</span><span class="o">*</span><span class="nv">a</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">])$</span><span class="w">   </span><span class="cm">/* g at the image point */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"left translation L_{(a₀,b₀)}(a,b) = (a₀a, a₀b + b₀), Jacobian "</span><span class="p">,</span><span class="w"> </span><span class="nv">Jac</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   pullback of g − g = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Jac</span><span class="p">)</span><span class="o">.</span><span class="nv">gAt</span><span class="o">.</span><span class="nv">Jac</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">gL</span><span class="w"> </span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   so ds² = (da² + db²)/a² is LEFT-invariant."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   And that is the hyperbolic metric of 2.06 and 4.07, with (b,a)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   the upper half-plane coordinates."</span><span class="p">)$</span>
-
-<span class="cm">/* curvature, by Stage 4's machinery */</span>
-<span class="nf">ts</span><span class="p">(</span><span class="nv">e</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">trigsimp</span><span class="p">(</span><span class="nv">e</span><span class="p">))$</span>
-<span class="nf">christoffel_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">ginv</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span><span class="w">  </span><span class="nv">ginv</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">invert</span><span class="p">(</span><span class="nv">g</span><span class="p">)),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
-<span class="w">    </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">ginv</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">l</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">j</span><span class="p">][</span><span class="nv">l</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">l</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span>
-<span class="w">                        </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">l</span><span class="p">])</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="w"> </span><span class="p">),</span>
-<span class="w">    </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">riem_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">G</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">G</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">christoffel_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
-<span class="w">    </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span>
-<span class="w">        </span><span class="o">+</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">G</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">G</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">),</span>
-<span class="w">    </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">riem_low_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">Rr</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">Rr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">riem_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
-<span class="w">    </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">g</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">Rr</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">),</span>
-<span class="w">    </span><span class="nv">l</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">K2d</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">Rm</span><span class="p">],</span><span class="w"> </span><span class="nv">Rm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">riem_low_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nv">Rm</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">][</span><span class="mi">2</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nf">determinant</span><span class="p">(</span><span class="nv">g</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K = "</span><span class="p">,</span><span class="w"> </span><span class="nf">K2d</span><span class="p">(</span><span class="nv">gL</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">]),</span><span class="w"> </span><span class="s">"   — the hyperbolic plane, K = −1 ✓"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"A bi-invariant metric forces K = ¼|[X,Y]|²/(...) ≥ 0.  Here K = −1,"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"so this left-invariant metric CANNOT be bi-invariant — which the"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"linear system above already showed directly.  Three independent"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"routes to the same fact:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   • the Killing form of aff(1) is degenerate"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   • the bi-invariance equations force a degenerate G"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   • the curvature is negative, and bi-invariant ⟹ K ≥ 0"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"So the hyperbolic plane is a LIE GROUP with a left-invariant metric,"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"as well as the homogeneous space PSL₂(ℝ)/SO(2).  Two descriptions of"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"the same surface, and 2.06 used neither."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>aff(1): ad_X =  matrix([0,-1],[0,0])    ad_Y =  matrix([1,0],[0,0])
-   bi-invariance equations:  [0,-pp,-pp,-(2*qq),2*pp,qq,qq,0]
-   solution:  [pp = 0,qq = 0,rr = %r1]
-   p = q = 0 forced, so G = diag(0, r): DEGENERATE.
-   No bi-invariant inner product on aff(1) is positive definite,
-   matching the degenerate Killing form found above.
-left translation L_{(a₀,b₀)}(a,b) = (a₀a, a₀b + b₀), Jacobian
-  matrix([a0,0],[0,a0])
-   pullback of g − g =  matrix([0,0],[0,0])
-   so ds² = (da² + db²)/a² is LEFT-invariant.
-   And that is the hyperbolic metric of 2.06 and 4.07, with (b,a)
-   the upper half-plane coordinates.
-   K =  -1    — the hyperbolic plane, K = −1 ✓
-A bi-invariant metric forces K = ¼|[X,Y]|²/(...) ≥ 0.  Here K = −1,
-so this left-invariant metric CANNOT be bi-invariant — which the
-linear system above already showed directly.  Three independent
-routes to the same fact:
-   • the Killing form of aff(1) is degenerate
-   • the bi-invariance equations force a degenerate G
-   • the curvature is negative, and bi-invariant ⟹ K ≥ 0
-So the hyperbolic plane is a LIE GROUP with a left-invariant metric,
-as well as the homogeneous space PSL₂(ℝ)/SO(2).  Two descriptions of
-the same surface, and 2.06 used neither.</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9673adb0">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Homogeneous spaces M = G/H --- */</span>
-<span class="nf">dSO</span><span class="p">(</span><span class="nv">n</span><span class="p">)</span><span class="w">  </span><span class="o">:=</span><span class="w"> </span><span class="nv">n</span><span class="o">*</span><span class="p">(</span><span class="nv">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">$</span>
-<span class="nf">dU</span><span class="p">(</span><span class="nv">n</span><span class="p">)</span><span class="w">   </span><span class="o">:=</span><span class="w"> </span><span class="nv">n</span><span class="o">^</span><span class="mi">2</span><span class="p">$</span>
-<span class="nf">dSU</span><span class="p">(</span><span class="nv">n</span><span class="p">)</span><span class="w">  </span><span class="o">:=</span><span class="w"> </span><span class="nv">n</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">$</span>
-<span class="nf">dSUkn</span><span class="p">(</span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nv">k</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="nv">n</span><span class="o">-</span><span class="nv">k</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">$</span><span class="w">        </span><span class="cm">/* S(U(k) × U(n−k)) */</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">"dim M = dim G − dim H, checked against the known dimension:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Sⁿ = SO(n+1)/SO(n)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      n    dim G   dim H   difference   n"</span><span class="p">)$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"     "</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">,</span><span class="w"> </span><span class="s">"     "</span><span class="p">,</span><span class="w"> </span><span class="nf">dSO</span><span class="p">(</span><span class="nv">n</span><span class="o">+</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="s">"      "</span><span class="p">,</span><span class="w"> </span><span class="nf">dSO</span><span class="p">(</span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="s">"       "</span><span class="p">,</span>
-<span class="w">        </span><span class="nf">dSO</span><span class="p">(</span><span class="nv">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">-</span><span class="nf">dSO</span><span class="p">(</span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="s">"         "</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Gr(k,n) = O(n)/(O(k)×O(n−k)),  real Grassmannian"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      k  n    dim G   dim H   difference   k(n−k)"</span><span class="p">)$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">k</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="nv">n</span><span class="o">-</span><span class="mi">1</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"     "</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="s">" "</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">,</span><span class="w"> </span><span class="s">"     "</span><span class="p">,</span><span class="w"> </span><span class="nf">dSO</span><span class="p">(</span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="s">"      "</span><span class="p">,</span>
-<span class="w">        </span><span class="nf">dSO</span><span class="p">(</span><span class="nv">k</span><span class="p">)</span><span class="o">+</span><span class="nf">dSO</span><span class="p">(</span><span class="nv">n</span><span class="o">-</span><span class="nv">k</span><span class="p">),</span><span class="w"> </span><span class="s">"       "</span><span class="p">,</span><span class="w"> </span><span class="nf">dSO</span><span class="p">(</span><span class="nv">n</span><span class="p">)</span><span class="o">-</span><span class="nf">dSO</span><span class="p">(</span><span class="nv">k</span><span class="p">)</span><span class="o">-</span><span class="nf">dSO</span><span class="p">(</span><span class="nv">n</span><span class="o">-</span><span class="nv">k</span><span class="p">),</span>
-<span class="w">        </span><span class="s">"         "</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="o">*</span><span class="p">(</span><span class="nv">n</span><span class="o">-</span><span class="nv">k</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      (k = 1 gives ℝPⁿ⁻¹, of dimension n−1, as it should.)"</span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   ℂPⁿ = SU(n+1)/S(U(n)×U(1)),  real dimension 2n"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      n    dim G   dim H   difference   2n"</span><span class="p">)$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"     "</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">,</span><span class="w"> </span><span class="s">"     "</span><span class="p">,</span><span class="w"> </span><span class="nf">dSU</span><span class="p">(</span><span class="nv">n</span><span class="o">+</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="s">"      "</span><span class="p">,</span><span class="w"> </span><span class="nf">dSUkn</span><span class="p">(</span><span class="nv">n</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="o">+</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="s">"       "</span><span class="p">,</span>
-<span class="w">        </span><span class="nf">dSU</span><span class="p">(</span><span class="nv">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">-</span><span class="nf">dSUkn</span><span class="p">(</span><span class="nv">n</span><span class="p">,</span><span class="nv">n</span><span class="o">+</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="s">"         "</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">n</span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"THE ERLANGEN TRIO, all with the SAME stabiliser SO(2):"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      space   G            dim G   H       dim H   dim M"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      E²      E(2)             3    SO(2)      1      "</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="o">-</span><span class="mi">1</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      S²      SO(3)            3    SO(2)      1      "</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="o">-</span><span class="mi">1</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      H²      PSL₂(ℝ)          3    SO(2)      1      "</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="o">-</span><span class="mi">1</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Three geometries, three groups of the same dimension, the same"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   isotropy group.  What distinguishes them is not the dimension"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   count but the ALGEBRA — compact, flat or non-compact — which is"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   exactly what the Killing form measured above."</span><span class="p">)$</span>
-
-<span class="cm">/* --- transitivity, constructively --- */</span>
-<span class="cm">/* SO(3) acts transitively on S²: build a rotation taking e₃ to any unit v. */</span>
-<span class="nf">hat3</span><span class="p">(</span><span class="nv">v</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="nv">v</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="nv">v</span><span class="p">[</span><span class="mi">2</span><span class="p">]],[</span><span class="nv">v</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="nv">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]],[</span><span class="o">-</span><span class="nv">v</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="nv">v</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="mi">0</span><span class="p">])$</span>
-<span class="nf">rot_to</span><span class="p">(</span><span class="nv">v</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">e3</span><span class="p">,</span><span class="w"> </span><span class="nv">ax</span><span class="p">,</span><span class="w"> </span><span class="nv">s</span><span class="p">,</span><span class="w"> </span><span class="nv">cc</span><span class="p">,</span><span class="w"> </span><span class="nv">K</span><span class="p">],</span>
-<span class="w">  </span><span class="cm">/* Rodrigues about the axis e₃ × v through the angle between them */</span>
-<span class="w">  </span><span class="nv">e3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">ax</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="nv">e3</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="nv">v</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">-</span><span class="nv">e3</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">*</span><span class="nv">v</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">e3</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">*</span><span class="nv">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="nv">e3</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="nv">v</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="nv">e3</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="nv">v</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">-</span><span class="nv">e3</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="nv">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="p">],</span>
-<span class="w">  </span><span class="nv">s</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="w"> </span><span class="nv">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">ax</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="p">),</span>
-<span class="w">  </span><span class="nv">cc</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">v</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="w">                       </span><span class="cm">/* e₃ · v */</span>
-<span class="w">  </span><span class="nv">K</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="nf">hat3</span><span class="p">(</span><span class="nv">ax</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">ident</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">K</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">K</span><span class="o">^^</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="nv">cc</span><span class="p">)</span><span class="o">/</span><span class="nv">s</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="nv">vtest</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="o">/</span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="o">/</span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="o">/</span><span class="mi">13</span><span class="p">]$</span><span class="w">        </span><span class="cm">/* a unit vector: 9 + 16 + 144 = 169 */</span>
-<span class="nv">Rt</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">rot_to</span><span class="p">(</span><span class="nv">vtest</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"transitivity on S², target v = "</span><span class="p">,</span><span class="w"> </span><span class="nv">vtest</span><span class="p">,</span><span class="w"> </span><span class="s">" :"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   R = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Rt</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   R e₃ − v = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nv">Rt</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]))</span>
-<span class="w">                                 </span><span class="o">-</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nf">matrix</span><span class="p">(</span><span class="nv">vtest</span><span class="p">))</span><span class="w"> </span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   RᵀR − I = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Rt</span><span class="p">)</span><span class="o">.</span><span class="nv">Rt</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">ident</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="p">),</span>
-<span class="w">      </span><span class="s">"   det R = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">determinant</span><span class="p">(</span><span class="nv">Rt</span><span class="p">)))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   So SO(3) reaches every point of S², and the stabiliser of e₃ is"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   the rotations about the z-axis: SO(2).  Hence S² = SO(3)/SO(2),"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   with no coordinates and no metric used in the argument."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   That is Klein's construction (2.01) — the space rebuilt from the"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   group — now carrying a Riemannian metric as well."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>dim M = dim G − dim H, checked against the known dimension:
-   Sⁿ = SO(n+1)/SO(n)
-      n    dim G   dim H   difference   n
-      2       3        1         2           2
-      3       6        3         3           3
-      4       10        6         4           4
-      5       15        10         5           5
-      6       21        15         6           6
-   Gr(k,n) = O(n)/(O(k)×O(n−k)),  real Grassmannian
-      k  n    dim G   dim H   difference   k(n−k)
-      1   2       1        0         1           1
-      1   3       3        1         2           2
-      2   3       3        1         2           2
-      1   4       6        3         3           3
-      2   4       6        2         4           4
-      3   4       6        3         3           3
-      1   5       10        6         4           4
-      2   5       10        4         6           6
-      3   5       10        4         6           6
-      4   5       10        6         4           4
-      (k = 1 gives ℝPⁿ⁻¹, of dimension n−1, as it should.)
-   ℂPⁿ = SU(n+1)/S(U(n)×U(1)),  real dimension 2n
-      n    dim G   dim H   difference   2n
-      1       3        1         2           2
-      2       8        4         4           4
-      3       15        9         6           6
-      4       24        16         8           8
-      5       35        25         10           10
-THE ERLANGEN TRIO, all with the SAME stabiliser SO(2):
-      space   G            dim G   H       dim H   dim M
-      E²      E(2)             3    SO(2)      1       2
-      S²      SO(3)            3    SO(2)      1       2
-      H²      PSL₂(ℝ)          3    SO(2)      1       2
-   Three geometries, three groups of the same dimension, the same
-   isotropy group.  What distinguishes them is not the dimension
-   count but the ALGEBRA — compact, flat or non-compact — which is
-   exactly what the Killing form measured above.
-transitivity on S², target v =  [3/13,4/13,12/13]  :
-   R =
-       matrix([316/325,-(12/325),3/13],[-(12/325),309/325,4/13],
-              [-(3/13),-(4/13),12/13])
-   R e₃ − v =  matrix([0],[0],[0])
-   RᵀR − I =  matrix([0,0,0],[0,0,0],[0,0,0])    det R =  1
-   So SO(3) reaches every point of S², and the stabiliser of e₃ is
-   the rotations about the z-axis: SO(2).  Hence S² = SO(3)/SO(2),
-   with no coordinates and no metric used in the argument.
-   That is Klein's construction (2.01) — the space rebuilt from the
-   group — now carrying a Riemannian metric as well.</pre>
+<pre>left multiplication  :  matrix([0,0],[0,0])
+right multiplication :
+                       matrix([b0^2/(a^2*a0^2),b0/(a^2*a0^2)],
+                              [b0/(a^2*a0^2),-((a0^2-1)/(a^2*a0^2))])</pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=05ea1228">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=53046bf5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><p>$$B(X,Y) = \operatorname{tr}(\mathrm{ad}_X\mathrm{ad}_Y), \qquad K(X,Y) = \frac{\tfrac14\big|[X,Y]\big|^2}{|X|^2|Y|^2 - \langle X,Y\rangle^2}$$</p>
-<p><strong>Cartan's criteria, as a table.</strong> The Killing form was computed from structure constants alone for five algebras:</p>
+<p>Left multiplication preserves the metric. Right multiplication does not: the difference is zero only for the identity $(a_0,b_0) = (1,0)$.</p>
+<h2 id="2.-Left-invariant-vector-fields">2. Left-invariant vector fields<a class="anchor-link" href="#2.-Left-invariant-vector-fields">¶</a></h2><p>To use the connection of 4.02 we need vector fields and not only vectors at the identity. Each $X$ in $\mathfrak g$ gives one. Left multiplication by $g$ takes the curve $\exp(tX)$ to $g\exp(tX)$, whose velocity at $t = 0$ is the matrix $gX$. So we define</p>
+<p>$$X^L(g) = gX ,$$</p>
+<p>and call $X^L$ the <strong>left-invariant vector field</strong> of $X$. We need two facts about these fields.</p>
+<p><strong>Their inner products are constant.</strong> For a left-invariant metric, $\langle X^L,Y^L\rangle$ has the same value at $g$ as at the identity, because $L_g$ is an isometry.</p>
+<p><strong>Their brackets come from the bracket of matrices.</strong> The bracket of $X^L$ and $Y^L$ as vector fields (4.04) is the left-invariant field of the matrix $[X,Y]$. To see this, note that $Y^L(g) = gY$ is linear in $g$, so its derivative in the direction $gX$ is $gXY$. The formula of 4.04 then gives</p>
+<p>$$[X^L,Y^L](g) = gXY - gYX = g\,[X,Y] .$$</p>
+<p>There is no minus sign here, unlike in section 6 of 5.01. There a group acted from the left, and the corresponding fields on the group itself are $g\mapsto Xg$.</p>
+<p>From now on we write $X$ for $X^L$ as well.</p>
+<p>At each point the left-invariant fields of a basis of $\mathfrak g$ form a basis of the tangent space. So every vector field is a combination of them with functions as coefficients, and by the product rule we know a connection once we know it on left-invariant fields.</p>
+<h2 id="3.-Metrics-invariant-on-both-sides">3. Metrics invariant on both sides<a class="anchor-link" href="#3.-Metrics-invariant-on-both-sides">¶</a></h2><blockquote>
+<p><strong>Definition.</strong> A metric on $G$ is <strong>bi-invariant</strong> if all left and all right multiplications are isometries.</p>
+</blockquote>
+<p>A left-invariant metric is bi-invariant when the conjugations $h\mapsto ghg^{-1}$ are isometries as well. These fix $e$, and act on $\mathfrak g$ by $\mathrm{Ad}_g$. So the condition is</p>
+<p>$$\langle\mathrm{Ad}_gX,\mathrm{Ad}_gY\rangle = \langle X,Y\rangle \qquad\text{for all } g .$$</p>
+<p>Now put $g = \exp(tZ)$ and differentiate at $t = 0$. By 5.02 the derivative of $\mathrm{Ad}_{\exp(tZ)}X$ is $[Z,X]$, so</p>
+<p>$$\langle[Z,X],Y\rangle + \langle X,[Z,Y]\rangle = 0 . \tag{1}$$</p>
+<p>This says that $\mathrm{ad}_Z$ is skew-symmetric with respect to the inner product.</p>
+<p><strong>Example: $SU(2)$.</strong> On $\mathfrak{su}(2)$ let $\langle X,Y\rangle = -2\operatorname{tr}(XY)$. Since $X^\dagger = -X$, we have $\langle X,X\rangle = 2\operatorname{tr}(X^\dagger X)$, which is twice the sum of the squares of the absolute values of the entries. So this is an inner product, and the basis $E_1,E_2,E_3$ of 5.01 is orthonormal. It is invariant under $\mathrm{Ad}$ because $\operatorname{tr}(gXg^{-1}\,gYg^{-1}) = \operatorname{tr}(XY)$.</p>
+<p>The same argument works for every group of unitary or real orthogonal matrices. More generally, every compact Lie group has a bi-invariant metric. We quote this from Lee's <em>Introduction to Riemannian Manifolds</em>, Chapter 3. The idea is to take any inner product on $\mathfrak g$ and average it over the group.</p>
+<h3 id="The-connection">The connection<a class="anchor-link" href="#The-connection">¶</a></h3><blockquote>
+<p><strong>Theorem.</strong> For a bi-invariant metric and left-invariant fields $X$, $Y$, the Levi-Civita connection is
+$$\nabla_XY = \tfrac12[X,Y] .$$</p>
+</blockquote>
+<p><strong>Proof.</strong> The Levi-Civita connection is the only one that is symmetric and compatible with the metric (4.02). We check that the formula has both properties.</p>
+<p><em>Symmetry.</em> In a chart $\nabla_XY - \nabla_YX$ has components $X^i\partial_iY^k - Y^i\partial_iX^k + (\Gamma^k_{ij}-\Gamma^k_{ji})X^iY^j$, so a connection is symmetric exactly when $\nabla_XY - \nabla_YX = [X,Y]$ for all fields. The formula gives $\tfrac12[X,Y]-\tfrac12[Y,X] = [X,Y]$.</p>
+<p><em>Compatibility.</em> We need the derivative of $\langle Y,Z\rangle$ in the direction $X$ to equal $\langle\nabla_XY,Z\rangle + \langle Y,\nabla_XZ\rangle$. The left side is zero, because $\langle Y,Z\rangle$ is constant. The right side is $\tfrac12\bigl(\langle[X,Y],Z\rangle + \langle Y,[X,Z]\rangle\bigr)$, which is zero by (1).</p>
+<p>Both properties extend from left-invariant fields to all fields by the product rule. $\blacksquare$</p>
+<h3 id="Geodesics">Geodesics<a class="anchor-link" href="#Geodesics">¶</a></h3><p>Since $\nabla_XX = \tfrac12[X,X] = 0$, the curves whose velocity is a left-invariant field $X$ are geodesics. These are the curves $g\exp(tX)$. In particular, the one-parameter subgroups are the geodesics through the identity, and the exponential of matrices agrees with the map $\exp_e$ of 4.03.</p>
+<p>This proves a statement that we made in 5.02.</p>
+<blockquote>
+<p><strong>Corollary.</strong> If $G$ is compact and connected, then every element of $G$ is $\exp X$ for some $X$ in $\mathfrak g$.</p>
+</blockquote>
+<p><strong>Proof.</strong> Take a bi-invariant metric. The geodesics $g\exp(tX)$ are defined for all $t$, so $G$ is complete. By the Hopf-Rinow theorem (4.03) every element is joined to the identity by a geodesic, which has the form $\exp(tX)$. $\blacksquare$</p>
+<p>It follows that $SL_2(\mathbb R)$ has no bi-invariant metric. The argument did not use compactness once the metric was given, and we saw in 5.02 that the exponential of $SL_2(\mathbb R)$ is not onto.</p>
+<h3 id="Curvature">Curvature<a class="anchor-link" href="#Curvature">¶</a></h3><p>We put the connection into the definition of the curvature tensor from 4.04:</p>
+<p>$$R(X,Y)Z = \nabla_X\nabla_YZ - \nabla_Y\nabla_XZ - \nabla_{[X,Y]}Z
+= \tfrac14[X,[Y,Z]] - \tfrac14[Y,[X,Z]] - \tfrac12[[X,Y],Z] .$$</p>
+<p>By the Jacobi identity the first two terms add up to $\tfrac14[[X,Y],Z]$, so</p>
+<p>$$R(X,Y)Z = -\tfrac14[[X,Y],Z] .$$</p>
+<p>For the sectional curvature we need $\langle R(X,Y)Y,X\rangle$. Using (1) twice to move a bracket from one side of the inner product to the other, we find</p>
+<p>$$\langle R(X,Y)Y,X\rangle = -\tfrac14\langle[[X,Y],Y],X\rangle = \tfrac14\langle[Y,[X,Y]],X\rangle = -\tfrac14\langle[X,Y],[Y,X]\rangle = \tfrac14\,|[X,Y]|^2 .$$</p>
+<blockquote>
+<p><strong>Theorem.</strong> For a bi-invariant metric,
+$$K(X,Y) = \frac{\tfrac14\,|[X,Y]|^2}{|X|^2|Y|^2-\langle X,Y\rangle^2} .$$</p>
+</blockquote>
+<p>So the sectional curvature is never negative, and it is zero for exactly those planes that are spanned by commuting $X$ and $Y$. It also follows that the metric of section 1, which has $K = -1$, is not bi-invariant.</p>
+<p><strong>Example: $SU(2)$ again.</strong> In the orthonormal basis $E_1,E_2,E_3$ the bracket is the cross product, and $|x\times y|^2 = |x|^2|y|^2 - (x\cdot y)^2$. The fraction is therefore $\tfrac14$ for every plane, and $SU(2)$ has constant curvature $\tfrac14$.</p>
+<p>We can confirm this without the theorem. In 5.01 we identified $SU(2)$ with the unit sphere $S^3$ in $\mathbb R^4$, using the entries $a$ and $b$ of the matrix. A tangent vector $X$ at the identity has entries $\dot a$, $\dot b$ and their conjugates, so</p>
+<p>$$2\operatorname{tr}(X^\dagger X) = 4\bigl(|\dot a|^2+|\dot b|^2\bigr) ,$$</p>
+<p>which is four times the squared length in $\mathbb R^4$. Left multiplications act on $\mathbb R^4$ as rotations, so the same holds at every point. Lengths are doubled, and $SU(2)$ with this metric is a sphere of radius 2. By 4.05 such a sphere has curvature $1/2^2$. Its great circles have length $4\pi$, which is the time that $\exp(tE_3)$ takes to close.</p>
+<p>If we divide the metric by 4, we obtain the unit sphere, with $K=1$ and scalar curvature $S = n(n-1)K = 6$. This is the value found in 4.05.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3060f1aa">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nf">br</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">X</span><span class="o">.</span><span class="nv">Y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">Y</span><span class="o">.</span><span class="nv">X</span><span class="p">)$</span>
+<span class="nv">E</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="no">%i</span><span class="p">],[</span><span class="o">-</span><span class="no">%i</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="o">-</span><span class="no">%i</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="no">%i</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span><span class="p">]$</span>
+<span class="nf">ip</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="o">*</span><span class="nf">mat_trace</span><span class="p">(</span><span class="nv">X</span><span class="o">.</span><span class="nv">Y</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"inner products of E1, E2, E3: "</span><span class="p">,</span><span class="w"> </span><span class="nf">genmatrix</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">i</span><span class="p">,</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nf">ip</span><span class="p">(</span><span class="nv">E</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">E</span><span class="p">[</span><span class="nv">j</span><span class="p">])),</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"values of &lt;[Z,X],Y&gt; + &lt;X,[Z,Y]&gt; on the basis: "</span><span class="p">,</span>
+<span class="w">      </span><span class="nf">setify</span><span class="p">(</span><span class="nf">flatten</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span>
+<span class="w">        </span><span class="nf">ip</span><span class="p">(</span><span class="nf">br</span><span class="p">(</span><span class="nv">E</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">E</span><span class="p">[</span><span class="nv">i</span><span class="p">]),</span><span class="w"> </span><span class="nv">E</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">ip</span><span class="p">(</span><span class="nv">E</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nf">br</span><span class="p">(</span><span class="nv">E</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">E</span><span class="p">[</span><span class="nv">j</span><span class="p">])),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">))))$</span>
+
+<span class="cm">/* Sectional curvature from R(X,Y)Z = -1/4 [[X,Y],Z], for general X and Y */</span>
+<span class="nf">R</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">,</span><span class="w"> </span><span class="nv">Z</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="o">-</span><span class="nf">br</span><span class="p">(</span><span class="nf">br</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">),</span><span class="w"> </span><span class="nv">Z</span><span class="p">)</span><span class="o">/</span><span class="mi">4</span><span class="p">$</span>
+<span class="nv">X</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="nv">x</span><span class="p">[</span><span class="nv">i</span><span class="p">]</span><span class="o">*</span><span class="nv">E</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)$</span><span class="w">   </span><span class="nv">Y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="nv">y</span><span class="p">[</span><span class="nv">i</span><span class="p">]</span><span class="o">*</span><span class="nv">E</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"K(X,Y) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">ip</span><span class="p">(</span><span class="nf">R</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">),</span><span class="w"> </span><span class="nv">X</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="nf">ip</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">X</span><span class="p">)</span><span class="o">*</span><span class="nf">ip</span><span class="p">(</span><span class="nv">Y</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">ip</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">)))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>inner products of E1, E2, E3:  matrix([1,0,0],[0,1,0],[0,0,1])
+values of &lt;[Z,X],Y&gt; + &lt;X,[Z,Y]&gt; on the basis:  {0}
+K(X,Y) =  1/4</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=522ade04">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="4.-The-Killing-form">4. The Killing form<a class="anchor-link" href="#4.-The-Killing-form">¶</a></h2><p>A bi-invariant metric needs an inner product on $\mathfrak g$ that satisfies (1). We now look for a candidate that depends only on the bracket.</p>
+<blockquote>
+<p><strong>Definition.</strong> The <strong>Killing form</strong> of a Lie algebra $\mathfrak g$ is $B(X,Y) = \operatorname{tr}(\mathrm{ad}_X\,\mathrm{ad}_Y)$.</p>
+</blockquote>
+<p>Here $\mathrm{ad}_X\mathrm{ad}_Y$ is the linear map $Z\mapsto[X,[Y,Z]]$ of $\mathfrak g$, and $B$ is its trace. It is symmetric and linear in each entry. It is invariant under $\mathrm{Ad}$: since $\mathrm{Ad}_g$ preserves brackets, $\mathrm{ad}_{\mathrm{Ad}_gX} = \mathrm{Ad}_g\,\mathrm{ad}_X\,\mathrm{Ad}_g^{-1}$, and conjugate maps have the same trace. It is named after the same Killing as the Killing fields of 4.07, but it is a different object.</p>
+<p>$B$ need not be positive or negative. Its sign tells us about the group.</p>
+<blockquote>
+<p><strong>Proposition.</strong> If $G$ has a bi-invariant metric, then $B(X,X)\le0$ for every $X$ in $\mathfrak g$.</p>
+</blockquote>
+<p><strong>Proof.</strong> By (1), in an orthonormal basis of $\mathfrak g$ the matrix $M$ of $\mathrm{ad}_X$ is skew-symmetric. So $B(X,X) = \operatorname{tr}(M^2) = -\operatorname{tr}(M^TM)$, which is minus the sum of the squares of the entries of $M$. $\blacksquare$</p>
+<blockquote>
+<p><strong>Proposition.</strong> If $G$ is connected and $B$ is negative definite, then $G$ is compact.</p>
+</blockquote>
+<p><strong>Proof.</strong> In this case $-B$ is an inner product on $\mathfrak g$, invariant under $\mathrm{Ad}$, and gives a bi-invariant metric. We compute its Ricci curvature. By 4.05, $\mathrm{Ric}(Y,Z)$ is the trace of the map $X\mapsto R(X,Y)Z$, and</p>
+<p>$$R(X,Y)Z = -\tfrac14[[X,Y],Z] = -\tfrac14[Z,[Y,X]] .$$</p>
+<p>So $\mathrm{Ric}(Y,Z) = -\tfrac14B(Z,Y)$, which is $\tfrac14$ of the metric. The metric is complete, as in the corollary above. The Bonnet-Myers theorem (4.06) says that a complete manifold whose Ricci curvature is at least a positive multiple of the metric is compact. $\blacksquare$</p>
+<p>The converse needs a condition. The group of rotations of the plane is compact, but its Lie algebra has dimension 1, all brackets vanish, and $B = 0$. To exclude such cases we use two definitions. A subspace $\mathfrak a$ of $\mathfrak g$ is an <strong>ideal</strong> if $[X,A]$ is in $\mathfrak a$ for every $X$ in $\mathfrak g$ and $A$ in $\mathfrak a$. A Lie algebra is <strong>semisimple</strong> if it has no ideal, other than $\{0\}$, in which all brackets vanish.</p>
+<blockquote>
+<p><strong>Theorem (Cartan's criterion).</strong> $\mathfrak g$ is semisimple if and only if $B$ is non-degenerate, that is, its matrix has non-zero determinant.</p>
+</blockquote>
+<p>We quote this from Helgason's book, Chapter 2. With it we can complete the picture: a connected group with a semisimple Lie algebra is compact if and only if $B$ is negative definite. One direction is the second proposition. For the other, a compact group has a bi-invariant metric, so $B(X,X)\le0$ by the first proposition, and a non-degenerate form with this property is negative definite.</p>
+<p>The next cell computes $B$ for the three groups of Stage 2 and for the group $x\mapsto ax+b$. For $E(2)$ we write a motion of the plane as a $3\times3$ matrix acting on $(x,y,1)$. The eigenvalues of the matrix of $B$ depend on the basis of $\mathfrak g$, but the number of positive, negative and zero eigenvalues does not.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a6ea3404">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* Coordinates of the matrix M in a basis b of a Lie algebra */</span>
+<span class="nf">coords</span><span class="p">(</span><span class="nv">M</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">b</span><span class="p">),</span><span class="w"> </span><span class="nv">s</span><span class="p">],</span>
+<span class="w">  </span><span class="nv">s</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">linsolve</span><span class="p">(</span><span class="nf">flatten</span><span class="p">(</span><span class="nf">args</span><span class="p">(</span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nf">concat</span><span class="p">(</span><span class="nv">k_</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">)</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">M</span><span class="p">))),</span>
+<span class="w">               </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">concat</span><span class="p">(</span><span class="nv">k_</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">)),</span>
+<span class="w">  </span><span class="nf">map</span><span class="p">(</span><span class="nv">rhs</span><span class="p">,</span><span class="w"> </span><span class="nv">s</span><span class="p">))$</span>
+<span class="nf">ad_mat</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nf">apply</span><span class="p">(</span><span class="nv">matrix</span><span class="p">,</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">coords</span><span class="p">(</span><span class="nf">br</span><span class="p">(</span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Z</span><span class="p">),</span><span class="w"> </span><span class="nv">b</span><span class="p">),</span><span class="w"> </span><span class="nv">Z</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)))$</span>
+<span class="nf">killing</span><span class="p">(</span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">genmatrix</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">i</span><span class="p">,</span><span class="nv">j</span><span class="p">],</span>
+<span class="w">  </span><span class="nf">mat_trace</span><span class="p">(</span><span class="nf">ad_mat</span><span class="p">(</span><span class="nv">b</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">ad_mat</span><span class="p">(</span><span class="nv">b</span><span class="p">[</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nv">b</span><span class="p">))),</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">b</span><span class="p">),</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">b</span><span class="p">))$</span>
+
+<span class="nf">show</span><span class="p">(</span><span class="nv">name</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">B</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">killing</span><span class="p">(</span><span class="nv">b</span><span class="p">)],</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="nv">name</span><span class="p">,</span><span class="w"> </span><span class="s">"  B = "</span><span class="p">,</span><span class="w"> </span><span class="nv">B</span><span class="p">,</span><span class="w"> </span><span class="s">"   eigenvalues "</span><span class="p">,</span><span class="w"> </span><span class="nf">eigenvalues</span><span class="p">(</span><span class="nv">B</span><span class="p">)[</span><span class="mi">1</span><span class="p">],</span>
+<span class="w">        </span><span class="s">" with multiplicities "</span><span class="p">,</span><span class="w"> </span><span class="nf">eigenvalues</span><span class="p">(</span><span class="nv">B</span><span class="p">)[</span><span class="mi">2</span><span class="p">]))$</span>
+
+<span class="nf">unit</span><span class="p">(</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">genmatrix</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">p</span><span class="p">,</span><span class="nv">q</span><span class="p">],</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nv">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="nv">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">j</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="nv">n</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">)$</span>
+<span class="nv">J</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">unit</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">unit</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">)$</span>
+<span class="nf">show</span><span class="p">(</span><span class="s">"so(3):  "</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nf">unit</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">unit</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nf">unit</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">unit</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nv">J</span><span class="p">])$</span>
+<span class="nf">show</span><span class="p">(</span><span class="s">"e(2):   "</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">J</span><span class="p">,</span><span class="w"> </span><span class="nf">unit</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nf">unit</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">)])$</span>
+<span class="nf">show</span><span class="p">(</span><span class="s">"sl(2,R):"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nf">unit</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">unit</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="nf">unit</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="nf">unit</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">)])$</span>
+<span class="nf">show</span><span class="p">(</span><span class="s">"ax+b:   "</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nf">unit</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="nf">unit</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">)])$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"su(2):   B = "</span><span class="p">,</span><span class="w"> </span><span class="nf">killing</span><span class="p">(</span><span class="nv">E</span><span class="p">))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>so(3):     B =  matrix([-2,0,0],[0,-2,0],[0,0,-2])    eigenvalues  [-2]
+         with multiplicities  [3]
+e(2):      B =  matrix([-2,0,0],[0,0,0],[0,0,0])    eigenvalues  [-2,0]
+         with multiplicities  [1,2]
+sl(2,R):   B =  matrix([8,0,0],[0,0,4],[0,4,0])    eigenvalues  [-4,4,8]
+         with multiplicities  [1,1,1]
+ax+b:      B =  matrix([0,0],[0,1])    eigenvalues  [0,1]
+         with multiplicities  [1,1]
+su(2):   B =  matrix([-2,0,0],[0,-2,0],[0,0,-2])</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=be5e7ab9">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>We read the results as follows.</p>
 <table>
 <thead>
 <tr>
-<th>algebra</th>
-<th>$B$</th>
-<th>verdict</th>
+<th>Lie algebra</th>
+<th>sign of $B$</th>
+<th>conclusion</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>$\mathfrak{so}(3)$, $\mathfrak{su}(2)$</td>
-<td>$-2I$, eigenvalues all $-2$</td>
-<td>semisimple <strong>and compact</strong></td>
+<td>negative definite</td>
+<td>semisimple, compact group</td>
 </tr>
 <tr>
-<td>$\mathfrak{sl}(2,\mathbb R)$</td>
-<td>$\det = -128$, eigenvalues $-4,4,8$</td>
-<td>semisimple, <strong>not</strong> compact</td>
-</tr>
-<tr>
-<td>$\mathfrak{aff}(1)$</td>
-<td>$\operatorname{diag}(0,1)$, degenerate</td>
+<td>$\mathfrak e(2)$, motions of the plane</td>
+<td>negative for the rotation, zero for translations</td>
 <td>not semisimple</td>
 </tr>
 <tr>
-<td>Heisenberg</td>
-<td>identically $0$</td>
-<td>not semisimple — nilpotent algebras are invisible to $B$</td>
+<td>$\mathfrak{sl}_2(\mathbb R)$</td>
+<td>both signs, determinant $-128$</td>
+<td>semisimple, non-compact group, no bi-invariant metric</td>
+</tr>
+<tr>
+<td>$ax+b$</td>
+<td>one positive, one zero</td>
+<td>not semisimple, no bi-invariant metric</td>
 </tr>
 </tbody>
 </table>
-<p>5.01 noticed compactness tracking the sign of curvature. This is the mechanism.</p>
-<p><strong>Curvature is literally the bracket.</strong> With $\langle X,Y\rangle = -2\operatorname{tr}(XY)$ on $\mathfrak{su}(2)$ — verified orthonormal, and verified bi-invariant with <strong>zero violations out of 27 triples</strong> — the sectional curvature came out $\tfrac14$ on every basis pair <em>and for a fully generic pair of elements</em>. Constant curvature, computed with no metric in coordinates, no Christoffel symbols, no Riemann tensor.</p>
-<p>The reason the answer is exactly $\tfrac14$ and not a function of position: under 5.01's hat map $[X,Y]$ corresponds to $x \times y$, and $|x \times y|^2 = |x|^2|y|^2 - (x\cdot y)^2$ is precisely the denominator. Numerator and denominator cancel.</p>
-<p>$K = \tfrac14$ means radius 2. Rescaling the metric by $\tfrac14$ gives $K = 1$ and scalar curvature $S = n(n-1)K = 6$ — the value 4.05 obtained for the unit 3-sphere from <code>ctensor</code> and a hand-rolled Riemann tensor, by a completely different route.</p>
-<p>And since $\nabla_XX = \tfrac12[X,X] = 0$, <strong>one-parameter subgroups are geodesics</strong>: 5.02's group exponential and 4.03's Riemannian $\exp_e$ are the same map.</p>
-<p><strong>The hyperbolic plane is a Lie group.</strong> The $ax+b$ group carries $ds^2 = (da^2+db^2)/a^2$, verified left-invariant by pulling back along $L_{(a_0,b_0)}$ (difference zero), and Stage 4's machinery gives $K = -1$. It is 2.06's upper half-plane, arrived at from group theory rather than from Möbius maps or from a metric written down by hand.</p>
-<p>It has <strong>no</strong> bi-invariant metric, and this notebook shows that three independent ways:</p>
+<p>The first three rows belong to the sphere, the Euclidean plane and the hyperbolic plane. All three groups have dimension 3. The sign of $B$ distinguishes them.</p>
+<h2 id="5.-Homogeneous-spaces">5. Homogeneous spaces<a class="anchor-link" href="#5.-Homogeneous-spaces">¶</a></h2><p>The sphere $S^2$ is not a Lie group, but the group $SO(3)$ acts on it. We now describe $S^2$ using only $SO(3)$ and one of its subgroups.</p>
+<p><strong>Example: $S^2 = SO(3)/SO(2)$.</strong> Consider the north pole $e_3$ and the map</p>
+<p>$$SO(3)\to S^2, \qquad A\mapsto Ae_3 .$$</p>
+<p>It is onto. Given a unit vector $v$, choose $u$ and $w$ so that $u, w, v$ is an orthonormal basis with determinant 1. The matrix with these columns is a rotation that takes $e_3$ to $v$.</p>
+<p>It is not one-to-one. We have $Ae_3 = A'e_3$ when $A^{-1}A'$ fixes $e_3$, that is, when $A' = Ah$ with $h$ a rotation about the $z$-axis. These rotations form a subgroup, a copy of $SO(2)$. So the points of the sphere correspond to the sets $A\cdot SO(2) = \{Ah : h\in SO(2)\}$. The dimensions agree: $3 - 1 = 2$.</p>
+<p><strong>The general case.</strong> We recall some terms from 2.01. An <strong>action</strong> of $G$ on $M$ assigns to each $g$ a map $p\mapsto g\cdot p$ of $M$, with $e\cdot p = p$ and $g\cdot(g'\cdot p) = (gg')\cdot p$. It is <strong>transitive</strong> if any point can be taken to any other. The <strong>stabiliser</strong> of $p$ is the subgroup $H$ of elements with $h\cdot p = p$. For a subgroup $H$, the sets $gH = \{gh : h\in H\}$ are called <strong>cosets</strong>, and the set of all of them is written $G/H$.</p>
+<blockquote>
+<p><strong>Theorem.</strong> If a Lie group $G$ acts smoothly and transitively on a manifold $M$, and $H$ is the stabiliser of a point $p$, then $gH\mapsto g\cdot p$ is a diffeomorphism from $G/H$ to $M$. In particular $\dim M = \dim G - \dim H$.</p>
+</blockquote>
+<p>The argument for the sphere shows that the map is one-to-one and onto. That $G/H$ is a manifold and the map a diffeomorphism we quote from Lee's <em>Introduction to Smooth Manifolds</em>, Chapter 21. A space of this form is called a <strong>homogeneous space</strong>.</p>
+<p>Klein's description of a geometry in 2.01 began with a space and a group acting on it. The theorem says that the group and the stabiliser of a point are enough to recover the space.</p>
+<p><strong>Examples.</strong> In the table, $\mathbb{CP}^n$ is the set of complex lines through the origin in $\mathbb C^{n+1}$, and $Gr(k,n)$ is the set of $k$-dimensional subspaces of $\mathbb R^n$, called a <strong>Grassmannian</strong>. An element of $SU(n+1)$ that preserves the last coordinate axis consists of a block in $U(n)$ and a block in $U(1)$, with total determinant 1. The group of these is written $S(U(n)\times U(1))$ and has dimension $n^2$.</p>
+<table>
+<thead>
+<tr>
+<th>space</th>
+<th>$G$</th>
+<th>$H$</th>
+<th>$\dim G-\dim H$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$S^n$</td>
+<td>$SO(n+1)$</td>
+<td>$SO(n)$</td>
+<td>$n$</td>
+</tr>
+<tr>
+<td>$\mathbb E^2$</td>
+<td>$E(2)$</td>
+<td>$SO(2)$</td>
+<td>$3-1=2$</td>
+</tr>
+<tr>
+<td>$H^2$</td>
+<td>$PSL_2(\mathbb R)$</td>
+<td>$SO(2)/\{\pm I\}$</td>
+<td>$3-1=2$</td>
+</tr>
+<tr>
+<td>$\mathbb{CP}^n$</td>
+<td>$SU(n+1)$</td>
+<td>$S(U(n)\times U(1))$</td>
+<td>$(n+1)^2-1-n^2 = 2n$</td>
+</tr>
+<tr>
+<td>$Gr(k,n)$</td>
+<td>$O(n)$</td>
+<td>$O(k)\times O(n-k)$</td>
+<td>$k(n-k)$</td>
+</tr>
+</tbody>
+</table>
+<p>The stabiliser in the third row is again a circle, since the rotations through $\varphi$ and $\varphi+\pi$ in $SL_2(\mathbb R)$ give the same motion of the half-plane.</p>
+<p><strong>Metrics on $G/H$.</strong> We can also recover the metric. An element $X$ of $\mathfrak g$ gives the tangent vector at $p$ with which $\exp(tX)\cdot p$ starts. This vector is zero when $X$ is in the Lie algebra $\mathfrak h$ of $H$, so the tangent space of $G/H$ at $p$ is $\mathfrak g$ with vectors that differ by an element of $\mathfrak h$ identified. For the sphere, $\mathfrak h$ is spanned by $L_3$, and we may use the plane $\mathfrak m$ spanned by $L_1$ and $L_2$ as the tangent space at $e_3$.</p>
+<p>A metric on $G/H$ for which $G$ acts by isometries is determined by its inner product at $p$, since $G$ can take $p$ to any other point. The inner product must be preserved by $H$, which fixes $p$. By 5.02, conjugation by a rotation $h$ takes $\hat v$ to $\widehat{hv}$. So on the sphere $h$ in $SO(2)$ acts on $\mathfrak m$ as a rotation of the plane, and an inner product preserved by all rotations of a plane is unique up to a constant factor. We conclude that the only metrics on $S^2$ invariant under $SO(3)$ are those of the round spheres.</p>
+<p>The next cell checks how $h$ acts on $\mathfrak m$, and which inner products it preserves.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f8d6151b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nv">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="nf">cos</span><span class="p">(</span><span class="nv">s</span><span class="p">),</span><span class="w"> </span><span class="o">-</span><span class="nf">sin</span><span class="p">(</span><span class="nv">s</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nf">sin</span><span class="p">(</span><span class="nv">s</span><span class="p">),</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">s</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">])$</span>
+<span class="nv">L</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nf">unit</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">unit</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nf">unit</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">unit</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="nv">J</span><span class="p">]$</span>
+<span class="nv">Ad</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">trigsimp</span><span class="p">(</span><span class="nv">h</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">L</span><span class="p">[</span><span class="nv">j</span><span class="p">]</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">h</span><span class="p">)),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"h L1 h^-1 - ( cos s L1 + sin s L2) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">trigsimp</span><span class="p">(</span><span class="nv">Ad</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">s</span><span class="p">)</span><span class="o">*</span><span class="nv">L</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">s</span><span class="p">)</span><span class="o">*</span><span class="nv">L</span><span class="p">[</span><span class="mi">2</span><span class="p">]))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"h L2 h^-1 - (-sin s L1 + cos s L2) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">trigsimp</span><span class="p">(</span><span class="nv">Ad</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">s</span><span class="p">)</span><span class="o">*</span><span class="nv">L</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">s</span><span class="p">)</span><span class="o">*</span><span class="nv">L</span><span class="p">[</span><span class="mi">2</span><span class="p">]))$</span>
+
+<span class="cm">/* An inner product G on m is preserved to first order when W^T G + G W = 0,</span>
+<span class="cm">   where W is the velocity of the rotation of m */</span>
+<span class="nv">W</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">])$</span>
+<span class="nv">G</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="nv">p</span><span class="p">,</span><span class="w"> </span><span class="nv">q</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">q</span><span class="p">,</span><span class="w"> </span><span class="nv">r</span><span class="p">])$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"invariant inner products [[p,q],[q,r]]: "</span><span class="p">,</span>
+<span class="w">      </span><span class="nf">linsolve</span><span class="p">(</span><span class="nf">flatten</span><span class="p">(</span><span class="nf">args</span><span class="p">(</span><span class="nf">transpose</span><span class="p">(</span><span class="nv">W</span><span class="p">)</span><span class="o">.</span><span class="nv">G</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">G</span><span class="o">.</span><span class="nv">W</span><span class="p">)),</span><span class="w"> </span><span class="p">[</span><span class="nv">p</span><span class="p">,</span><span class="w"> </span><span class="nv">q</span><span class="p">,</span><span class="w"> </span><span class="nv">r</span><span class="p">]))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>h L1 h^-1 - ( cos s L1 + sin s L2) =  matrix([0,0,0],[0,0,0],[0,0,0])
+h L2 h^-1 - (-sin s L1 + cos s L2) =  matrix([0,0,0],[0,0,0],[0,0,0])
+invariant inner products [[p,q],[q,r]]:  [p = %r1,q = 0,r = %r1]</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a11ad730">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The solutions have $q = 0$ and $p = r$, as we argued.</p>
+<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><ul>
+<li>A left-invariant metric is determined by an inner product on $\mathfrak g$. The group $x\mapsto ax+b$ with such a metric is the hyperbolic plane.</li>
+<li>The bracket of two left-invariant vector fields is the left-invariant field of the bracket of matrices.</li>
+<li>For a bi-invariant metric we proved $\nabla_XY = \tfrac12[X,Y]$ and $R(X,Y)Z = -\tfrac14[[X,Y],Z]$. One-parameter subgroups are geodesics, and $K(X,Y)\ge0$.</li>
+<li>$SU(2)$ with $\langle X,Y\rangle = -2\operatorname{tr}(XY)$ has $K = \tfrac14$. We confirmed this by identifying it with the sphere $S^3$ of radius 2.</li>
+<li>In a compact connected group every element is an exponential. We deduced this from the Hopf-Rinow theorem and the existence of a bi-invariant metric, both quoted.</li>
+<li>The Killing form $B(X,Y) = \operatorname{tr}(\mathrm{ad}_X\mathrm{ad}_Y)$ is negative definite for $\mathfrak{so}(3)$, has both signs for $\mathfrak{sl}_2(\mathbb R)$, and is degenerate for $\mathfrak e(2)$. We proved that a connected group is compact if $B$ is negative definite. The converse for semisimple algebras uses Cartan's criterion, which we quoted.</li>
+<li>If $G$ acts transitively on $M$ with stabiliser $H$, then $M = G/H$. We proved this as a statement about points for $S^2$, and quoted the general theorem.</li>
+</ul>
+<p>In <strong>5.04</strong> we study the homogeneous spaces that have a symmetry reversing the geodesics through each point. The sphere, the hyperbolic plane and the Grassmannians are of this kind, and their curvature is again given by brackets.</p>
+<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><p>A star (★) marks a book consulted while writing this notebook.</p>
 <ul>
-<li>the Killing form of $\mathfrak{aff}(1)$ is degenerate;</li>
-<li>the bi-invariance equations $\mathrm{ad}_Z^TG + G\,\mathrm{ad}_Z = 0$ force $p = q = 0$, so $G = \operatorname{diag}(0,r)$ — solved explicitly here;</li>
-<li>bi-invariance would force $K \ge 0$, and $K = -1$.</li>
+<li>★ Lee, J.M. (2018) <em>Introduction to Riemannian Manifolds</em>. Cham: Springer. <a href="https://doi.org/10.1007/978-3-319-91755-9">doi:10.1007/978-3-319-91755-9</a>. Chapter 3 treats invariant metrics and homogeneous spaces. The problems of Chapter 7 include the curvature of a bi-invariant metric.</li>
+<li>Lee, J.M. (2013) <em>Introduction to Smooth Manifolds</em>. 2nd edn. Graduate Texts in Mathematics 218. New York: Springer. <a href="https://doi.org/10.1007/978-1-4419-9982-5">doi:10.1007/978-1-4419-9982-5</a>. Chapter 21 proves the theorem on $G/H$ in section 5.</li>
+<li>Milnor, J. (1976) 'Curvatures of left invariant metrics on Lie groups', <em>Advances in Mathematics</em>, 21(3), pp. 293–329. <a href="https://doi.org/10.1016/S0001-8708(76)80002-3">doi:10.1016/S0001-8708(76)80002-3</a>. This studies metrics that are left-invariant but not bi-invariant, as in section 1.</li>
+<li>Helgason, S. (1978) <em>Differential Geometry, Lie Groups, and Symmetric Spaces</em>. New York: Academic Press. Chapters 2 and 4 treat the Killing form, Cartan's criterion and $G/H$.</li>
+<li>do Carmo, M.P. (1992) <em>Riemannian Geometry</em>. Boston: Birkhäuser. The exercises of Chapter 3 develop bi-invariant metrics.</li>
+<li>Besse, A.L. (1987) <em>Einstein Manifolds</em>. Berlin: Springer. Chapter 7 treats metrics on homogeneous spaces whose Ricci curvature is a multiple of the metric.</li>
 </ul>
-<p><strong>Homogeneous spaces.</strong> $\dim G - \dim H$ matched the known dimension in every row: $S^n = SO(n+1)/SO(n)$, the real Grassmannians $O(n)/(O(k)\times O(n-k))$ with $k(n-k)$, and $\mathbb{CP}^n = SU(n+1)/S(U(n)\times U(1))$ with $2n$.</p>
-<p>Transitivity was checked constructively rather than asserted: for $v = (3,4,12)/13$ a Rodrigues rotation was built with $Re_3 = v$ exactly, $R^TR = I$, $\det R = 1$. The stabiliser of $e_3$ is the rotations about the $z$-axis, so $S^2 = SO(3)/SO(2)$ — no coordinates, no metric.</p>
-<p><strong>The Erlangen trio, one last time.</strong> $\mathbb{E}^2 = E(2)/SO(2)$, $S^2 = SO(3)/SO(2)$, $H^2 = PSL_2(\mathbb R)/SO(2)$: three groups of dimension 3, the same isotropy group $SO(2)$, three different geometries. The dimension count cannot tell them apart; the Killing form can.</p>
-<h2 id="Next">Next<a class="anchor-link" href="#Next">¶</a></h2><p><strong>5.04 — Symmetric Spaces</strong> axiomatises what $S^n$, $H^n$ and the Grassmannians have in common: at every point there is an isometry reversing geodesics through it. Curvature then comes from the bracket alone, $R(X,Y)Z = -[[X,Y],Z]$, and compact and non-compact types pair off in a duality that sends $S^n$ to $H^n$.</p>
-<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><ul>
-<li>★ Lee, J.M. (2018) <em>Introduction to Riemannian Manifolds</em>. Cham: Springer. <a href="https://doi.org/10.1007/978-3-319-91755-9">doi:10.1007/978-3-319-91755-9</a>. Chapter 3 for invariant metrics and homogeneous spaces; Chapter 7 Problem set for the bi-invariant curvature formula.</li>
-<li>Milnor, J. (1976) 'Curvatures of left invariant metrics on Lie groups', <em>Advances in Mathematics</em>, 21(3), pp. 293–329. <a href="https://doi.org/10.1016/S0001-8708(76)80002-3">doi:10.1016/S0001-8708(76)80002-3</a>. The definitive treatment, and the source of most of what is known about left-invariant metrics that are not bi-invariant — including the $ax+b$ example.</li>
-<li>Helgason, S. (1978) <em>Differential Geometry, Lie Groups, and Symmetric Spaces</em>. New York: Academic Press. Chapters 2 and 4. The standard reference for the Killing form, Cartan's criteria and $G/H$.</li>
-<li>do Carmo, M.P. (1992) <em>Riemannian Geometry</em>. Boston: Birkhäuser. Chapter 3 exercises 1–4 develop bi-invariant metrics from scratch at exactly this level.</li>
-<li>Besse, A.L. (1987) <em>Einstein Manifolds</em>. Berlin: Springer. Chapter 7 for homogeneous Einstein metrics, if the next question is which $G/H$ carry them.</li>
-</ul>
-<hr/>
-<p><em>Marked ★ = consulted directly while writing; the rest are standard references given from knowledge, not consulted here. Every code cell was executed. <code>linsolvewarn : false</code> is set in the first cell because the coordinate solver otherwise emits several hundred lines of "dependent equations eliminated".</em></p>
 </div>
 </div>
 </div>
