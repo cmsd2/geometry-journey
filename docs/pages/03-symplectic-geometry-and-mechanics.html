@@ -7773,106 +7773,79 @@ a.anchor-link {
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f0d5396d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d93b20fe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="6.03-%E2%80%94-Symplectic-Geometry-and-Mechanics">6.03 — Symplectic Geometry and Mechanics<a class="anchor-link" href="#6.03-%E2%80%94-Symplectic-Geometry-and-Mechanics">¶</a></h1><p>Every structure so far has been a <strong>symmetric</strong> bilinear form. Replace it with an antisymmetric one and almost everything changes.</p>
-<p><strong>Symplectic manifolds.</strong> A symplectic form is a 2-form $\omega$ that is</p>
+<h1 id="6.03:-Symplectic-Geometry-and-Mechanics">6.03: Symplectic Geometry and Mechanics<a class="anchor-link" href="#6.03:-Symplectic-Geometry-and-Mechanics">¶</a></h1><p>In 6.02 we described the motion of a planet by the geometry of a metric. Newtonian mechanics has a geometry too, but it belongs to a different space, whose points record both the position and the momentum of a system. The structure on this space is a 2-form.</p>
+<p>In this notebook we find the 2-form in the equations of motion, and ask what it says about the motion. We use it again in 6.04, where a 2-form and a metric occur together.</p>
+<ol>
+<li>We write the equations of an oscillator in Hamilton's form.</li>
+<li>We define a symplectic form, and show how it turns a function into a vector field.</li>
+<li>We compare symplectic forms with metrics, and find that they have no analogue of curvature.</li>
+<li>We prove that the motion preserves the 2-form, and therefore volume.</li>
+<li>We define the Poisson bracket, which gives the rate of change of any quantity.</li>
+<li>We relate conserved quantities to symmetries, and find the Lie algebra $\mathfrak{so}(3)$ among them.</li>
+<li>We explain why the orbits of Newton's planets are closed, and recover the advance of the perihelion from 6.02.</li>
+</ol>
+<h2 id="1.-An-oscillator">1. An oscillator<a class="anchor-link" href="#1.-An-oscillator">¶</a></h2><p>A body of mass 1 on a spring has the equation of motion $\ddot q = -q$, where $q$ is its displacement and the spring has unit stiffness. Its position alone does not determine what happens next, because we must also know its velocity, or its momentum $p = \dot q$. So we describe the state by the pair $(q,p)$. The plane of these pairs is called the <strong>phase space</strong>, and in it the motion is</p>
+<p>$$\dot q = p, \qquad \dot p = -q .$$</p>
+<p>The energy of the oscillator is $H = \tfrac12(p^2 + q^2)$. Its derivatives are $\partial H/\partial p = p$ and $\partial H/\partial q = q$, so we can write the equations in terms of $H$:</p>
+<p>$$\dot q = \frac{\partial H}{\partial p}, \qquad \dot p = -\frac{\partial H}{\partial q} .$$</p>
+<p>In general, let a system have coordinates $q^1,\dots,q^n$ and momenta $p_1,\dots,p_n$, and let $H(q,p)$ be its energy. <strong>Hamilton's equations</strong> are</p>
+<p>$$\dot q^i = \frac{\partial H}{\partial p_i}, \qquad \dot p_i = -\frac{\partial H}{\partial q^i} . \qquad (1)$$</p>
+<p>The function $H$ is called the <strong>Hamiltonian</strong>. As an example, take a body of mass $m$ with potential energy $V(q)$ and $H = |p|^2/2m + V(q)$. For this system (1) says that $\dot q = p/m$ and $\dot p = -\nabla V$, which is Newton's law that mass times acceleration equals force. We take it as a law of physics that systems without friction are described by equations of this form.</p>
+<h2 id="2.-The-2-form">2. The 2-form<a class="anchor-link" href="#2.-The-2-form">¶</a></h2><p>Equations (1) define a vector field on the phase space, which we call $X_H$. For the oscillator the differential $dH$ has the components $(\partial_qH, \partial_pH)$, and $X_H$ has the components $(\partial_pH, -\partial_qH)$. A metric would turn $dH$ into the gradient, but $X_H$ is not the gradient, so we need a different way to turn a covector into a vector.</p>
+<p>Consider the 2-form $\omega = dq\wedge dp$, the signed area in the plane. By 4.00, for vectors $V = (V^q,V^p)$ and $W = (W^q,W^p)$</p>
+<p>$$\omega(V,W) = V^qW^p - V^pW^q .$$</p>
+<p>We put $V = X_H$ and find</p>
+<p>$$\omega(X_H,W) = \frac{\partial H}{\partial p}\,W^p + \frac{\partial H}{\partial q}\,W^q = dH(W) .$$</p>
+<p>So $X_H$ is the vector whose signed area with each $W$ is the rate of change of $H$ in the direction $W$. We use this property for a general definition.</p>
+<blockquote>
+<p><strong>Definition.</strong> A <strong>symplectic form</strong> on a manifold is a 2-form $\omega$ that is closed, $d\omega = 0$, and <strong>non-degenerate</strong>: if $\omega(V,W) = 0$ for all $W$, then $V = 0$. A manifold with such a form is a <strong>symplectic manifold</strong>.</p>
+</blockquote>
+<p>For a vector $V$ we write $\iota_V\omega$ for the covector $W \mapsto \omega(V,W)$. Since $\omega$ is non-degenerate, $V \mapsto \iota_V\omega$ is a one-to-one linear map between spaces of the same dimension, and every covector arises from one vector. So each function $H$ determines a vector field $X_H$ by</p>
+<p>$$\iota_{X_H}\omega = dH ,$$</p>
+<p>the <strong>Hamiltonian vector field</strong> of $H$.</p>
+<p><strong>Examples.</strong></p>
 <ul>
-<li><strong>closed</strong>: $d\omega = 0$,</li>
-<li><strong>non-degenerate</strong>: $\omega(v,\cdot) = 0 \implies v = 0$.</li>
+<li><p>On $\mathbb R^{2n}$ with coordinates $(q^1,\dots,q^n,p_1,\dots,p_n)$ the standard form is $\omega = \sum_i dq^i\wedge dp_i$. Its matrix, with entries $\omega(e_a,e_b)$, is
+$$\Omega = \begin{pmatrix}0&amp;I\\-I&amp;0\end{pmatrix}, \qquad \omega(V,W) = V^T\,\Omega\,W .$$</p>
+<p>The equation $\iota_X\omega = dH$ reads $\Omega^TX = \nabla H$. Since $\Omega\,\Omega^T = I$, the solution is $X_H = \Omega\,\nabla H$, which is (1).</p>
+</li>
+<li><p>On an oriented surface with a metric, the area form $dA$ is symplectic. It is closed because there are no 3-forms on a surface.</p>
+</li>
 </ul>
-<p>Non-degeneracy forces even dimension — the same reason an antisymmetric matrix of odd size is singular (5.06's Pfaffian). The model is $\mathbb{R}^{2n}$ with</p>
-<p>$$\omega = \sum_i dq^i \wedge dp_i.$$</p>
-<p><strong>Darboux's theorem: there is no curvature.</strong> Every symplectic manifold looks locally <em>exactly</em> like that model. Not approximately, not to second order — exactly, on a neighbourhood.</p>
-<p>Compare 4.03: a Riemannian metric can be made $\delta_{ij}$ at a point with vanishing first derivatives, but the second derivatives survive as curvature, and that obstruction is the whole of Stage 4. <strong>Symplectic geometry has no such obstruction.</strong> There are no local invariants at all, so the entire subject is global from the first line.</p>
-<p><strong>Hamiltonian flows.</strong> Non-degeneracy lets any function $H$ define a vector field by</p>
-<p>$$\iota_{X_H}\omega = dH,$$</p>
-<p>and in Darboux coordinates that unwinds to Hamilton's equations:</p>
-<p>$$\dot q^i = \frac{\partial H}{\partial p_i}, \qquad \dot p_i = -\frac{\partial H}{\partial q^i}.$$</p>
-<p><strong>The Poisson bracket</strong> $\{f,g\} = \omega(X_f, X_g)$ makes functions into a Lie algebra — the same axioms as 5.01, with $\{\cdot,\cdot\}$ in place of $[\cdot,\cdot]$, including Jacobi. And $\dot f = \{f, H\}$: <em>conserved quantity</em> and <em>Poisson-commutes with $H$</em> are the same statement.</p>
-<p><strong>What is preserved.</strong> Hamiltonian flows preserve $\omega$, hence $\omega^n$, hence phase-space volume — <strong>Liouville's theorem</strong>. They do <em>not</em> preserve any metric, so lengths and angles in phase space mean nothing; what is meaningful is area in each conjugate $(q,p)$ pair.</p>
-<p><strong>Noether, geometrically.</strong> A symmetry of $H$ generated by $X_f$ gives $\{f,H\} = 0$, so $f$ is conserved. Rotational symmetry gives angular momentum, and the components satisfy $\{L_i,L_j\} = \varepsilon_{ijk}L_k$ — <strong>$\mathfrak{so}(3)$ again</strong> (5.01), now as functions on phase space rather than matrices. The <strong>moment map</strong> packages this: it sends a phase-space point to an element of $\mathfrak g^*$, and its components are the conserved quantities.</p>
+<p><strong>The dimension is even.</strong> The matrix of $\omega$ at a point is skew-symmetric, and a skew matrix of odd size has determinant zero (5.06). So on a space of odd dimension every 2-form is degenerate.</p>
+<p>The next cell solves $\Omega^TX = \nabla H$ for a general function $H$ of six variables.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=38318bae">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ffe6c311">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"linearalgebra"</span><span class="p">)$</span>
+<div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"ax-plots"</span><span class="p">)$</span>
 <span class="nv">ratprint</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="no">false</span><span class="p">$</span>
+<span class="nv">q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">q1</span><span class="p">,</span><span class="w"> </span><span class="nv">q2</span><span class="p">,</span><span class="w"> </span><span class="nv">q3</span><span class="p">]$</span><span class="w">   </span><span class="nv">p</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">p1</span><span class="p">,</span><span class="w"> </span><span class="nv">p2</span><span class="p">,</span><span class="w"> </span><span class="nv">p3</span><span class="p">]$</span><span class="w">   </span><span class="nv">z</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">append</span><span class="p">(</span><span class="nv">q</span><span class="p">,</span><span class="w"> </span><span class="nv">p</span><span class="p">)$</span>
 
-<span class="cm">/* Phase space ℝ⁶ with coordinates (q₁,q₂,q₃,p₁,p₂,p₃). */</span>
-<span class="nv">qs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">q1</span><span class="p">,</span><span class="w"> </span><span class="nv">q2</span><span class="p">,</span><span class="w"> </span><span class="nv">q3</span><span class="p">]$</span>
-<span class="nv">ps</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">p1</span><span class="p">,</span><span class="w"> </span><span class="nv">p2</span><span class="p">,</span><span class="w"> </span><span class="nv">p3</span><span class="p">]$</span>
-<span class="nv">zs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">append</span><span class="p">(</span><span class="nv">qs</span><span class="p">,</span><span class="w"> </span><span class="nv">ps</span><span class="p">)$</span>
+<span class="cm">/* The standard form on R^6: Omega[a][b] = omega(e_a, e_b) */</span>
+<span class="nv">Om</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">genmatrix</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">],</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">elseif</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"Omega + Omega^T = 0 : "</span><span class="p">,</span><span class="w"> </span><span class="nf">is</span><span class="p">(</span><span class="nv">Om</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Om</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">zeromatrix</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">)),</span>
+<span class="w">      </span><span class="s">"   det Omega = "</span><span class="p">,</span><span class="w"> </span><span class="nf">determinant</span><span class="p">(</span><span class="nv">Om</span><span class="p">))$</span>
 
-<span class="cm">/* the symplectic form as a matrix, ω = Σ dq^i ∧ dp_i, Ω[i][j] = ω(e_i, e_j) */</span>
-<span class="nv">Om</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
-<span class="w">            </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
-<span class="w">            </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span>
-<span class="w">            </span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
-<span class="w">            </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
-<span class="w">            </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"ω as a matrix on ℝ⁶ :"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Ω = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Om</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   antisymmetric ?  Ω + Ωᵀ = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Om</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Om</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   non-degenerate ? det Ω = "</span><span class="p">,</span><span class="w"> </span><span class="nf">determinant</span><span class="p">(</span><span class="nv">Om</span><span class="p">),</span>
-<span class="w">      </span><span class="s">"   (a symplectic form is never degenerate, so det ≠ 0)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Pfaffian check (5.06): det Ω = Pf² with Pf = ±1 here."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   In ODD dimension det Ω = 0 for any antisymmetric Ω, which is why"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   symplectic manifolds are always even-dimensional."</span><span class="p">)$</span>
+<span class="cm">/* The Hamiltonian vector field: solve Omega^T X = grad H */</span>
+<span class="nf">grad</span><span class="p">(</span><span class="nv">f</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">c</span><span class="p">),</span><span class="w"> </span><span class="nv">c</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">)$</span>
+<span class="nf">X_of</span><span class="p">(</span><span class="nv">f</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">flatten</span><span class="p">(</span><span class="nf">args</span><span class="p">(</span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">invert</span><span class="p">(</span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Om</span><span class="p">))</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">grad</span><span class="p">(</span><span class="nv">f</span><span class="p">))))$</span>
 
-<span class="cm">/* --- the Poisson bracket --- */</span>
-<span class="nf">pb</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">g</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">qs</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span><span class="o">*</span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">ps</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span>
-<span class="w">                        </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">ps</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span><span class="o">*</span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">qs</span><span class="p">[</span><span class="nv">i</span><span class="p">]),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"canonical brackets:"</span><span class="p">)$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">i</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">j</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nv">j</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nf">print</span><span class="p">(</span><span class="s">"   {q"</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="s">", p"</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="s">"} = "</span><span class="p">,</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">qs</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">ps</span><span class="p">[</span><span class="nv">j</span><span class="p">]),</span>
-<span class="w">                       </span><span class="s">"     {q"</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="s">", q"</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="s">"} = "</span><span class="p">,</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">qs</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">qs</span><span class="p">[</span><span class="nv">j</span><span class="p">]),</span>
-<span class="w">                       </span><span class="s">"     {p"</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="s">", p"</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="s">"} = "</span><span class="p">,</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">ps</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">ps</span><span class="p">[</span><span class="nv">j</span><span class="p">]))$</span>
-
-<span class="cm">/* the Poisson bracket is a Lie bracket */</span>
-<span class="nf">depends</span><span class="p">([</span><span class="nv">ff</span><span class="p">,</span><span class="w"> </span><span class="nv">gg</span><span class="p">,</span><span class="w"> </span><span class="nv">hh</span><span class="p">],</span><span class="w"> </span><span class="nv">zs</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"the bracket satisfies the Lie algebra axioms (generic functions):"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   antisymmetry  {f,g} + {g,f} = "</span><span class="p">,</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">ff</span><span class="p">,</span><span class="nv">gg</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">gg</span><span class="p">,</span><span class="nv">ff</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Jacobi        {f,{g,h}} + {g,{h,f}} + {h,{f,g}} = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">ff</span><span class="p">,</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">gg</span><span class="p">,</span><span class="nv">hh</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">gg</span><span class="p">,</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">hh</span><span class="p">,</span><span class="nv">ff</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">hh</span><span class="p">,</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">ff</span><span class="p">,</span><span class="nv">gg</span><span class="p">))</span><span class="w"> </span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Leibniz       {f, gh} − g{f,h} − h{f,g} = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">ff</span><span class="p">,</span><span class="w"> </span><span class="nv">gg</span><span class="o">*</span><span class="nv">hh</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">gg</span><span class="o">*</span><span class="nf">pb</span><span class="p">(</span><span class="nv">ff</span><span class="p">,</span><span class="nv">hh</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">hh</span><span class="o">*</span><span class="nf">pb</span><span class="p">(</span><span class="nv">ff</span><span class="p">,</span><span class="nv">gg</span><span class="p">)</span><span class="w"> </span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   So the smooth functions on phase space form a Lie algebra —"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   infinite-dimensional, but with the axioms of 5.01 exactly."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   The Leibniz rule is extra: a Poisson algebra is a Lie algebra"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   that is also a derivation of the pointwise product."</span><span class="p">)$</span>
-<span class="nf">remove</span><span class="p">([</span><span class="nv">ff</span><span class="p">,</span><span class="w"> </span><span class="nv">gg</span><span class="p">,</span><span class="w"> </span><span class="nv">hh</span><span class="p">],</span><span class="w"> </span><span class="nv">dependency</span><span class="p">)$</span>
-
-<span class="cm">/* --- Hamilton's equations from ι_X ω = dH --- */</span>
-<span class="nf">depends</span><span class="p">(</span><span class="nv">HH</span><span class="p">,</span><span class="w"> </span><span class="nv">zs</span><span class="p">)$</span>
-<span class="nv">gradH</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">HH</span><span class="p">,</span><span class="w"> </span><span class="nv">zs</span><span class="p">[</span><span class="nv">k</span><span class="p">]),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="cm">/* (ι_X ω)_j = X^i Ω[i][j], so the matrix of the system is Ωᵀ */</span>
-<span class="nv">XH</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">invert</span><span class="p">(</span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Om</span><span class="p">))</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">gradH</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"HAMILTON'S EQUATIONS.  Solving ι_{X_H} ω = dH, i.e. Ωᵀ X = ∇H :"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   X_H = (Ωᵀ)⁻¹ ∇H = "</span><span class="p">,</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">XH</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   reading off:  q̇ᵢ = ∂H/∂pᵢ  and  ṗᵢ = −∂H/∂qᵢ  ✓"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   and ḟ = {f, H} : for f = q₁,  {q₁,H} = "</span><span class="p">,</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">q1</span><span class="p">,</span><span class="w"> </span><span class="nv">HH</span><span class="p">),</span>
-<span class="w">      </span><span class="s">"  = ∂H/∂p₁ ✓"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"                    for f = p₁,  {p₁,H} = "</span><span class="p">,</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">p1</span><span class="p">,</span><span class="w"> </span><span class="nv">HH</span><span class="p">),</span>
-<span class="w">      </span><span class="s">"  = −∂H/∂q₁ ✓"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   'conserved' and 'Poisson-commutes with H' are the same statement."</span><span class="p">)$</span>
-<span class="nf">remove</span><span class="p">(</span><span class="nv">HH</span><span class="p">,</span><span class="w"> </span><span class="nv">dependency</span><span class="p">)$</span>
+<span class="nf">depends</span><span class="p">(</span><span class="nv">H</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"X_H = "</span><span class="p">,</span><span class="w"> </span><span class="nf">X_of</span><span class="p">(</span><span class="nv">H</span><span class="p">))$</span>
 </pre></div>
 </div>
 </div>
@@ -7885,432 +7858,507 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>ω as a matrix on ℝ⁶ :
-   Ω =
-       matrix([0,0,0,1,0,0],[0,0,0,0,1,0],[0,0,0,0,0,1],[-1,0,0,0,0,0],
-              [0,-1,0,0,0,0],[0,0,-1,0,0,0])
-   antisymmetric ?  Ω + Ωᵀ =
-                             matrix([0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],
-                                    [0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0])
-   non-degenerate ? det Ω =  1
-                               (a symplectic form is never degenerate, so det ≠ 0)
-   Pfaffian check (5.06): det Ω = Pf² with Pf = ±1 here.
-   In ODD dimension det Ω = 0 for any antisymmetric Ω, which is why
-   symplectic manifolds are always even-dimensional.
-canonical brackets:
-   {q 1 , p 1 } =  1      {q 1 , q 1 } =  0      {p 1 , p 1 } =  0
-   {q 1 , p 2 } =  0      {q 1 , q 2 } =  0      {p 1 , p 2 } =  0
-   {q 1 , p 3 } =  0      {q 1 , q 3 } =  0      {p 1 , p 3 } =  0
-   {q 2 , p 2 } =  1      {q 2 , q 2 } =  0      {p 2 , p 2 } =  0
-   {q 2 , p 3 } =  0      {q 2 , q 3 } =  0      {p 2 , p 3 } =  0
-   {q 3 , p 3 } =  1      {q 3 , q 3 } =  0      {p 3 , p 3 } =  0
-the bracket satisfies the Lie algebra axioms (generic functions):
-   antisymmetry  {f,g} + {g,f} =  0
-   Jacobi        {f,{g,h}} + {g,{h,f}} + {h,{f,g}} =  0
-   Leibniz       {f, gh} − g{f,h} − h{f,g} =  0
-   So the smooth functions on phase space form a Lie algebra —
-   infinite-dimensional, but with the axioms of 5.01 exactly.
-   The Leibniz rule is extra: a Poisson algebra is a Lie algebra
-   that is also a derivation of the pointwise product.
-HAMILTON'S EQUATIONS.  Solving ι_{X_H} ω = dH, i.e. Ωᵀ X = ∇H :
-   X_H = (Ωᵀ)⁻¹ ∇H =
-                     matrix(['diff(HH,p1,1),'diff(HH,p2,1),'diff(HH,p3,1),
-                             -'diff(HH,q1,1),-'diff(HH,q2,1),-'diff(HH,q3,1)])
-   reading off:  q̇ᵢ = ∂H/∂pᵢ  and  ṗᵢ = −∂H/∂qᵢ  ✓
-   and ḟ = {f, H} : for f = q₁,  {q₁,H} =  'diff(HH,p1,1)   = ∂H/∂p₁ ✓
-                    for f = p₁,  {p₁,H} =  -'diff(HH,q1,1)   = −∂H/∂q₁ ✓
-   'conserved' and 'Poisson-commutes with H' are the same statement.</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=89cd1c28">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Liouville: Hamiltonian flows are volume-preserving --- */</span>
-<span class="nf">depends</span><span class="p">(</span><span class="nv">HH</span><span class="p">,</span><span class="w"> </span><span class="nv">zs</span><span class="p">)$</span>
-<span class="nv">XHl</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nv">k</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">HH</span><span class="p">,</span><span class="w"> </span><span class="nv">ps</span><span class="p">[</span><span class="nv">k</span><span class="p">])</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="o">-</span><span class="nf">diff</span><span class="p">(</span><span class="nv">HH</span><span class="p">,</span><span class="w"> </span><span class="nv">qs</span><span class="p">[</span><span class="nv">k</span><span class="o">-</span><span class="mi">3</span><span class="p">]),</span>
-<span class="w">                </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">)$</span>
-<span class="nv">divX</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">XHl</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">zs</span><span class="p">[</span><span class="nv">k</span><span class="p">]),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"LIOUVILLE.  For a completely generic H(q,p):"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   X_H = "</span><span class="p">,</span><span class="w"> </span><span class="nv">XHl</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   div X_H = Σ ∂(X_H)^k/∂z^k = "</span><span class="p">,</span><span class="w"> </span><span class="nv">divX</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   The mixed partials cancel in pairs: ∂²H/∂q∂p from the q-block"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   against −∂²H/∂p∂q from the p-block.  Phase-space volume is"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   conserved by EVERY Hamiltonian flow, whatever H is."</span><span class="p">)$</span>
-<span class="nf">remove</span><span class="p">(</span><span class="nv">HH</span><span class="p">,</span><span class="w"> </span><span class="nv">dependency</span><span class="p">)$</span>
-
-<span class="cm">/* --- flows are symplectic, not isometric --- */</span>
-<span class="nv">Om2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">])$</span>
-<span class="nf">symp_check</span><span class="p">(</span><span class="nv">Mt</span><span class="p">,</span><span class="w"> </span><span class="nv">label</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">S</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">S</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">trigsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Mt</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">Om2</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">Mt</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">Om2</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">),</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   "</span><span class="p">,</span><span class="w"> </span><span class="nv">label</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"      M = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Mt</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"      MᵀΩM − Ω = "</span><span class="p">,</span><span class="w"> </span><span class="nv">S</span><span class="p">,</span><span class="w"> </span><span class="s">"     det M = "</span><span class="p">,</span>
-<span class="w">        </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">trigsimp</span><span class="p">(</span><span class="nf">determinant</span><span class="p">(</span><span class="nv">Mt</span><span class="p">))))</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"SYMPLECTIC, NOT ISOMETRIC.  Jacobians of the time-t flow map:"</span><span class="p">)$</span>
-<span class="cm">/* harmonic oscillator H = (p² + q²)/2 :  q = q₀cos t + p₀sin t, etc. */</span>
-<span class="nf">symp_check</span><span class="p">(</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="nf">cos</span><span class="p">(</span><span class="nv">tv</span><span class="p">),</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">tv</span><span class="p">)],[</span><span class="o">-</span><span class="nf">sin</span><span class="p">(</span><span class="nv">tv</span><span class="p">),</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">tv</span><span class="p">)]),</span>
-<span class="w">            </span><span class="s">"harmonic oscillator, H = (p² + q²)/2"</span><span class="p">)$</span>
-<span class="cm">/* free particle H = p²/2 :  q = q₀ + p₀t,  p = p₀ */</span>
-<span class="nf">symp_check</span><span class="p">(</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">tv</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]),</span>
-<span class="w">            </span><span class="s">"free particle, H = p²/2"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"Both preserve ω and both have determinant 1, so both preserve AREA."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"But the free-particle map is a shear: a round blob of initial"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"conditions becomes a long thin sliver, of the same area.  No metric"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"survives the flow; only the area does.  Phase space has no notion"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"of length or angle to lose."</span><span class="p">)$</span>
-
-<span class="cm">/* a NON-Hamiltonian flow, for contrast */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"CONTRAST: the damped oscillator q̇ = p, ṗ = −q − 2γp."</span><span class="p">)$</span>
-<span class="nv">Xdamp</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">pp</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="nv">qq</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">gam</span><span class="o">*</span><span class="nv">pp</span><span class="p">]$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   div X = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">Xdamp</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">qq</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">Xdamp</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">pp</span><span class="p">)</span><span class="w"> </span><span class="p">),</span>
-<span class="w">      </span><span class="s">"   ≠ 0 for γ &gt; 0"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Volume shrinks at the rate e^{−2γt}: trajectories collapse onto"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   an attractor.  That cannot happen in a Hamiltonian system, and"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   the obstruction is exactly div X_H = 0 above.  Damping is not a"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   force one can put in H; it is a statement that the system is not"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   closed."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>LIOUVILLE.  For a completely generic H(q,p):
-   X_H =
-         ['diff(HH,p1,1),'diff(HH,p2,1),'diff(HH,p3,1),-'diff(HH,q1,1),
-          -'diff(HH,q2,1),-'diff(HH,q3,1)]
-   div X_H = Σ ∂(X_H)^k/∂z^k =  0
-   The mixed partials cancel in pairs: ∂²H/∂q∂p from the q-block
-   against −∂²H/∂p∂q from the p-block.  Phase-space volume is
-   conserved by EVERY Hamiltonian flow, whatever H is.
-SYMPLECTIC, NOT ISOMETRIC.  Jacobians of the time-t flow map:
-    harmonic oscillator, H = (p² + q²)/2
-      M =  matrix([cos(tv),sin(tv)],[-sin(tv),cos(tv)])
-      MᵀΩM − Ω =  matrix([0,0],[0,0])      det M =  1
-    free particle, H = p²/2
-      M =  matrix([1,tv],[0,1])
-      MᵀΩM − Ω =  matrix([0,0],[0,0])      det M =  1
-Both preserve ω and both have determinant 1, so both preserve AREA.
-But the free-particle map is a shear: a round blob of initial
-conditions becomes a long thin sliver, of the same area.  No metric
-survives the flow; only the area does.  Phase space has no notion
-of length or angle to lose.
-CONTRAST: the damped oscillator q̇ = p, ṗ = −q − 2γp.
-   div X =  -(2*gam)    ≠ 0 for γ &gt; 0
-   Volume shrinks at the rate e^{−2γt}: trajectories collapse onto
-   an attractor.  That cannot happen in a Hamiltonian system, and
-   the obstruction is exactly div X_H = 0 above.  Damping is not a
-   force one can put in H; it is a statement that the system is not
-   closed.</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9cc5507d">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Angular momentum: so(3) as functions on phase space --- */</span>
-<span class="nv">LL1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">q2</span><span class="o">*</span><span class="nv">p3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">q3</span><span class="o">*</span><span class="nv">p2</span><span class="p">$</span>
-<span class="nv">LL2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">q3</span><span class="o">*</span><span class="nv">p1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">q1</span><span class="o">*</span><span class="nv">p3</span><span class="p">$</span>
-<span class="nv">LL3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">q1</span><span class="o">*</span><span class="nv">p2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">q2</span><span class="o">*</span><span class="nv">p1</span><span class="p">$</span>
-<span class="nv">Lv</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">LL1</span><span class="p">,</span><span class="w"> </span><span class="nv">LL2</span><span class="p">,</span><span class="w"> </span><span class="nv">LL3</span><span class="p">]$</span>
-<span class="nf">eps</span><span class="p">(</span><span class="nv">i</span><span class="p">,</span><span class="nv">j</span><span class="p">,</span><span class="nv">k</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">(</span><span class="nv">j</span><span class="o">-</span><span class="nv">i</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="nv">k</span><span class="o">-</span><span class="nv">i</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="nv">k</span><span class="o">-</span><span class="nv">j</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">"angular momentum L = q × p, as three functions on phase space:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   {Lᵢ,Lⱼ} − ε_ijk Lₖ :"</span><span class="p">)$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">i</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">j</span><span class="o">:</span><span class="nv">i</span><span class="o">+</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">k</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">6</span><span class="o">-</span><span class="nv">i</span><span class="o">-</span><span class="nv">j</span><span class="p">,</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"      i="</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="s">" j="</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="s">" : "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">Lv</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="nv">Lv</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span>
-<span class="w">                                                 </span><span class="o">-</span><span class="w"> </span><span class="nf">eps</span><span class="p">(</span><span class="nv">i</span><span class="p">,</span><span class="nv">j</span><span class="p">,</span><span class="nv">k</span><span class="p">)</span><span class="o">*</span><span class="nv">Lv</span><span class="p">[</span><span class="nv">k</span><span class="p">]</span><span class="w"> </span><span class="p">)))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   The SAME structure constants as so(3) in 5.01 — where they were"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   matrices, and in 1.01, where they were the cross product.  Here"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   they are functions, and the bracket is Poisson's.  One algebra,"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   three incarnations."</span><span class="p">)$</span>
-
-<span class="cm">/* Conservation under ANY central Hamiltonian.</span>
-<span class="cm">   NOTE: gradef is needed.  Without it Maxima leaves 'diff(Vgen(r), q2)</span>
-<span class="cm">   unevaluated instead of applying the chain rule, and the brackets below</span>
-<span class="cm">   print as non-zero expressions that happen to cancel. */</span>
-<span class="nf">gradef</span><span class="p">(</span><span class="nf">Vgen</span><span class="p">(</span><span class="nv">xx</span><span class="p">),</span><span class="w"> </span><span class="nf">Vp</span><span class="p">(</span><span class="nv">xx</span><span class="p">))$</span>
-<span class="nv">rn</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="nv">q1</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">q2</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">q3</span><span class="o">^</span><span class="mi">2</span><span class="p">)$</span>
-<span class="nv">Hcent</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nv">p1</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">p2</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">p3</span><span class="o">^</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">Vgen</span><span class="p">(</span><span class="nv">rn</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"for ANY central Hamiltonian H = |p|²/2 + V(|q|) :"</span><span class="p">)$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">i</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   {L"</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="s">", H} = "</span><span class="p">,</span><span class="w"> </span><span class="nf">radcan</span><span class="p">(</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">Lv</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">Hcent</span><span class="p">)</span><span class="w"> </span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Rotational symmetry ⟹ angular momentum conserved.  That is"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Noether's theorem, and geometrically it is one line: the flow of"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Lᵢ preserves H, so H's flow preserves Lᵢ.  Antisymmetry of the"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   bracket does the work."</span><span class="p">)$</span>
-
-<span class="cm">/* --- Kepler: an extra conserved vector --- */</span>
-<span class="nv">kk</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">k</span><span class="p">$</span>
-<span class="nv">Hkep</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nv">p1</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">p2</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">p3</span><span class="o">^</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">kk</span><span class="o">/</span><span class="nv">rn</span><span class="p">$</span>
-<span class="nf">crossv</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="nv">a</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">-</span><span class="nv">a</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">a</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="nv">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span>
-<span class="w">                 </span><span class="nv">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">-</span><span class="nv">a</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="p">]$</span>
-<span class="nv">pv</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">p1</span><span class="p">,</span><span class="nv">p2</span><span class="p">,</span><span class="nv">p3</span><span class="p">]$</span><span class="w">  </span><span class="nv">qv</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">q1</span><span class="p">,</span><span class="nv">q2</span><span class="p">,</span><span class="nv">q3</span><span class="p">]$</span>
-<span class="nv">Av</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">crossv</span><span class="p">(</span><span class="nv">pv</span><span class="p">,</span><span class="w"> </span><span class="nv">Lv</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">kk</span><span class="o">*</span><span class="nv">qv</span><span class="o">/</span><span class="nv">rn</span><span class="p">$</span><span class="w">          </span><span class="cm">/* Laplace–Runge–Lenz */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"KEPLER, H = |p|²/2 − k/|q|.  The Laplace–Runge–Lenz vector"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   A = p × L − k q/|q| :"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   A₁ = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Av</span><span class="p">[</span><span class="mi">1</span><span class="p">])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   {Aᵢ, H} :"</span><span class="p">)$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">i</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"      i = "</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="s">" : "</span><span class="p">,</span><span class="w"> </span><span class="nf">radcan</span><span class="p">(</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">Av</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">Hkep</span><span class="p">)</span><span class="w"> </span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Conserved — and NOT a consequence of rotational symmetry, since"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   it is a vector independent of L.  Kepler's problem has a hidden"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   symmetry that a general central force does not."</span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   {Lᵢ, Aⱼ} − ε_ijk Aₖ :"</span><span class="p">)$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">i</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">j</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nv">j</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">k_</span><span class="p">],</span><span class="w"> </span><span class="nv">k_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">6</span><span class="o">-</span><span class="nv">i</span><span class="o">-</span><span class="nv">j</span><span class="p">,</span>
-<span class="w">    </span><span class="nf">print</span><span class="p">(</span><span class="s">"      i="</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="s">" j="</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="s">" : "</span><span class="p">,</span>
-<span class="w">          </span><span class="nf">radcan</span><span class="p">(</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">Lv</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">Av</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">eps</span><span class="p">(</span><span class="nv">i</span><span class="p">,</span><span class="nv">j</span><span class="p">,</span><span class="nv">k_</span><span class="p">)</span><span class="o">*</span><span class="nv">Av</span><span class="p">[</span><span class="nv">k_</span><span class="p">]</span><span class="w"> </span><span class="p">)))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      (so A transforms as a vector under rotations, as it must)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   {Aᵢ, Aⱼ} + 2H ε_ijk Lₖ :"</span><span class="p">)$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">i</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">j</span><span class="o">:</span><span class="nv">i</span><span class="o">+</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">k_</span><span class="p">],</span><span class="w"> </span><span class="nv">k_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">6</span><span class="o">-</span><span class="nv">i</span><span class="o">-</span><span class="nv">j</span><span class="p">,</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"      i="</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="s">" j="</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="s">" : "</span><span class="p">,</span>
-<span class="w">        </span><span class="nf">radcan</span><span class="p">(</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">Av</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">Av</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">Hkep</span><span class="o">*</span><span class="nf">eps</span><span class="p">(</span><span class="nv">i</span><span class="p">,</span><span class="nv">j</span><span class="p">,</span><span class="nv">k_</span><span class="p">)</span><span class="o">*</span><span class="nv">Lv</span><span class="p">[</span><span class="nv">k_</span><span class="p">]</span><span class="w"> </span><span class="p">)))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"On a bound energy shell H = E &lt; 0, rescaling A by 1/√(−2E) turns"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"that last line into {Ãᵢ,Ãⱼ} = ε_ijk Lₖ.  Together with {L,L} and"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"{L,Ã} the six functions close into so(4) — a bigger symmetry than"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"the rotations one can see."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"THAT is why Kepler orbits close.  The extra conserved vector points"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"along the major axis and pins it in place, so the ellipse cannot"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"precess.  6.02 added one term, −2ML²/r³, to the effective potential;"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"it breaks the hidden symmetry, A is no longer conserved, and the"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"axis drifts by 6πM/(a(1−e²)) per orbit.  Mercury's 43″ per century"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"is the measurement of a broken symmetry."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>angular momentum L = q × p, as three functions on phase space:
-   {Lᵢ,Lⱼ} − ε_ijk Lₖ :
-      i= 1  j= 2  :  0
-      i= 1  j= 3  :  0
-      i= 2  j= 3  :  0
-   The SAME structure constants as so(3) in 5.01 — where they were
-   matrices, and in 1.01, where they were the cross product.  Here
-   they are functions, and the bracket is Poisson's.  One algebra,
-   three incarnations.
-for ANY central Hamiltonian H = |p|²/2 + V(|q|) :
-   {L 1 , H} =  0
-   {L 2 , H} =  0
-   {L 3 , H} =  0
-   Rotational symmetry ⟹ angular momentum conserved.  That is
-   Noether's theorem, and geometrically it is one line: the flow of
-   Lᵢ preserves H, so H's flow preserves Lᵢ.  Antisymmetry of the
-   bracket does the work.
-KEPLER, H = |p|²/2 − k/|q|.  The Laplace–Runge–Lenz vector
-   A = p × L − k q/|q| :
-   A₁ =  -((k*q1)/sqrt(q3^2+q2^2+q1^2))-p3*(p1*q3-p3*q1)+p2*(p2*q1-p1*q2)
-   {Aᵢ, H} :
-      i =  1  :  0
-      i =  2  :  0
-      i =  3  :  0
-   Conserved — and NOT a consequence of rotational symmetry, since
-   it is a vector independent of L.  Kepler's problem has a hidden
-   symmetry that a general central force does not.
-   {Lᵢ, Aⱼ} − ε_ijk Aₖ :
-      i= 1  j= 2  :  0
-      i= 1  j= 3  :  0
-      i= 2  j= 3  :  0
-      (so A transforms as a vector under rotations, as it must)
-   {Aᵢ, Aⱼ} + 2H ε_ijk Lₖ :
-      i= 1  j= 2  :  0
-      i= 1  j= 3  :  0
-      i= 2  j= 3  :  0
-On a bound energy shell H = E &lt; 0, rescaling A by 1/√(−2E) turns
-that last line into {Ãᵢ,Ãⱼ} = ε_ijk Lₖ.  Together with {L,L} and
-{L,Ã} the six functions close into so(4) — a bigger symmetry than
-the rotations one can see.
-THAT is why Kepler orbits close.  The extra conserved vector points
-along the major axis and pins it in place, so the ellipse cannot
-precess.  6.02 added one term, −2ML²/r³, to the effective potential;
-it breaks the hidden symmetry, A is no longer conserved, and the
-axis drifts by 6πM/(a(1−e²)) per orbit.  Mercury's 43″ per century
-is the measurement of a broken symmetry.</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d3004ee5">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Darboux: no local invariants --- */</span>
-<span class="cm">/* In two dimensions EVERY nowhere-zero 2-form is closed automatically</span>
-<span class="cm">   (there are no 3-forms), so every area form is symplectic.  Darboux says</span>
-<span class="cm">   coordinates always exist in which it is exactly dP ∧ dQ.  Here is one</span>
-<span class="cm">   case done explicitly. */</span>
-<span class="nf">declare</span><span class="p">([</span><span class="nv">xx</span><span class="p">,</span><span class="w"> </span><span class="nv">yy</span><span class="p">],</span><span class="w"> </span><span class="nv">real</span><span class="p">)$</span>
-<span class="nv">dens</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="nv">xx</span><span class="p">)$</span><span class="w">                       </span><span class="cm">/* ω = e^x dx ∧ dy */</span>
-<span class="nv">Xn</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="nv">xx</span><span class="p">)$</span><span class="w">  </span><span class="nv">Yn</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">yy</span><span class="p">$</span>
-<span class="nv">Jd</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="nf">diff</span><span class="p">(</span><span class="nv">Xn</span><span class="p">,</span><span class="nv">xx</span><span class="p">),</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">Xn</span><span class="p">,</span><span class="nv">yy</span><span class="p">)],</span>
-<span class="w">            </span><span class="p">[</span><span class="nf">diff</span><span class="p">(</span><span class="nv">Yn</span><span class="p">,</span><span class="nv">xx</span><span class="p">),</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">Yn</span><span class="p">,</span><span class="nv">yy</span><span class="p">)])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"DARBOUX, explicitly, in two dimensions."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   ω = "</span><span class="p">,</span><span class="w"> </span><span class="nv">dens</span><span class="p">,</span><span class="w"> </span><span class="s">" dx ∧ dy"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   try X = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Xn</span><span class="p">,</span><span class="w"> </span><span class="s">",  Y = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Yn</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Jacobian = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Jd</span><span class="p">,</span><span class="w"> </span><span class="s">"   det = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">determinant</span><span class="p">(</span><span class="nv">Jd</span><span class="p">)))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   dX ∧ dY = (det J) dx ∧ dy = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">determinant</span><span class="p">(</span><span class="nv">Jd</span><span class="p">)),</span>
-<span class="w">      </span><span class="s">" dx ∧ dy"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   difference from ω : "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">determinant</span><span class="p">(</span><span class="nv">Jd</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">dens</span><span class="w"> </span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   So in the coordinates (X,Y) the form is exactly dX ∧ dY."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Any positive density can be flattened the same way — pick X with"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   dX/dx equal to the density and leave Y alone.  In 2n dimensions"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   the same conclusion holds, by Moser's argument."</span><span class="p">)$</span>
-
-<span class="cm">/* --- the contrast with Riemannian geometry --- */</span>
-<span class="cm">/* NOTE: taking K as a function of an explicit f, rather than declaring</span>
-<span class="cm">   depends(f,xx) and substituting afterwards.  Substituting into a noun</span>
-<span class="cm">   'diff(f,xx,2) leaves 'diff(sin(xx),xx,2) unevaluated, and neither</span>
-<span class="cm">   ev(...,diff) nor ratsimp clears it. */</span>
-<span class="nf">Kof</span><span class="p">(</span><span class="nv">fex</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="o">-</span><span class="nf">diff</span><span class="p">(</span><span class="nv">fex</span><span class="p">,</span><span class="w"> </span><span class="nv">xx</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="nv">fex</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"CONTRAST.  Try the same trick on a METRIC  g = dx² + f(x)² dy²."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K = −f″/f  (3.04, 5.05), a function of the metric alone, so no"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   change of coordinates can alter it.  Unless f″ = 0 there are"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   therefore NO coordinates making g the identity on a neighbourhood."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      f = sin x  :  K = "</span><span class="p">,</span><span class="w"> </span><span class="nf">Kof</span><span class="p">(</span><span class="nf">sin</span><span class="p">(</span><span class="nv">xx</span><span class="p">)),</span><span class="w"> </span><span class="s">"   the unit sphere"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      f = sinh x :  K = "</span><span class="p">,</span><span class="w"> </span><span class="nf">Kof</span><span class="p">(</span><span class="nf">sinh</span><span class="p">(</span><span class="nv">xx</span><span class="p">)),</span><span class="w"> </span><span class="s">"   the hyperbolic plane"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      f = x      :  K = "</span><span class="p">,</span><span class="w"> </span><span class="nf">Kof</span><span class="p">(</span><span class="nv">xx</span><span class="p">),</span>
-<span class="w">      </span><span class="s">"   the flat plane in polar coordinates (4.04)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Only the last can be flattened, and 4.04 showed exactly that:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Γ ≠ 0 there, but R ≡ 0."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   A metric can be made δᵢⱼ AT A POINT with vanishing first"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   derivatives (4.03's normal coordinates), and no further.  The"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   second derivatives survive as curvature, and Stage 4 is the study"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   of that obstruction."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   A symplectic form has no obstruction at any order.  Two symplectic"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   manifolds of the same dimension are locally indistinguishable —"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   there is no symplectic curvature to distinguish them.  Everything"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   interesting is therefore GLOBAL: symplectic capacities, Gromov's"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   non-squeezing theorem, Floer homology.  It is a topological"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   subject wearing geometric clothes."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>DARBOUX, explicitly, in two dimensions.
-   ω =  %e^xx  dx ∧ dy
-   try X =  %e^xx ,  Y =  yy
-   Jacobian =  matrix([%e^xx,0],[0,1])    det =  %e^xx
-   dX ∧ dY = (det J) dx ∧ dy =  %e^xx  dx ∧ dy
-   difference from ω :  0
-   So in the coordinates (X,Y) the form is exactly dX ∧ dY.
-   Any positive density can be flattened the same way — pick X with
-   dX/dx equal to the density and leave Y alone.  In 2n dimensions
-   the same conclusion holds, by Moser's argument.
-CONTRAST.  Try the same trick on a METRIC  g = dx² + f(x)² dy².
-   K = −f″/f  (3.04, 5.05), a function of the metric alone, so no
-   change of coordinates can alter it.  Unless f″ = 0 there are
-   therefore NO coordinates making g the identity on a neighbourhood.
-      f = sin x  :  K =  1    the unit sphere
-      f = sinh x :  K =  -1    the hyperbolic plane
-      f = x      :  K =  0    the flat plane in polar coordinates (4.04)
-   Only the last can be flattened, and 4.04 showed exactly that:
-   Γ ≠ 0 there, but R ≡ 0.
-   A metric can be made δᵢⱼ AT A POINT with vanishing first
-   derivatives (4.03's normal coordinates), and no further.  The
-   second derivatives survive as curvature, and Stage 4 is the study
-   of that obstruction.
-   A symplectic form has no obstruction at any order.  Two symplectic
-   manifolds of the same dimension are locally indistinguishable —
-   there is no symplectic curvature to distinguish them.  Everything
-   interesting is therefore GLOBAL: symplectic capacities, Gromov's
-   non-squeezing theorem, Floer homology.  It is a topological
-   subject wearing geometric clothes.</pre>
+<pre>Omega + Omega^T = 0 :  true    det Omega =  1
+X_H =
+      ['diff(H,p1,1),'diff(H,p2,1),'diff(H,p3,1),-'diff(H,q1,1),
+       -'diff(H,q2,1),-'diff(H,q3,1)]</pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c63b7d04">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5be211a1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><p>$$\{f,g\} = \sum_i \frac{\partial f}{\partial q^i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q^i}, \qquad \dot f = \{f, H\}$$</p>
-<p><strong>Antisymmetric instead of symmetric, and everything changes.</strong> $\det\Omega = 1$, so $\omega$ is non-degenerate; in odd dimension an antisymmetric matrix is always singular, which is why symplectic manifolds are even-dimensional. That is 5.06's Pfaffian argument again.</p>
-<p><strong>Functions form a Lie algebra.</strong> Antisymmetry, Jacobi and Leibniz were all verified identically zero on three generic functions of six variables. The axioms are 5.01's, with $\{\cdot,\cdot\}$ for $[\cdot,\cdot]$; Leibniz is the extra ingredient that makes it a <em>Poisson</em> algebra rather than merely a Lie one.</p>
-<p>Solving $\iota_{X_H}\omega = dH$ as the linear system $\Omega^T X = \nabla H$ returned $X_H = (\partial H/\partial p, -\partial H/\partial q)$ — Hamilton's equations, read straight off. And $\{q_1,H\} = \partial H/\partial p_1$, $\{p_1,H\} = -\partial H/\partial q_1$: <em>conserved</em> and <em>Poisson-commutes with $H$</em> are one statement.</p>
-<p><strong>Liouville is a cancellation of mixed partials.</strong> For a completely generic $H$, $\operatorname{div}X_H = 0$ exactly — the $\partial^2H/\partial q\partial p$ terms from the $q$-block cancel the $-\partial^2H/\partial p\partial q$ terms from the $p$-block. Phase-space volume is conserved by <em>every</em> Hamiltonian flow, whatever $H$ is.</p>
-<p>The damped oscillator gives $\operatorname{div}X = -2\gamma \ne 0$: trajectories collapse onto an attractor. That cannot happen in a Hamiltonian system, and the obstruction is precisely the identity above. <strong>Damping is not a force one can put in $H$</strong>; it is a statement that the system is not closed.</p>
-<p><strong>Symplectic, not isometric.</strong> Both the harmonic-oscillator flow $\left(\begin{smallmatrix}\cos t&amp;\sin t\\-\sin t&amp;\cos t\end{smallmatrix}\right)$ and the free-particle shear $\left(\begin{smallmatrix}1&amp;t\\0&amp;1\end{smallmatrix}\right)$ satisfy $M^T\Omega M = \Omega$ with $\det M = 1$. Both preserve area; the second turns a round blob into a long thin sliver of the same area. There is no length or angle in phase space to preserve.</p>
-<p><strong>$\mathfrak{so}(3)$, a third time.</strong> $\{L_i,L_j\} = \varepsilon_{ijk}L_k$ exactly, with the same structure constants as the matrices of 5.01 and the cross product of 1.01. One algebra, three incarnations. And $\{L_i, H\} = 0$ for <em>any</em> central $H = |p|^2/2 + V(|q|)$ — Noether's theorem in one line, powered by the antisymmetry of the bracket.</p>
-<p><strong>Kepler's hidden symmetry, and why Mercury precesses.</strong> For $H = |p|^2/2 - k/|q|$ the Laplace–Runge–Lenz vector $A = p\times L - k\hat q$ satisfies, all verified identically:</p>
-<p>$$\{A_i, H\} = 0, \qquad \{L_i,A_j\} = \varepsilon_{ijk}A_k, \qquad \{A_i,A_j\} = -2H\,\varepsilon_{ijk}L_k.$$</p>
-<p>On a bound shell $H = E &lt; 0$, rescaling $A$ by $1/\sqrt{-2E}$ closes the six functions into $\mathfrak{so}(4)$ — a symmetry strictly larger than the visible rotations. $A$ points along the major axis and pins it, which is <em>why</em> Kepler ellipses close.</p>
-<p>6.02 added exactly one term to the effective potential, $-2ML^2/r^3$. It breaks this hidden symmetry, $A$ stops being conserved, and the axis drifts by $6\pi M/(a(1-e^2))$ per orbit. <strong>Mercury's 43 arcseconds per century is the measurement of a broken symmetry</strong> — and this notebook and the last one now meet from opposite directions.</p>
-<p><strong>Darboux: no curvature at all.</strong> $\omega = e^x\,dx\wedge dy$ becomes exactly $dX\wedge dY$ under $X = e^x$, $Y = y$ — the Jacobian determinant matches the density with difference zero. Any positive density flattens the same way.</p>
-<p>A metric does not. For $g = dx^2 + f(x)^2dy^2$, $K = -f''/f$ came out $1$, $-1$, $0$ for $f = \sin x$, $\sinh x$, $x$; $K$ depends on the metric alone, so no change of coordinates can touch it. Only the flat case can be flattened — which is 4.04's polar-coordinate plane, $\Gamma \ne 0$ with $R \equiv 0$.</p>
-<p><strong>So symplectic geometry has no local invariants at any order.</strong> Everything interesting is global from the first line: capacities, non-squeezing, Floer homology. It is a topological subject in geometric clothes.</p>
-<h2 id="Next">Next<a class="anchor-link" href="#Next">¶</a></h2><p><strong>6.04 — Complex and Kähler Geometry</strong> puts three structures on one manifold — a metric, a symplectic form and a complex structure — and requires them to be compatible. Any two determine the third. Kähler manifolds are where Riemannian geometry, symplectic geometry and complex analysis are the same subject.</p>
-<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><ul>
-<li>★ Lee, T., Leok, M. and McClamroch, N.H. (2018) <em>Global Formulations of Lagrangian and Hamiltonian Dynamics on Manifolds</em>. Cham: Springer. Mechanics done geometrically from the start, and the closest thing here to a computational treatment.</li>
-<li>Arnold, V.I. (1989) <em>Mathematical Methods of Classical Mechanics</em>. 2nd edn. Graduate Texts in Mathematics 60. New York: Springer. Chapters 8–9. Still the book: Darboux, Liouville, the moment map and the Kepler symmetry, all in Arnold's geometric idiom.</li>
-<li>McDuff, D. and Salamon, D. (2017) <em>Introduction to Symplectic Topology</em>. 3rd edn. Oxford: Oxford University Press. Where "no local invariants, so study the global ones" becomes a research programme — non-squeezing, capacities, Floer theory.</li>
-<li>★ Landau, L.D. and Lifshitz, E.M. (1976) <em>Mechanics</em>. 3rd edn. Course of Theoretical Physics vol. 1. Oxford: Pergamon. §§40–46 for Poisson brackets and canonical transformations, with no manifolds mentioned and nothing lost.</li>
-<li>Marsden, J.E. and Ratiu, T.S. (1999) <em>Introduction to Mechanics and Symmetry</em>. 2nd edn. New York: Springer. The moment map and symplectic reduction in full — the machinery this notebook only gestures at.</li>
+<h2 id="3.-No-local-invariants">3. No local invariants<a class="anchor-link" href="#3.-No-local-invariants">¶</a></h2><p>Could two symplectic manifolds of the same dimension differ near a point, as a sphere differs from a plane? The following theorem says that they cannot.</p>
+<blockquote>
+<p><strong>Theorem (Darboux, quoted).</strong> Near each point of a symplectic manifold of dimension $2n$ there are coordinates $(q^i,p_i)$ in which $\omega = \sum_i dq^i\wedge dp_i$.</p>
+</blockquote>
+<p>Such coordinates are called <strong>canonical</strong>. Lee proves the theorem in Chapter 22 of <em>Introduction to Smooth Manifolds</em>, and in dimension 2 we can prove it directly. There $\omega = \rho\,dx\wedge dy$ with a function $\rho$ that is never zero, and we put</p>
+<p>$$Q(x,y) = \int_{x_0}^x\rho(s,y)\,ds, \qquad P = y .$$</p>
+<p>Then $dQ = \rho\,dx + (\partial_yQ)\,dy$, so $dQ\wedge dP = \rho\,dx\wedge dy = \omega$. For example $\omega = e^x\,dx\wedge dy$ becomes $dQ\wedge dP$ with $Q = e^x$ and $P = y$.</p>
+<p><strong>Comparison with a metric.</strong> For a metric we found in 4.03 that suitable coordinates give $g_{ij} = \delta_{ij}$ and $\partial_kg_{ij} = 0$ at one point. In general we cannot have $g_{ij} = \delta_{ij}$ in a whole neighbourhood, because the curvature does not depend on the coordinates, and it would then be zero. For example, $dx^2 + f(x)^2dy^2$ has $K = -f''/f$ (3.05). So for $f = \sin x$ and $f = \sinh x$, with $K = 1$ and $K = -1$, there are no such coordinates. For $f = x$ we have $K = 0$, and Cartesian coordinates have the required property.</p>
+<p>A symplectic form has no such obstruction, so every property that distinguishes one symplectic manifold from another of the same dimension must concern the manifold as a whole.</p>
+<p>The theorem also has a practical use: to prove a statement about a symplectic form near a point, we may work in canonical coordinates.</p>
+<h2 id="4.-The-motion-preserves-the-form">4. The motion preserves the form<a class="anchor-link" href="#4.-The-motion-preserves-the-form">¶</a></h2><p>Let $\varphi_t$ be the flow of $X_H$ (4.07). It takes the state of the system at time 0 to its state at time $t$.</p>
+<blockquote>
+<p><strong>Theorem.</strong> The flow of a Hamiltonian vector field preserves $\omega$: for all tangent vectors $V$ and $W$,
+$$\omega\bigl(d\varphi_t(V), d\varphi_t(W)\bigr) = \omega(V,W) .$$</p>
+</blockquote>
+<p><strong>Proof.</strong> It is enough to consider short times, since the flow for a longer time is a composition of these, and so we may use canonical coordinates. Let $M(t)$ be the Jacobian matrix of $\varphi_t$ at a point. We must show that $M^T\Omega M = \Omega$, which is true at $t = 0$, where $M = I$. So it is enough to show that the left side does not change.</p>
+<p>Differentiating $\frac{d}{dt}\varphi_t = X_H(\varphi_t)$ with respect to the starting point gives $\dot M = AM$, where $A$ is the matrix of derivatives of $X_H = \Omega\,\nabla H$. So $A = \Omega S$, where $S$ is the matrix of second derivatives of $H$. Since $S$ is symmetric,</p>
+<p>$$\frac{d}{dt}\bigl(M^T\Omega M\bigr) = M^T\bigl(A^T\Omega + \Omega A\bigr)M, \qquad A^T\Omega + \Omega A = S\,\Omega^T\Omega + \Omega\,\Omega\,S = S - S = 0 ,$$</p>
+<p>because $\Omega^T\Omega = I$ and $\Omega^2 = -I$. $\blacksquare$</p>
+<p>In the language of 5.01, the matrix $\Omega$ is the matrix $J$ in the definition of the group $Sp(2n,\mathbb R)$. The proof shows that $M$ belongs to this group and $A$ to its Lie algebra.</p>
+<blockquote>
+<p><strong>Corollary (Liouville).</strong> In canonical coordinates the flow preserves volume in phase space.</p>
+</blockquote>
+<p><strong>Proof.</strong> Taking determinants in $M^T\Omega M = \Omega$ gives $(\det M)^2 = 1$. At $t = 0$ we have $\det M = 1$, and $\det M$ is continuous, so it stays equal to 1. $\blacksquare$</p>
+<p><strong>Example 1: the oscillator.</strong> The solution of $\dot q = p$, $\dot p = -q$ has the matrix</p>
+<p>$$M = \begin{pmatrix}\cos t&amp;\sin t\\-\sin t&amp;\cos t\end{pmatrix} .$$</p>
+<p>The flow is a rotation of the phase plane, so it preserves area, and it also preserves the metric $dq^2 + dp^2$.</p>
+<p><strong>Example 2: a free particle.</strong> With $H = \tfrac12p^2$ we have $\dot q = p$ and $\dot p = 0$, so</p>
+<p>$$M = \begin{pmatrix}1&amp;t\\0&amp;1\end{pmatrix} .$$</p>
+<p>This flow preserves area but no metric at all. To see this, consider the point $(0,0)$, which does not move. If the flow preserved a metric, then $M$ would preserve the inner product at this point. But $M$ takes $(0,1)$ to $(t,1)$, whose length grows without bound for every inner product. So a Hamiltonian flow need not preserve lengths and angles, even though some do.</p>
+<p><strong>Example 3: friction.</strong> Add a friction force $-2\gamma p$ to the oscillator, with $\gamma &gt; 0$, so that $\dot q = p$ and $\dot p = -q - 2\gamma p$. The matrix of derivatives is</p>
+<p>$$A = \begin{pmatrix}0&amp;1\\-1&amp;-2\gamma\end{pmatrix}, \qquad \operatorname{tr}A = -2\gamma .$$</p>
+<p>Here $M(t) = \exp(tA)$, and by 5.02 $\det M = e^{t\operatorname{tr}A} = e^{-2\gamma t}$. Areas shrink, so this vector field is not the Hamiltonian field of any function $H(q,p)$ for the form $dq\wedge dp$.</p>
+<p>In general the trace of the derivative matrix of a vector field is its divergence, and the divergence of $X_H$ is</p>
+<p>$$\sum_i\Bigl(\frac{\partial}{\partial q^i}\frac{\partial H}{\partial p_i} - \frac{\partial}{\partial p_i}\frac{\partial H}{\partial q^i}\Bigr) = 0 .$$</p>
+<p>The next cell checks these statements. The two figures show the flows of examples 2 and 3. Each figure starts with a disc of states, in dark blue, and shows its image at later times. In the first figure the disc is drawn out into a longer and thinner ellipse of the same area. In the second it spirals towards the origin and shrinks.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9e3963d6">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nf">print</span><span class="p">(</span><span class="s">"div X_H = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nf">X_of</span><span class="p">(</span><span class="nv">H</span><span class="p">)[</span><span class="nv">a</span><span class="p">],</span><span class="w"> </span><span class="nv">z</span><span class="p">[</span><span class="nv">a</span><span class="p">]),</span><span class="w"> </span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">)))$</span>
+<span class="nf">remove</span><span class="p">(</span><span class="nv">H</span><span class="p">,</span><span class="w"> </span><span class="nv">dependency</span><span class="p">)$</span>
+
+<span class="nv">Om2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">])$</span>
+<span class="nv">M_osc</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="nf">cos</span><span class="p">(</span><span class="nv">t</span><span class="p">),</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">t</span><span class="p">)],</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="nf">sin</span><span class="p">(</span><span class="nv">t</span><span class="p">),</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">t</span><span class="p">)])$</span>
+<span class="nv">M_free</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">])$</span>
+<span class="cm">/* Oscillator with friction, w = sqrt(1 - g^2) */</span>
+<span class="nv">w</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">g</span><span class="o">^</span><span class="mi">2</span><span class="p">)$</span>
+<span class="nv">M_fric</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="o">-</span><span class="nv">g</span><span class="o">*</span><span class="nv">t</span><span class="p">)</span><span class="o">*</span><span class="nf">matrix</span><span class="p">([</span><span class="nf">cos</span><span class="p">(</span><span class="nv">w</span><span class="o">*</span><span class="nv">t</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">g</span><span class="o">/</span><span class="nv">w</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">w</span><span class="o">*</span><span class="nv">t</span><span class="p">),</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">w</span><span class="o">*</span><span class="nv">t</span><span class="p">)</span><span class="o">/</span><span class="nv">w</span><span class="p">],</span>
+<span class="w">                          </span><span class="p">[</span><span class="o">-</span><span class="nf">sin</span><span class="p">(</span><span class="nv">w</span><span class="o">*</span><span class="nv">t</span><span class="p">)</span><span class="o">/</span><span class="nv">w</span><span class="p">,</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">w</span><span class="o">*</span><span class="nv">t</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">g</span><span class="o">/</span><span class="nv">w</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">w</span><span class="o">*</span><span class="nv">t</span><span class="p">)])$</span>
+<span class="nv">A_fric</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="o">*</span><span class="nv">g</span><span class="p">])$</span>
+<span class="nf">ts</span><span class="p">(</span><span class="nv">e</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">trigsimp</span><span class="p">(</span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">e</span><span class="p">)))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"friction: dM/dt - A M = "</span><span class="p">,</span><span class="w"> </span><span class="nf">matrixmap</span><span class="p">(</span><span class="nv">ts</span><span class="p">,</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">M_fric</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">A_fric</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">M_fric</span><span class="p">))$</span>
+<span class="k">for</span><span class="w"> </span><span class="nv">m</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="p">[[</span><span class="s">"oscillator   "</span><span class="p">,</span><span class="w"> </span><span class="nv">M_osc</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="s">"free particle"</span><span class="p">,</span><span class="w"> </span><span class="nv">M_free</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="s">"friction     "</span><span class="p">,</span><span class="w"> </span><span class="nv">M_fric</span><span class="p">]]</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="nv">m</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="s">"  M^T Om M - Om = "</span><span class="p">,</span><span class="w"> </span><span class="nf">matrixmap</span><span class="p">(</span><span class="nv">ts</span><span class="p">,</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">m</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">Om2</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">m</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">Om2</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"   det M = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ts</span><span class="p">(</span><span class="nf">determinant</span><span class="p">(</span><span class="nv">m</span><span class="p">[</span><span class="mi">2</span><span class="p">])))$</span>
+
+<span class="cm">/* The image at time t0 of the circle of radius 0.4 about (0, 1.5) */</span>
+<span class="nv">ring</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">float</span><span class="p">([</span><span class="mf">0.4</span><span class="o">*</span><span class="nf">cos</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="o">*</span><span class="nv">k</span><span class="o">/</span><span class="mi">80</span><span class="p">),</span><span class="w"> </span><span class="mf">1.5</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.4</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="o">*</span><span class="nv">k</span><span class="o">/</span><span class="mi">80</span><span class="p">)]),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">)$</span>
+<span class="nf">image</span><span class="p">(</span><span class="nv">M</span><span class="p">,</span><span class="w"> </span><span class="nv">t0</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">N</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="nf">subst</span><span class="p">([</span><span class="nv">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">t0</span><span class="p">,</span><span class="w"> </span><span class="nv">g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.15</span><span class="p">],</span><span class="w"> </span><span class="nv">M</span><span class="p">))],</span>
+<span class="w">  </span><span class="nf">makelist</span><span class="p">([</span><span class="nv">N</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="nv">c</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">N</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="nv">c</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">N</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="nv">c</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">N</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="nv">c</span><span class="p">[</span><span class="mi">2</span><span class="p">]],</span><span class="w"> </span><span class="nv">c</span><span class="p">,</span><span class="w"> </span><span class="nv">ring</span><span class="p">))$</span>
+<span class="nf">blob</span><span class="p">(</span><span class="nv">M</span><span class="p">,</span><span class="w"> </span><span class="nv">t0</span><span class="p">,</span><span class="w"> </span><span class="nv">col</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">lines</span><span class="p">(</span><span class="nf">image</span><span class="p">(</span><span class="nv">M</span><span class="p">,</span><span class="w"> </span><span class="nv">t0</span><span class="p">),</span><span class="w"> </span><span class="nv">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">col</span><span class="p">,</span><span class="w"> </span><span class="nv">line_width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">                          </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">concat</span><span class="p">(</span><span class="s">"t = "</span><span class="p">,</span><span class="w"> </span><span class="nv">t0</span><span class="p">))$</span>
+<span class="nv">shades</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s">"#257de0"</span><span class="p">,</span><span class="w"> </span><span class="s">"#84b9f3"</span><span class="p">,</span><span class="w"> </span><span class="s">"#f47230"</span><span class="p">,</span><span class="w"> </span><span class="s">"#666666"</span><span class="p">]$</span>
+<span class="nf">ax_draw2d</span><span class="p">(</span>
+<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">blob</span><span class="p">(</span><span class="nv">M_free</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="nv">shades</span><span class="p">[</span><span class="nv">k</span><span class="o">+</span><span class="mi">1</span><span class="p">]),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span>
+<span class="w">  </span><span class="nv">aspect_ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">true</span><span class="p">,</span><span class="w"> </span><span class="nv">xrange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mf">6.5</span><span class="p">],</span><span class="w"> </span><span class="nv">yrange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.5</span><span class="p">],</span><span class="w"> </span><span class="nv">xlabel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"q"</span><span class="p">,</span><span class="w"> </span><span class="nv">ylabel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"p"</span><span class="p">,</span>
+<span class="w">  </span><span class="nv">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Free particle: the area stays the same"</span><span class="p">)$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>div X_H =  0
+friction: dM/dt - A M =  matrix([0,0],[0,0])
+oscillator      M^T Om M - Om =  matrix([0,0],[0,0])    det M =  1
+free particle   M^T Om M - Om =  matrix([0,0],[0,0])    det M =  1
+friction        M^T Om M - Om =
+             matrix([0,-(%e^-(2*g*t)*(%e^(2*g*t)-1))],
+                    [%e^-(2*g*t)*(%e^(2*g*t)-1),0])    det M =  %e^-(2*g*t)</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-OutputArea-output" data-mime-type="application/x-maxima-plotly" tabindex="0">
+<div class="maxima-plotly" style="min-height: 700px">
+<script class="maxima-plotly-figure" type="application/json">{"data":[{"x":[0.4,0.3987669,0.3950753,0.388948,0.3804226,0.3695518,0.3564026,0.3410561,0.3236068,0.3041624,0.2828427,0.2597792,0.2351141,0.2089994,0.1815962,0.1530734,0.1236068,0.09337815,0.06257379,0.03138364,0.0,-0.03138364,-0.06257379,-0.09337815,-0.1236068,-0.1530734,-0.1815962,-0.2089994,-0.2351141,-0.2597792,-0.2828427,-0.3041624,-0.3236068,-0.3410561,-0.3564026,-0.3695518,-0.3804226,-0.388948,-0.3950753,-0.3987669,-0.4,-0.3987669,-0.3950753,-0.388948,-0.3804226,-0.3695518,-0.3564026,-0.3410561,-0.3236068,-0.3041624,-0.2828427,-0.2597792,-0.2351141,-0.2089994,-0.1815962,-0.1530734,-0.1236068,-0.09337815,-0.06257379,-0.03138364,0.0,0.03138364,0.06257379,0.09337815,0.1236068,0.1530734,0.1815962,0.2089994,0.2351141,0.2597792,0.2828427,0.3041624,0.3236068,0.3410561,0.3564026,0.3695518,0.3804226,0.388948,0.3950753,0.3987669,0.4],"y":[1.5,1.531384,1.562574,1.593378,1.623607,1.653073,1.681596,1.708999,1.735114,1.759779,1.782843,1.804162,1.823607,1.841056,1.856403,1.869552,1.880423,1.888948,1.895075,1.898767,1.9,1.898767,1.895075,1.888948,1.880423,1.869552,1.856403,1.841056,1.823607,1.804162,1.782843,1.759779,1.735114,1.708999,1.681596,1.653073,1.623607,1.593378,1.562574,1.531384,1.5,1.468616,1.437426,1.406622,1.376393,1.346927,1.318404,1.291001,1.264886,1.240221,1.217157,1.195838,1.176393,1.158944,1.143597,1.130448,1.119577,1.111052,1.104925,1.101233,1.1,1.101233,1.104925,1.111052,1.119577,1.130448,1.143597,1.158944,1.176393,1.195838,1.217157,1.240221,1.264886,1.291001,1.318404,1.346927,1.376393,1.406622,1.437426,1.468616,1.5],"type":"scatter","mode":"lines","line":{"color":"#257de0","width":3},"name":"t = 0"},{"x":[1.9,1.930151,1.957649,1.982326,2.004029,2.022625,2.037999,2.050055,2.058721,2.063942,2.065685,2.063942,2.058721,2.050055,2.037999,2.022625,2.004029,1.982326,1.957649,1.930151,1.9,1.867383,1.832502,1.79557,1.756816,1.716478,1.674806,1.632057,1.588493,1.544383,1.5,1.455617,1.411507,1.367943,1.325194,1.283522,1.243184,1.20443,1.167498,1.132617,1.1,1.069849,1.042351,1.017674,0.9959706,0.9773748,0.9620012,0.9499445,0.9412791,0.9360584,0.9343146,0.9360584,0.9412791,0.9499445,0.9620012,0.9773748,0.9959706,1.017674,1.042351,1.069849,1.1,1.132617,1.167498,1.20443,1.243184,1.283522,1.325194,1.367943,1.411507,1.455617,1.5,1.544383,1.588493,1.632057,1.674806,1.716478,1.756816,1.79557,1.832502,1.867383,1.9],"y":[1.5,1.531384,1.562574,1.593378,1.623607,1.653073,1.681596,1.708999,1.735114,1.759779,1.782843,1.804162,1.823607,1.841056,1.856403,1.869552,1.880423,1.888948,1.895075,1.898767,1.9,1.898767,1.895075,1.888948,1.880423,1.869552,1.856403,1.841056,1.823607,1.804162,1.782843,1.759779,1.735114,1.708999,1.681596,1.653073,1.623607,1.593378,1.562574,1.531384,1.5,1.468616,1.437426,1.406622,1.376393,1.346927,1.318404,1.291001,1.264886,1.240221,1.217157,1.195838,1.176393,1.158944,1.143597,1.130448,1.119577,1.111052,1.104925,1.101233,1.1,1.101233,1.104925,1.111052,1.119577,1.130448,1.143597,1.158944,1.176393,1.195838,1.217157,1.240221,1.264886,1.291001,1.318404,1.346927,1.376393,1.406622,1.437426,1.468616,1.5],"type":"scatter","mode":"lines","line":{"color":"#84b9f3","width":3},"name":"t = 1"},{"x":[3.4,3.461534,3.520223,3.575704,3.627636,3.675699,3.719595,3.759055,3.793835,3.823721,3.848528,3.868104,3.882328,3.891112,3.894401,3.892177,3.884452,3.871274,3.852724,3.828918,3.8,3.76615,3.727577,3.684518,3.637238,3.58603,3.531209,3.473113,3.412099,3.348546,3.282843,3.215396,3.146621,3.076943,3.00679,2.936595,2.866791,2.797808,2.730072,2.664,2.6,2.538466,2.479777,2.424296,2.372364,2.324301,2.280405,2.240945,2.206165,2.176279,2.151472,2.131896,2.117672,2.108888,2.105599,2.107823,2.115548,2.128726,2.147276,2.171082,2.2,2.23385,2.272423,2.315482,2.362762,2.41397,2.468791,2.526887,2.587901,2.651454,2.717157,2.784604,2.853379,2.923057,2.99321,3.063405,3.133209,3.202192,3.269928,3.336,3.4],"y":[1.5,1.531384,1.562574,1.593378,1.623607,1.653073,1.681596,1.708999,1.735114,1.759779,1.782843,1.804162,1.823607,1.841056,1.856403,1.869552,1.880423,1.888948,1.895075,1.898767,1.9,1.898767,1.895075,1.888948,1.880423,1.869552,1.856403,1.841056,1.823607,1.804162,1.782843,1.759779,1.735114,1.708999,1.681596,1.653073,1.623607,1.593378,1.562574,1.531384,1.5,1.468616,1.437426,1.406622,1.376393,1.346927,1.318404,1.291001,1.264886,1.240221,1.217157,1.195838,1.176393,1.158944,1.143597,1.130448,1.119577,1.111052,1.104925,1.101233,1.1,1.101233,1.104925,1.111052,1.119577,1.130448,1.143597,1.158944,1.176393,1.195838,1.217157,1.240221,1.264886,1.291001,1.318404,1.346927,1.376393,1.406622,1.437426,1.468616,1.5],"type":"scatter","mode":"lines","line":{"color":"#f47230","width":3},"name":"t = 2"},{"x":[4.9,4.992918,5.082797,5.169082,5.251243,5.328772,5.401191,5.468054,5.528949,5.5835,5.631371,5.672266,5.705934,5.732168,5.750804,5.761729,5.764875,5.760222,5.7478,5.727684,5.7,5.664917,5.622652,5.573466,5.517661,5.455582,5.387612,5.314169,5.235706,5.152708,5.065685,4.975175,4.881736,4.785942,4.688386,4.589668,4.490398,4.391186,4.292646,4.195384,4.1,4.007082,3.917203,3.830918,3.748757,3.671228,3.598809,3.531946,3.471051,3.4165,3.368629,3.327734,3.294066,3.267832,3.249196,3.238271,3.235125,3.239778,3.2522,3.272316,3.3,3.335083,3.377348,3.426534,3.482339,3.544418,3.612388,3.685831,3.764294,3.847292,3.934315,4.024825,4.118264,4.214058,4.311614,4.410332,4.509602,4.608814,4.707354,4.804616,4.9],"y":[1.5,1.531384,1.562574,1.593378,1.623607,1.653073,1.681596,1.708999,1.735114,1.759779,1.782843,1.804162,1.823607,1.841056,1.856403,1.869552,1.880423,1.888948,1.895075,1.898767,1.9,1.898767,1.895075,1.888948,1.880423,1.869552,1.856403,1.841056,1.823607,1.804162,1.782843,1.759779,1.735114,1.708999,1.681596,1.653073,1.623607,1.593378,1.562574,1.531384,1.5,1.468616,1.437426,1.406622,1.376393,1.346927,1.318404,1.291001,1.264886,1.240221,1.217157,1.195838,1.176393,1.158944,1.143597,1.130448,1.119577,1.111052,1.104925,1.101233,1.1,1.101233,1.104925,1.111052,1.119577,1.130448,1.143597,1.158944,1.176393,1.195838,1.217157,1.240221,1.264886,1.291001,1.318404,1.346927,1.376393,1.406622,1.437426,1.468616,1.5],"type":"scatter","mode":"lines","line":{"color":"#666666","width":3},"name":"t = 3"}],"layout":{"title":{"text":"Free particle: the area stays the same"},"width":700,"height":700,"plot_bgcolor":"white","paper_bgcolor":"white","xaxis":{"range":[-1.0,6.5],"title":{"text":"q"},"gridcolor":"#ddd","linecolor":"#ddd","linewidth":1,"zerolinecolor":"black","zerolinewidth":1},"yaxis":{"scaleanchor":"x","scaleratio":1.0,"range":[0.0,2.5],"title":{"text":"p"},"gridcolor":"#ddd","linecolor":"#ddd","linewidth":1,"zerolinecolor":"black","zerolinewidth":1}}}</script>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=94119572">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nf">ax_draw2d</span><span class="p">(</span>
+<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">blob</span><span class="p">(</span><span class="nv">M_fric</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="nv">shades</span><span class="p">[</span><span class="nv">k</span><span class="o">+</span><span class="mi">1</span><span class="p">]),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span>
+<span class="w">  </span><span class="nf">points</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">]],</span><span class="w"> </span><span class="nv">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"#666666"</span><span class="p">,</span><span class="w"> </span><span class="nv">marker_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="nv">showlegend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">false</span><span class="p">),</span>
+<span class="w">  </span><span class="nv">aspect_ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">true</span><span class="p">,</span><span class="w"> </span><span class="nv">xrange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">yrange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">1.6</span><span class="p">,</span><span class="w"> </span><span class="mf">2.1</span><span class="p">],</span><span class="w"> </span><span class="nv">xlabel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"q"</span><span class="p">,</span><span class="w"> </span><span class="nv">ylabel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"p"</span><span class="p">,</span>
+<span class="w">  </span><span class="nv">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Oscillator with friction: the area shrinks"</span><span class="p">)$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-OutputArea-output" data-mime-type="application/x-maxima-plotly" tabindex="0">
+<div class="maxima-plotly" style="min-height: 700px">
+<script class="maxima-plotly-figure" type="application/json">{"data":[{"x":[0.4,0.3987669,0.3950753,0.388948,0.3804226,0.3695518,0.3564026,0.3410561,0.3236068,0.3041624,0.2828427,0.2597792,0.2351141,0.2089994,0.1815962,0.1530734,0.1236068,0.09337815,0.06257379,0.03138364,0.0,-0.03138364,-0.06257379,-0.09337815,-0.1236068,-0.1530734,-0.1815962,-0.2089994,-0.2351141,-0.2597792,-0.2828427,-0.3041624,-0.3236068,-0.3410561,-0.3564026,-0.3695518,-0.3804226,-0.388948,-0.3950753,-0.3987669,-0.4,-0.3987669,-0.3950753,-0.388948,-0.3804226,-0.3695518,-0.3564026,-0.3410561,-0.3236068,-0.3041624,-0.2828427,-0.2597792,-0.2351141,-0.2089994,-0.1815962,-0.1530734,-0.1236068,-0.09337815,-0.06257379,-0.03138364,0.0,0.03138364,0.06257379,0.09337815,0.1236068,0.1530734,0.1815962,0.2089994,0.2351141,0.2597792,0.2828427,0.3041624,0.3236068,0.3410561,0.3564026,0.3695518,0.3804226,0.388948,0.3950753,0.3987669,0.4],"y":[1.5,1.531384,1.562574,1.593378,1.623607,1.653073,1.681596,1.708999,1.735114,1.759779,1.782843,1.804162,1.823607,1.841056,1.856403,1.869552,1.880423,1.888948,1.895075,1.898767,1.9,1.898767,1.895075,1.888948,1.880423,1.869552,1.856403,1.841056,1.823607,1.804162,1.782843,1.759779,1.735114,1.708999,1.681596,1.653073,1.623607,1.593378,1.562574,1.531384,1.5,1.468616,1.437426,1.406622,1.376393,1.346927,1.318404,1.291001,1.264886,1.240221,1.217157,1.195838,1.176393,1.158944,1.143597,1.130448,1.119577,1.111052,1.104925,1.101233,1.1,1.101233,1.104925,1.111052,1.119577,1.130448,1.143597,1.158944,1.176393,1.195838,1.217157,1.240221,1.264886,1.291001,1.318404,1.346927,1.376393,1.406622,1.437426,1.468616,1.5],"type":"scatter","mode":"lines","line":{"color":"#257de0","width":3},"name":"t = 0"},{"x":[0.9564255,0.9782581,1.000424,1.022787,1.045208,1.06755,1.089674,1.111446,1.132729,1.153393,1.173311,1.192359,1.210421,1.227385,1.243146,1.257607,1.270679,1.282282,1.292344,1.300802,1.307606,1.312712,1.316089,1.317717,1.317585,1.315694,1.312057,1.306694,1.299641,1.290939,1.280642,1.268815,1.255529,1.240867,1.22492,1.207785,1.189568,1.170382,1.150345,1.12958,1.108215,1.086382,1.064216,1.041854,1.019432,0.9970906,0.9749659,0.9531949,0.9319116,0.9112474,0.8913297,0.8722812,0.8542194,0.8372557,0.8214946,0.8070333,0.793961,0.7823582,0.7722966,0.7638381,0.7570348,0.7519288,0.7485515,0.7469237,0.7470555,0.748946,0.7525837,0.757946,0.7649999,0.7737019,0.7839984,0.7958259,0.8091114,0.8237731,0.8397206,0.8568555,0.8750722,0.8942584,0.9142958,0.9350608,0.9564255],"y":[-0.8695866,-0.8811722,-0.8909891,-0.8989769,-0.9050863,-0.9092795,-0.9115308,-0.9118263,-0.9101641,-0.9065546,-0.9010199,-0.8935941,-0.8843231,-0.8732641,-0.8604851,-0.8460651,-0.8300928,-0.8126668,-0.7938945,-0.7738916,-0.7527815,-0.7306943,-0.7077662,-0.6841386,-0.6599571,-0.6353707,-0.6105312,-0.5855916,-0.5607058,-0.536027,-0.5117075,-0.4878973,-0.464743,-0.4423875,-0.4209687,-0.4006184,-0.3814623,-0.3636184,-0.3471968,-0.3322986,-0.3190158,-0.3074302,-0.2976132,-0.2896255,-0.2835161,-0.2793229,-0.2770715,-0.2767761,-0.2784382,-0.2820478,-0.2875825,-0.2950082,-0.3042792,-0.3153383,-0.3281172,-0.3425373,-0.3585096,-0.3759356,-0.3947079,-0.4147108,-0.4358209,-0.4579081,-0.4808361,-0.5044638,-0.5286453,-0.5532316,-0.5780711,-0.6030107,-0.6278966,-0.6525754,-0.6768948,-0.7007051,-0.7238593,-0.7462148,-0.7676337,-0.7879839,-0.80714,-0.8249839,-0.8414056,-0.8563037,-0.8695866],"type":"scatter","mode":"lines","line":{"color":"#84b9f3","width":3},"name":"t = 2"},{"x":[-0.7799303,-0.7920461,-0.8030079,-0.8127482,-0.8212069,-0.8283318,-0.8340791,-0.8384132,-0.8413075,-0.8427441,-0.8427142,-0.8412179,-0.8382644,-0.8338721,-0.8280679,-0.8208877,-0.8123756,-0.8025843,-0.791574,-0.7794126,-0.7661752,-0.7519433,-0.7368047,-0.7208527,-0.7041856,-0.6869063,-0.6691212,-0.65094,-0.6324748,-0.6138395,-0.5951489,-0.5765182,-0.5580624,-0.5398952,-0.5221286,-0.5048722,-0.4882323,-0.4723116,-0.4572082,-0.4430151,-0.4298201,-0.4177042,-0.4067424,-0.3970021,-0.3885434,-0.3814185,-0.3756712,-0.3713371,-0.3684428,-0.3670062,-0.3670362,-0.3685324,-0.3714859,-0.3758782,-0.3816824,-0.3888627,-0.3973747,-0.407166,-0.4181763,-0.4303377,-0.4435751,-0.457807,-0.4729456,-0.4888977,-0.5055647,-0.522844,-0.5406291,-0.5588103,-0.5772755,-0.5959108,-0.6146015,-0.6332321,-0.6516879,-0.6698551,-0.6876217,-0.7048781,-0.721518,-0.7374387,-0.7525422,-0.7667352,-0.7799303],"y":[-0.313694,-0.3241293,-0.3354947,-0.3477202,-0.3607303,-0.3744449,-0.3887794,-0.4036455,-0.4189515,-0.434603,-0.4505035,-0.466555,-0.4826585,-0.4987148,-0.5146248,-0.5302905,-0.5456153,-0.5605047,-0.5748668,-0.5886133,-0.6016592,-0.6139242,-0.6253326,-0.6358142,-0.6453042,-0.6537442,-0.6610822,-0.6672729,-0.6722781,-0.676067,-0.6786162,-0.67991,-0.6799404,-0.6787073,-0.6762182,-0.6724885,-0.6675412,-0.6614068,-0.654123,-0.6457349,-0.6362941,-0.6258589,-0.6144935,-0.602268,-0.5892579,-0.5755433,-0.5612087,-0.5463427,-0.5310367,-0.5153852,-0.4994847,-0.4834332,-0.4673297,-0.4512734,-0.4353634,-0.4196977,-0.4043729,-0.3894835,-0.3751213,-0.3613749,-0.348329,-0.336064,-0.3246556,-0.314174,-0.304684,-0.2962439,-0.288906,-0.2827153,-0.2777101,-0.2739212,-0.271372,-0.2700782,-0.2700477,-0.2712809,-0.2737699,-0.2774996,-0.282447,-0.2885814,-0.2958651,-0.3042532,-0.313694],"type":"scatter","mode":"lines","line":{"color":"#f47230","width":3},"name":"t = 4"},{"x":[-0.06790704,-0.07278991,-0.07853186,-0.08509749,-0.09244632,-0.100533,-0.1093078,-0.1187165,-0.1287011,-0.1392001,-0.1501487,-0.1614795,-0.1731225,-0.1850061,-0.1970568,-0.2092005,-0.2213623,-0.2334671,-0.2454404,-0.2572084,-0.2686984,-0.2798396,-0.2905634,-0.3008036,-0.3104972,-0.3195842,-0.3280088,-0.3357189,-0.3426671,-0.3488105,-0.3541112,-0.3585365,-0.3620592,-0.3646576,-0.3663155,-0.3670229,-0.3667752,-0.3655742,-0.3634271,-0.3603472,-0.3563535,-0.3514707,-0.3457287,-0.3391631,-0.3318143,-0.3237275,-0.3149528,-0.3055441,-0.2955595,-0.2850605,-0.2741119,-0.2627811,-0.2511381,-0.2392545,-0.2272037,-0.21506,-0.2028983,-0.1907934,-0.1788201,-0.1670522,-0.1555622,-0.144421,-0.1336972,-0.1234569,-0.1137634,-0.1046764,-0.09625178,-0.08854163,-0.08159345,-0.07545008,-0.07014938,-0.06572404,-0.06220135,-0.05960301,-0.05794506,-0.05723771,-0.05748533,-0.05868638,-0.06083347,-0.06391335,-0.06790704],"y":[0.6610443,0.6735171,0.6855641,0.6971113,0.7080873,0.7184245,0.7280592,0.7369319,0.7449881,0.7521779,0.7584571,0.7637869,0.7681346,0.7714732,0.7737822,0.7750475,0.7752611,0.7744217,0.7725346,0.7696113,0.7656699,0.7607348,0.7548362,0.7480106,0.7403001,0.7317521,0.7224195,0.7123597,0.7016348,0.6903109,0.6784577,0.6661485,0.653459,0.6404675,0.6272541,0.6139003,0.6004884,0.5871011,0.5738209,0.5607297,0.5479082,0.5354355,0.5233884,0.5118413,0.5008652,0.490528,0.4808933,0.4720206,0.4639645,0.4567746,0.4504955,0.4451656,0.440818,0.4374793,0.4351703,0.4339051,0.4336915,0.4345308,0.436418,0.4393412,0.4432826,0.4482178,0.4541164,0.4609419,0.4686525,0.4772004,0.486533,0.4965928,0.5073177,0.5186417,0.5304948,0.5428041,0.5554935,0.568485,0.5816984,0.5950522,0.6084641,0.6218514,0.6351317,0.6482229,0.6610443],"type":"scatter","mode":"lines","line":{"color":"#666666","width":3},"name":"t = 6"},{"x":[0.0],"y":[0.0],"type":"scatter","mode":"markers","marker":{"color":"#666666","size":7},"showlegend":false,"name":"points"}],"layout":{"title":{"text":"Oscillator with friction: the area shrinks"},"width":700,"height":700,"plot_bgcolor":"white","paper_bgcolor":"white","xaxis":{"range":[-2.0,2.0],"title":{"text":"q"},"gridcolor":"#ddd","linecolor":"#ddd","linewidth":1,"zerolinecolor":"black","zerolinewidth":1},"yaxis":{"scaleanchor":"x","scaleratio":1.0,"range":[-1.6,2.1],"title":{"text":"p"},"gridcolor":"#ddd","linecolor":"#ddd","linewidth":1,"zerolinecolor":"black","zerolinewidth":1}}}</script>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8f270220">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="5.-The-Poisson-bracket">5. The Poisson bracket<a class="anchor-link" href="#5.-The-Poisson-bracket">¶</a></h2><p>Let $f(q,p)$ be any quantity, such as a component of the momentum. We ask how it changes during the motion. By the chain rule its rate of change is $df(X_H)$, and since $df = \iota_{X_f}\omega$ this is $\omega(X_f,X_H)$.</p>
+<blockquote>
+<p><strong>Definition.</strong> The <strong>Poisson bracket</strong> of two functions is $\{f,g\} = \omega(X_f,X_g)$.</p>
+</blockquote>
+<p>In canonical coordinates $X_f = (\partial f/\partial p, -\partial f/\partial q)$, and the formula for $\omega$ gives</p>
+<p>$$\{f,g\} = \sum_i\Bigl(\frac{\partial f}{\partial q^i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q^i}\Bigr) .$$</p>
+<p>For example $\{q^i,p_j\}$ is 1 if $i = j$ and 0 otherwise, while $\{q^i,q^j\} = \{p_i,p_j\} = 0$. Some books, including Landau and Lifshitz, define the bracket with the opposite sign.</p>
+<p>We have just shown that for motion with Hamiltonian $H$</p>
+<p>$$\dot f = \{f,H\} . \qquad (2)$$</p>
+<p>With $f = q^i$ and $f = p_i$ this gives Hamilton's equations again.</p>
+<blockquote>
+<p><strong>Proposition.</strong> The bracket is linear in each entry and antisymmetric, and satisfies
+$$\{f,gh\} = \{f,g\}\,h + g\,\{f,h\} , \qquad \{f,\{g,h\}\} + \{g,\{h,f\}\} + \{h,\{f,g\}\} = 0 .$$</p>
+</blockquote>
+<p><strong>Proof.</strong> The first statements follow from the formula, and the product rule for derivatives gives the first identity. To prove the second, which is the Jacobi identity, let $\varphi_t$ be the flow of $X_h$. The flow preserves $\omega$, and the bracket is defined by $\omega$, so</p>
+<p>$$\{f\circ\varphi_t,\; g\circ\varphi_t\} = \{f,g\}\circ\varphi_t .$$</p>
+<p>Differentiate at $t = 0$, using (2) with $h$ in place of $H$:</p>
+<p>$$\{\{f,h\},g\} + \{f,\{g,h\}\} = \{\{f,g\},h\} .$$</p>
+<p>By antisymmetry the first term is $\{g,\{h,f\}\}$ and the right side is $-\{h,\{f,g\}\}$. $\blacksquare$</p>
+<p>So the functions on phase space form a Lie algebra in the sense of 5.01, but one of infinite dimension.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=87730651">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nf">pb</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">g</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">q</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span><span class="o">*</span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span><span class="o">*</span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">q</span><span class="p">[</span><span class="nv">i</span><span class="p">]),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">))$</span>
+
+<span class="nf">print</span><span class="p">(</span><span class="s">"{q_i, p_j} = "</span><span class="p">,</span><span class="w"> </span><span class="nf">genmatrix</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">q</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="nv">j</span><span class="p">])),</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span>
+<span class="w">      </span><span class="s">"   {q_i, q_j} = "</span><span class="p">,</span><span class="w"> </span><span class="nf">genmatrix</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">q</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">q</span><span class="p">[</span><span class="nv">j</span><span class="p">])),</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span>
+<span class="w">      </span><span class="s">"   {p_i, p_j} = "</span><span class="p">,</span><span class="w"> </span><span class="nf">genmatrix</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">p</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="nv">j</span><span class="p">])),</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">))$</span>
+
+<span class="nf">depends</span><span class="p">([</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">z</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"omega(X_f, X_g) - {f, g} = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">X_of</span><span class="p">(</span><span class="nv">f</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">Om</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">X_of</span><span class="p">(</span><span class="nv">g</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">g</span><span class="p">)))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"product rule: "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">pb</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">g</span><span class="o">*</span><span class="nv">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">g</span><span class="o">*</span><span class="nf">pb</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">k</span><span class="o">*</span><span class="nf">pb</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">g</span><span class="p">)))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"Jacobi:       "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">pb</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="nv">f</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">g</span><span class="p">))))$</span>
+<span class="nf">remove</span><span class="p">([</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">dependency</span><span class="p">)$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>{q_i, p_j} =  matrix([1,0,0],[0,1,0],[0,0,1])    {q_i, q_j} =
+             matrix([0,0,0],[0,0,0],[0,0,0])    {p_i, p_j} =
+             matrix([0,0,0],[0,0,0],[0,0,0])
+omega(X_f, X_g) - {f, g} =  0
+product rule:  0
+Jacobi:        0</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c8f66664">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="6.-Symmetry-and-conservation">6. Symmetry and conservation<a class="anchor-link" href="#6.-Symmetry-and-conservation">¶</a></h2><p>By (2) the quantity $f$ is conserved, that is, constant during every motion, if and only if $\{f,H\} = 0$. The bracket is antisymmetric, so this is the same as $\{H,f\} = 0$. But by (2), with the roles exchanged, $\{H,f\}$ is the rate of change of $H$ along the flow of $X_f$. This proves the following theorem.</p>
+<blockquote>
+<p><strong>Theorem (Noether, in Hamiltonian form).</strong> A function $f$ is conserved by the motion with Hamiltonian $H$ if and only if $H$ does not change along the flow of $X_f$.</p>
+</blockquote>
+<p><strong>Example: angular momentum.</strong> For a body in space let $L = q\times p$, so that $L_3 = q^1p_2 - q^2p_1$. The Hamiltonian vector field of $L_3$ is given by</p>
+<p>$$\dot q^1 = -q^2, \quad \dot q^2 = q^1, \quad \dot q^3 = 0, \qquad \dot p_1 = -p_2, \quad \dot p_2 = p_1, \quad \dot p_3 = 0 .$$</p>
+<p>Its flow rotates $q$ and $p$ about the third axis. If $H = \tfrac12|p|^2 + V(|q|)$, a rotation does not change $H$, and so $L_3$ is conserved, and by the same argument so are $L_1$ and $L_2$.</p>
+<p>In 6.02 we used the corresponding fact for geodesics. A Killing field generates a flow that preserves the metric, and it gives a quantity that is constant along every geodesic.</p>
+<p><strong>The brackets of the components.</strong> Computing with the formula, we find</p>
+<p>$$\{L_i,L_j\} = \varepsilon_{ijk}L_k ,$$</p>
+<p>with a sum over $k$. These are the relations of $\mathfrak{so}(3)$ in 5.01, where the $L_i$ were matrices. The Jacobi identity shows that the bracket of two conserved quantities is conserved. So if $L_1$ and $L_2$ are conserved, then $L_3 = \{L_1,L_2\}$ is conserved too.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1357e05b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nf">cross</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">[</span><span class="nv">a</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">a</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">a</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="nv">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">a</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">1</span><span class="p">]]$</span>
+<span class="nv">L</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">cross</span><span class="p">(</span><span class="nv">q</span><span class="p">,</span><span class="w"> </span><span class="nv">p</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"X_L3 = "</span><span class="p">,</span><span class="w"> </span><span class="nf">X_of</span><span class="p">(</span><span class="nv">L</span><span class="p">[</span><span class="mi">3</span><span class="p">]))$</span>
+
+<span class="nf">eps</span><span class="p">(</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">(</span><span class="nv">j</span><span class="o">-</span><span class="nv">i</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="nv">k</span><span class="o">-</span><span class="nv">i</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="nv">k</span><span class="o">-</span><span class="nv">j</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">$</span>
+<span class="cm">/* {A_i, B_j} - c * eps_ijk C_k for all i, j: a matrix that should be zero */</span>
+<span class="nf">defect</span><span class="p">(</span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="nv">B</span><span class="p">,</span><span class="w"> </span><span class="nv">c</span><span class="p">,</span><span class="w"> </span><span class="nv">C</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">genmatrix</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">],</span>
+<span class="w">  </span><span class="nf">radcan</span><span class="p">(</span><span class="nf">pb</span><span class="p">(</span><span class="nv">A</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">B</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">c</span><span class="o">*</span><span class="nf">sum</span><span class="p">(</span><span class="nf">eps</span><span class="p">(</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="nv">m</span><span class="p">)</span><span class="o">*</span><span class="nv">C</span><span class="p">[</span><span class="nv">m</span><span class="p">],</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">))),</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"{L_i, L_j} - eps_ijk L_k = "</span><span class="p">,</span><span class="w"> </span><span class="nf">defect</span><span class="p">(</span><span class="nv">L</span><span class="p">,</span><span class="w"> </span><span class="nv">L</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">L</span><span class="p">))$</span>
+
+<span class="cm">/* A general potential V(|q|), with derivative dV */</span>
+<span class="nf">gradef</span><span class="p">(</span><span class="nf">V</span><span class="p">(</span><span class="nv">s</span><span class="p">),</span><span class="w"> </span><span class="nf">dV</span><span class="p">(</span><span class="nv">s</span><span class="p">))$</span>
+<span class="nv">rq</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="nv">q1</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">q2</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">q3</span><span class="o">^</span><span class="mi">2</span><span class="p">)$</span>
+<span class="nv">H_central</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nv">p1</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">p2</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">p3</span><span class="o">^</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">V</span><span class="p">(</span><span class="nv">rq</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"{L_i, H} for H = |p|^2/2 + V(|q|) : "</span><span class="p">,</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">radcan</span><span class="p">(</span><span class="nf">pb</span><span class="p">(</span><span class="nv">L</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">H_central</span><span class="p">)),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>X_L3 =  [-q2,q1,0,-p2,p1,0]
+{L_i, L_j} - eps_ijk L_k =  matrix([0,0,0],[0,0,0],[0,0,0])
+{L_i, H} for H = |p|^2/2 + V(|q|) :  [0,0,0]</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4de28bc9">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="7.-The-orbits-of-the-planets">7. The orbits of the planets<a class="anchor-link" href="#7.-The-orbits-of-the-planets">¶</a></h2><p>A planet of mass 1 attracted by the Sun has the Hamiltonian $H = \tfrac12|p|^2 - k/|q|$, where $k$ is a constant. Its angular momentum is conserved, as for every potential $V(|q|)$. For this potential there is another conserved vector, the <strong>Runge-Lenz vector</strong></p>
+<p>$$A = p\times L - k\,\frac q{|q|} .$$</p>
+<p><strong>It is conserved.</strong> Write $r = |q|$. Hamilton's equations are $\dot q = p$ and $\dot p = -kq/r^3$, and $L$ is constant, so the first term has the derivative</p>
+<p>$$\dot p\times L = -\frac k{r^3}\,q\times L = \frac k{r^3}\,L\times q .$$</p>
+<p>The unit vector $q/r$ has the derivative $(q\times\dot q)\times q/r^3 = L\times q/r^3$. The two contributions cancel, and $\dot A = 0$.</p>
+<p><strong>What it tells us.</strong> We take the inner product with $q$. Since $(p\times L)\cdot q = L\cdot(q\times p) = |L|^2$, the result is $A\cdot q = |L|^2 - kr$. If $\theta$ is the angle between $q$ and $A$, this says $|A|\,r\cos\theta = |L|^2 - kr$, or</p>
+<p>$$r = \frac{|L|^2/k}{1 + e\cos\theta}, \qquad e = \frac{|A|}k .$$</p>
+<p>For $e &lt; 1$ this is an ellipse. The planet is closest to the Sun at $\theta = 0$, so $A$ points from the Sun to the perihelion. Because $A$ is constant, the ellipse keeps its direction and the orbit closes. For a circular orbit $A = 0$, and there is no perihelion to follow.</p>
+<p><strong>The brackets.</strong> The next cell finds</p>
+<p>$$\{L_i,A_j\} = \varepsilon_{ijk}A_k, \qquad \{A_i,A_j\} = -2H\,\varepsilon_{ijk}L_k .$$</p>
+<p>For an orbit that is an ellipse $H &lt; 0$. In that part of the phase space we put $\tilde A = A/\sqrt{-2H}$. Since $H$ has zero bracket with $A$ and $L$, we get $\{\tilde A_i,\tilde A_j\} = \varepsilon_{ijk}L_k$. So the six functions $L_i$ and $\tilde A_i$ satisfy the relations of $\mathfrak{so}(4)$ that we met in 6.01. Where $H &gt; 0$ the body escapes to infinity. If we put $\tilde A = A/\sqrt{2H}$ there, the sign of the last relation changes, and we have the relations of $\mathfrak{so}(1,3)$.</p>
+<p>By Noether's theorem the functions $A_i$ generate symmetries of this problem that are not rotations of space, and that other potentials $V(|q|)$ in general do not have. The cell also checks the relation $|A|^2 = k^2 + 2H|L|^2$, which shows that $e &lt; 1$ when $H &lt; 0$.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0a1a582a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nv">H_kep</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nv">p1</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">p2</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">p3</span><span class="o">^</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">k</span><span class="o">/</span><span class="nv">rq</span><span class="p">$</span>
+<span class="nv">A</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">cross</span><span class="p">(</span><span class="nv">p</span><span class="p">,</span><span class="w"> </span><span class="nv">L</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">k</span><span class="o">*</span><span class="nv">q</span><span class="o">/</span><span class="nv">rq</span><span class="p">$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"{A_i, H} = "</span><span class="p">,</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">radcan</span><span class="p">(</span><span class="nf">pb</span><span class="p">(</span><span class="nv">A</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">H_kep</span><span class="p">)),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"A.q - (|L|^2 - k |q|)     = "</span><span class="p">,</span><span class="w"> </span><span class="nf">radcan</span><span class="p">(</span><span class="nv">A</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">q</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="nv">L</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">L</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">k</span><span class="o">*</span><span class="nv">rq</span><span class="p">)))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"|A|^2 - (k^2 + 2 H |L|^2) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">radcan</span><span class="p">(</span><span class="nv">A</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">A</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="nv">k</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">H_kep</span><span class="o">*</span><span class="p">(</span><span class="nv">L</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">L</span><span class="p">))))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"{L_i, A_j} - eps_ijk A_k      = "</span><span class="p">,</span><span class="w"> </span><span class="nf">defect</span><span class="p">(</span><span class="nv">L</span><span class="p">,</span><span class="w"> </span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">A</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"{A_i, A_j} + 2 H eps_ijk L_k = "</span><span class="p">,</span><span class="w"> </span><span class="nf">defect</span><span class="p">(</span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="o">*</span><span class="nv">H_kep</span><span class="p">,</span><span class="w"> </span><span class="nv">L</span><span class="p">))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>{A_i, H} =  [0,0,0]
+A.q - (|L|^2 - k |q|)     =  0
+|A|^2 - (k^2 + 2 H |L|^2) =  0
+{L_i, A_j} - eps_ijk A_k      =  matrix([0,0,0],[0,0,0],[0,0,0])
+{A_i, A_j} + 2 H eps_ijk L_k =  matrix([0,0,0],[0,0,0],[0,0,0])</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2ddad048">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>The perihelion again.</strong> In 6.02 the relativistic equation for $\dot r^2$ had one extra term, $-2M\ell^2/r^3$, where $\ell$ is the angular momentum of the planet. It corresponds to an extra potential $V_1 = -M\ell^2/r^3$, and $k = M$ is the mass of the Sun. We can now find its effect on the direction of $A$.</p>
+<p>The extra force is $-3M\ell^2/r^4$ times the unit vector $q/r$. Only the derivative of $p$ in $A$ changes, so now</p>
+<p>$$\dot A = -\frac{3M\ell^2}{r^4}\,\frac qr\times L .$$</p>
+<p>Let the orbit lie in a plane with $A$ along the first axis at the start, so that $q/r = (\cos\theta,\sin\theta,0)$ and $L = (0,0,\ell)$. Then the second component of the rate of change is $\dot A_2 = 3M\ell^3\cos\theta/r^4$. The extra potential is small, so during one revolution we may use the ellipse for $r$, neglecting terms of second order in $V_1$. With $dt = r^2d\theta/\ell$ we get</p>
+<p>$$\Delta A_2 = \int_0^{2\pi}\frac{3M\ell^2\cos\theta}{r^2}\,d\theta = \frac{3M\cdot M^2}{\ell^2}\int_0^{2\pi}\cos\theta\,(1+e\cos\theta)^2\,d\theta = \frac{6\pi M^3e}{\ell^2} .$$</p>
+<p>The length of $A$ is $ke = Me$, so its direction turns through the angle</p>
+<p>$$\frac{\Delta A_2}{|A|} = \frac{6\pi M^2}{\ell^2} .$$</p>
+<p>For the ellipse $\ell^2/M = a(1-e^2)$, and this is $6\pi M/(a(1-e^2))$, the result of 6.02. The vector $A$ is conserved for Newton's potential only, and the advance of Mercury's perihelion measures how much it fails to be conserved.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3a9a0b1b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* Change of A_2 in one revolution, divided by |A| = M e;  1/r = (M/l^2)(1 + e cos(theta)) */</span>
+<span class="nv">rate</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">3</span><span class="o">*</span><span class="nv">M</span><span class="o">*</span><span class="nv">l</span><span class="o">^</span><span class="mi">2</span><span class="o">*</span><span class="nf">cos</span><span class="p">(</span><span class="nv">s</span><span class="p">)</span><span class="o">*</span><span class="p">((</span><span class="nv">M</span><span class="o">/</span><span class="nv">l</span><span class="o">^</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">e</span><span class="o">*</span><span class="nf">cos</span><span class="p">(</span><span class="nv">s</span><span class="p">)))</span><span class="o">^</span><span class="mi">2</span><span class="p">$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"angle per revolution = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">integrate</span><span class="p">(</span><span class="nf">expand</span><span class="p">(</span><span class="nv">rate</span><span class="p">),</span><span class="w"> </span><span class="nv">s</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="nv">M</span><span class="o">*</span><span class="nv">e</span><span class="p">)))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>angle per revolution =  (6*%pi*M^2)/l^2</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a39891b4">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><ul>
+<li>Hamilton's equations define a vector field $X_H$ on the phase space, determined by $\iota_{X_H}\omega = dH$, where $\omega = \sum dq^i\wedge dp_i$.</li>
+<li>A symplectic form is a closed, non-degenerate 2-form, and it exists only in even dimensions. By Darboux's theorem all symplectic forms of the same dimension look alike near a point. We proved this in dimension 2 and quoted the general case.</li>
+<li>We proved that the flow of a Hamiltonian vector field preserves $\omega$ and the volume of phase space. The flow may preserve a metric, as for the oscillator, but it need not, as the free particle shows. With friction areas shrink, so that motion is not Hamiltonian for $dq\wedge dp$.</li>
+<li>The Poisson bracket $\{f,g\} = \omega(X_f,X_g)$ makes the functions into a Lie algebra, and $\dot f = \{f,H\}$.</li>
+<li>A function $f$ is conserved if and only if its flow leaves $H$ unchanged. The components of angular momentum satisfy the relations of $\mathfrak{so}(3)$.</li>
+<li>For the potential $-k/r$ the Runge-Lenz vector is conserved, and therefore the orbits close. The extra term of general relativity turns this vector, and we recovered the advance of the perihelion to first order.</li>
 </ul>
-<hr/>
-<p><em>Marked ★ = consulted directly while writing; the rest are standard references given from knowledge, not consulted here. Every code cell was executed. Two Maxima notes: <code>gradef(Vgen(x), Vp(x))</code> is required before the generic central-potential brackets, or the chain rule is not applied and the brackets print as non-zero expressions that merely happen to cancel; and curvature comparisons are computed from an explicit $f$ rather than by substituting into a <code>depends</code>-based noun derivative, which does not evaluate.</em></p>
+<p>In <strong>6.04</strong> we study manifolds that have a metric and a symplectic form together with a third structure, multiplication by $i$ in each tangent space.</p>
+<p><strong>Further directions.</strong> Volume is not the only thing that a symplectic map preserves in dimension 4 or more. Gromov proved in 1985 that a ball of radius $R$ in $\mathbb R^{2n}$ cannot be mapped into the cylinder $(q^1)^2 + (p_1)^2 &lt; \rho^2$ by a map that preserves $\omega$, unless $R \le \rho$. A map that preserves only volume can do this for every $\rho$. This result is called the <em>non-squeezing theorem</em>, and McDuff and Salamon treat the subject that grew from it.</p>
+<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><p>A star (★) marks a book consulted while writing this notebook.</p>
+<ul>
+<li>★ Lee, T., Leok, M. and McClamroch, N.H. (2018) <em>Global Formulations of Lagrangian and Hamiltonian Dynamics on Manifolds</em>. Cham: Springer. Hamilton's equations for systems whose positions form a manifold, with many worked examples.</li>
+<li>Arnold, V.I. (1989) <em>Mathematical Methods of Classical Mechanics</em>. 2nd edn. Graduate Texts in Mathematics 60. New York: Springer. Chapters 8 and 9 cover symplectic manifolds, Darboux's theorem and canonical coordinates.</li>
+<li>McDuff, D. and Salamon, D. (2017) <em>Introduction to Symplectic Topology</em>. 3rd edn. Oxford: Oxford University Press. The global theory, including the non-squeezing theorem.</li>
+<li>★ Landau, L.D. and Lifshitz, E.M. (1976) <em>Mechanics</em>. 3rd edn. Course of Theoretical Physics vol. 1. Oxford: Pergamon. Sections 40 to 46 cover Hamilton's equations, Poisson brackets, canonical transformations and Liouville's theorem, without differential forms.</li>
+<li>Marsden, J.E. and Ratiu, T.S. (1999) <em>Introduction to Mechanics and Symmetry</em>. 2nd edn. New York: Springer. The relation between symmetry and conservation in general.</li>
+</ul>
 </div>
 </div>
 </div>
 </div>
 </main>
 </body>
+<script charset="utf-8" src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@3.5.0/plotly.min.js"></script>
+<script>
+/* Draw the Plotly charts that PlotlyToHtmlPreprocessor embedded as JSON.
+   Charts are drawn as they approach the viewport, so a page with many
+   plots stays responsive while it loads. */
+(function() {
+    var config = {
+        responsive: true,
+        displaylogo: false,
+        scrollZoom: false,
+        modeBarButtonsToRemove: ["sendDataToCloud", "lasso2d", "select2d"]
+    };
+
+    function hasScaleAnchor(layout) {
+        return Object.keys(layout).some(function(key) {
+            return /^[xy]axis\d*$/.test(key) && layout[key] && layout[key].scaleanchor;
+        });
+    }
+
+    function draw(el) {
+        if (el.getAttribute("data-drawn")) return;
+        el.setAttribute("data-drawn", "1");
+        if (typeof Plotly === "undefined") return;  // keep any static fallback
+        var fig = JSON.parse(el.querySelector("script.maxima-plotly-figure").textContent);
+        var layout = fig.layout || {};
+        // Honour the figure's width as a maximum but shrink to fit narrow
+        // screens.  Equal-scale plots (an axis with scaleanchor) also
+        // shrink their height, or plotly.js squeezes them into a tall
+        // strip; other plots keep their authored height.
+        if (layout.width) {
+            el.style.maxWidth = layout.width + "px";
+            var scale = Math.min(1, el.clientWidth / layout.width);
+            if (layout.height && scale > 0 && hasScaleAnchor(layout)) {
+                layout.height = Math.round(layout.height * scale);
+                el.style.minHeight = layout.height + "px";
+            }
+            delete layout.width;
+        }
+        layout.autosize = true;
+        var target = document.createElement("div");
+        el.appendChild(target);
+        Plotly.newPlot(target, fig.data || [], layout, config).then(function() {
+            var fallback = el.querySelector(".maxima-plotly-fallback");
+            if (fallback) fallback.parentNode.removeChild(fallback);
+            // Animated figures (ax-plots animate) carry frames that the
+            // slider and play button refer to by name.
+            if (fig.frames && fig.frames.length) {
+                return Plotly.addFrames(target, fig.frames);
+            }
+        }).catch(function(err) {
+            console.error("maxima-nbconvert: Plotly chart failed to draw", err);
+        });
+    }
+
+    function start() {
+        var charts = Array.prototype.slice.call(document.querySelectorAll(".maxima-plotly"));
+        window.addEventListener("beforeprint", function() { charts.forEach(draw); });
+        if (!("IntersectionObserver" in window)) {
+            charts.forEach(draw);
+            return;
+        }
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    observer.unobserve(entry.target);
+                    draw(entry.target);
+                }
+            });
+        }, {rootMargin: "400px 0px"});
+        charts.forEach(function(el) { observer.observe(el); });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+})();
+</script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
     document.querySelectorAll('script[type="math/tex"]').forEach(function(el) {
