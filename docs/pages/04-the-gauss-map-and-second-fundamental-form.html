@@ -7773,7 +7773,7 @@ a.anchor-link {
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d9d9d8ea">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8b0aaa00">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7801,7 +7801,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b746e053">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6a382685">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7825,12 +7825,12 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cf321ef2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dbffcdc8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"numerics"</span><span class="p">)$</span>
@@ -7878,8 +7878,8 @@ a.anchor-link {
 <span class="w">    </span><span class="nf">print</span><span class="p">(</span><span class="s">"     K = "</span><span class="p">,</span><span class="w"> </span><span class="nf">Kgauss</span><span class="p">(</span><span class="nv">su</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="nv">u</span><span class="p">,</span><span class="nv">v</span><span class="p">),</span><span class="w"> </span><span class="s">"     H = "</span><span class="p">,</span><span class="w"> </span><span class="nf">Hmean</span><span class="p">(</span><span class="nv">su</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="nv">u</span><span class="p">,</span><span class="nv">v</span><span class="p">)),</span>
 <span class="w">    </span><span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
 
-<span class="nf">print</span><span class="p">(</span><span class="s">"The normal from σ_u × σ_v happens to point INWARD for these"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"parametrisations, which is why κ₁, κ₂ and H come out negative."</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"The normal from σ_u × σ_v points OUTWARD for the cylinder and the"</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"sphere, which is why their H and non-zero κ come out negative."</span><span class="p">)$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"Flipping n negates II, hence S, hence H — but NOT K = det S,"</span><span class="p">)$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"since a 2×2 determinant is unchanged by negating the matrix."</span><span class="p">)$</span>
 </pre></div>
@@ -7915,20 +7915,20 @@ sphere   :
      S  =  matrix([-(1/R),0],[0,-(1/R)])
      principal curvatures  [-(1/R)]
      K =  1/R^2      H =  -(1/R)
-The normal from σ_u × σ_v happens to point INWARD for these
-parametrisations, which is why κ₁, κ₂ and H come out negative.
+The normal from σ_u × σ_v points OUTWARD for the cylinder and the
+sphere, which is why their H and non-zero κ come out negative.
 Flipping n negates II, hence S, hence H — but NOT K = det S,
 since a 2×2 determinant is unchanged by negating the matrix.</pre>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9700bceb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b17b1e72">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* Confirm the orientation claim: is σ_u × σ_v outward or inward? */</span>
@@ -7984,12 +7984,12 @@ turns out to be intrinsic (3.06) and appears in Gauss–Bonnet (3.08).</pre>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=16045ade">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1e3fe141">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Normal curvature in a given tangent direction, and Euler's formula --- */</span>
@@ -8055,7 +8055,7 @@ hitting zero at θ = π/4 — the asymptotic directions.</pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=46a48c4a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=592188cf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8065,12 +8065,12 @@ hitting zero at θ = π/4 — the asymptotic directions.</pre>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5b4a85e8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a5bd6b82">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* A normal section of the saddle: cut it with a plane that contains n */</span>
@@ -8117,12 +8117,12 @@ Euler's formula with κ = 2, −2     =  2*cos(2*th)</pre>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b56e75ca">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=823a7290">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- The torus: curvature of both signs on one surface --- */</span>
@@ -8206,7 +8206,7 @@ K · dA        =  (cos(u)*sqrt(b^2*cos(u)^2+2*a*b*cos(u)+a^2))/(b*cos(u)+a)
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=861813ee">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=33a95c4b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8217,12 +8217,12 @@ K · dA        =  (cos(u)*sqrt(b^2*cos(u)^2+2*a*b*cos(u)+a^2))/(b*cos(u)+a)
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=da5b8c42">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a90d6f74">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* The torus with a = 2, b = 1, and its OUTWARD unit normal */</span>
@@ -8288,12 +8288,12 @@ sense in which a loop is traversed.
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fd9c9cae">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8f4c203e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* Normal curvature as the tangent direction sweeps around, for three surfaces */</span>
@@ -8354,7 +8354,7 @@ torus at u = π/3   : principal curvatures  [0.14285714285714285,1.0]</pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=96338ed7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9443dd4f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

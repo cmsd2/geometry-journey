@@ -7767,17 +7767,19 @@ a.anchor-link {
   .jp-Notebook { max-width: 900px !important; margin: 0 auto !important; padding: 0 1.5rem !important; }
   .jp-Cell { margin-bottom: 1rem !important; }
   .jp-Cell-outputWrapper { margin-left: 10px !important; margin-top: 1em !important; }
+  .maxima-plotly { width: 100%; }
+  .maxima-plotly-fallback { display: block; max-width: 100%; height: auto; }
 </style>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1f40b9c1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=780f32f6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="2.04-%E2%80%94-Conics-Projectively">2.04 — Conics Projectively<a class="anchor-link" href="#2.04-%E2%80%94-Conics-Projectively">¶</a></h1><p>In 1.06 the conics came in three kinds — ellipse, parabola, hyperbola — separated by the sign of $\det A$. That classification was up to the <em>Euclidean</em> group, and even up to the affine group the three remain distinct.</p>
+<h1 id="2.04-%E2%80%94-Conics-Projectively">2.04 — Conics Projectively<a class="anchor-link" href="#2.04-%E2%80%94-Conics-Projectively">¶</a></h1><p>In 1.06 the conics came in three kinds — ellipse, parabola, hyperbola — separated by the sign of $\det A$. No Euclidean motion turns one kind into another, and no affine map does either.</p>
 <p>Projectively they collapse:</p>
 <blockquote>
 <p><strong>There is exactly one non-degenerate conic.</strong> Any two are related by a projectivity.</p>
@@ -7811,7 +7813,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d3195951">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2244a163">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7859,7 +7861,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b6a12d9e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0d96a9ec">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7949,7 +7951,7 @@ Q(circle, (1,0,1)) =  0    on the conic?  true</pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7d6bb410">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=03b7db80">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7960,12 +7962,12 @@ Q(circle, (1,0,1)) =  0    on the conic?  true</pre>
 <p>$$[x : y : z] \longmapsto [z : y : x].$$</p>
 <p>This turns $\mathrm{diag}(1,1,-1)$ into $\mathrm{diag}(-1,1,1)$, and since $S$ and $-S$ define the same conic, that is $\mathrm{diag}(1,-1,-1)$ — exactly the hyperbola $x^2 - y^2 = z^2$.</p>
 <p><strong>What that map means geometrically is the whole point.</strong> It exchanges the line $z = 0$ (the line at infinity) with the line $x = 0$ (an ordinary line, the $y$-axis). So it is precisely a <em>relabelling of which line counts as infinite</em>.</p>
-<p>The circle meets the $y$-axis at $(0, \pm 1)$ — two perfectly ordinary points. After the swap those two points are at infinity, and a conic with two real points at infinity is a hyperbola whose asymptotic directions are exactly those images. <strong>The hyperbola's asymptotes are the circle's intersections with a line we decided to banish.</strong></p>
-<p>Nothing happened to the curve. We changed which line we refuse to draw. A parabola arises the same way, by choosing a line <em>tangent</em> to the circle: then the two intersection points coincide, and the two asymptotes merge into a single point at infinity.</p>
+<p>The circle meets the $y$-axis at $(0, \pm 1)$ — two perfectly ordinary points. After the swap those two points are at infinity, and a conic with two real points at infinity is a hyperbola whose asymptotic directions are exactly those images. <strong>The hyperbola's asymptotic directions are the circle's intersections with the line we sent to infinity, and its asymptotes are the images of the tangents to the circle at those two points.</strong></p>
+<p>Nothing happened to the curve. We changed which line we refuse to draw. A parabola arises the same way, by choosing a line <em>tangent</em> to the circle: then the two intersection points coincide, and the curve has a single point at infinity.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8dcbbf2e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dcfb985d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8050,7 +8052,7 @@ a generic circle point (cos t, sin t, 1) ↦  [1,sin(t),cos(t)]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5c2bf638">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=47b441fe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8070,7 +8072,7 @@ a generic circle point (cos t, sin t, 1) ↦  [1,sin(t),cos(t)]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7c8a9a71">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1965a87a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8132,7 +8134,7 @@ a different five points give:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2da988cc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=59c0dd0a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8219,7 +8221,7 @@ its three main diagonals meet? det =  0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=37024e6b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b4db8316">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8260,7 +8262,7 @@ Brianchon configuration: one theorem, seen twice.</pre>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a72b4dab">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9a423ef4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8321,7 +8323,7 @@ Pascal points   :  [[-2.0,3.0],[-3.0,0.0],[-3.8,-2.4]]</pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=79f2a5e0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=533abe58">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

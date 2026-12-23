@@ -7767,11 +7767,13 @@ a.anchor-link {
   .jp-Notebook { max-width: 900px !important; margin: 0 auto !important; padding: 0 1.5rem !important; }
   .jp-Cell { margin-bottom: 1rem !important; }
   .jp-Cell-outputWrapper { margin-left: 10px !important; margin-top: 1em !important; }
+  .maxima-plotly { width: 100%; }
+  .maxima-plotly-fallback { display: block; max-width: 100%; height: auto; }
 </style>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=77ce6542">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5ecab254">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7858,7 +7860,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0d0e9eb1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7a71faad">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7938,7 +7940,7 @@ with a unit-speed profile:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ac4924dc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ea4d4557">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8009,7 +8011,7 @@ the catenoid and the helicoid both have H = 0 identically:
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2b6c03ea">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aa6bb974">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8027,7 +8029,7 @@ the catenoid and the helicoid both have H = 0 identically:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7196d2af">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1dc4febe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8106,7 +8108,7 @@ negative and positive curvature, visible in one ODE.</pre>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b649ed07">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9853de95">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8163,7 +8165,7 @@ negative and positive curvature, visible in one ODE.</pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e860baba">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0572c95b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8232,8 +8234,9 @@ negative and positive curvature, visible in one ODE.</pre>
 <p>For a surface of revolution, the general formula was derived and then collapsed, using both $f'^2 + g'^2 = 1$ and its derivative $f'f'' + g'g'' = 0$, to the classical</p>
 <p>$$K = -\frac{f''}{f}.$$</p>
 <p>Constant curvature then becomes an ODE, and the two signs give qualitatively different answers:</p>
-<p>$$K = -1 \;\Rightarrow\; f'' = f \;\Rightarrow\; f = e^{\pm u} \quad\text{(tractrix, pseudosphere)}$$
-$$K = +1 \;\Rightarrow\; f'' = -f \;\Rightarrow\; f = \sin u \quad\text{(circle, sphere)}$$</p>
+<p>$$K = -1 \;\Rightarrow\; f'' = f \;\text{for example}\; f = e^{\pm u} \quad\text{(tractrix, pseudosphere)}$$
+$$K = +1 \;\Rightarrow\; f'' = -f \;\text{for example}\; f = \sin u \quad\text{(circle, sphere)}$$</p>
+<p>The other solutions, $ae^u + be^{-u}$ and $a\sin u + b\cos u$, also give surfaces of constant curvature. For instance $f = a\cos u$ with $0 &lt; a &lt; 1$ has $K = +1$ but is not part of a sphere.</p>
 <p><strong>Exponential versus trigonometric.</strong> That single distinction is the analytic root of everything separating hyperbolic from spherical geometry — the exponential growth of area in 2.06 versus the boundedness of the sphere in 2.07, and later the divergence of geodesics under negative curvature versus their refocusing under positive curvature (4.06).</p>
 <h2 id="Two-asymmetries-worth-noticing">Two asymmetries worth noticing<a class="anchor-link" href="#Two-asymmetries-worth-noticing">¶</a></h2><p><strong>$K$ and $H$ are not siblings.</strong> $K$ survives orientation reversal, will be proved intrinsic in 3.06, and is topological in the aggregate (3.08). $H$ does none of these — it changes sign with the normal and depends essentially on the embedding. But $H$ has its own life: $H = 0$ is the Euler–Lagrange equation for area, which is why soap films are minimal surfaces, and 3.09 pursues that.</p>
 <p><strong>Positive and negative curvature are not mirror images.</strong> The sphere realises constant $K &gt; 0$ completely and compactly in $\mathbb R^3$. The pseudosphere realises constant $K &lt; 0$ only partially — it is incomplete, with a cusp — and by <strong>Hilbert's theorem (1901)</strong> no complete surface of constant negative curvature embeds in $\mathbb R^3$ at all. The hyperbolic plane of 2.06 genuinely cannot be built in ordinary space, which retrospectively justifies constructing it abstractly.</p>

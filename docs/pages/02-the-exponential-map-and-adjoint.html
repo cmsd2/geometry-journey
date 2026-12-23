@@ -7767,11 +7767,13 @@ a.anchor-link {
   .jp-Notebook { max-width: 900px !important; margin: 0 auto !important; padding: 0 1.5rem !important; }
   .jp-Cell { margin-bottom: 1rem !important; }
   .jp-Cell-outputWrapper { margin-left: 10px !important; margin-top: 1em !important; }
+  .maxima-plotly { width: 100%; }
+  .maxima-plotly-fallback { display: block; max-width: 100%; height: auto; }
 </style>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09f2cae7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e12d0128">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7800,12 +7802,12 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ee01a844">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1a3c6c6e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"linearalgebra"</span><span class="p">)$</span>
@@ -7858,7 +7860,7 @@ a.anchor-link {
 <span class="nf">print</span><span class="p">(</span><span class="s">"   det exp(X) − exp(tr X) = "</span><span class="p">,</span>
 <span class="w">      </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">determinant</span><span class="p">(</span><span class="nf">matrixexp</span><span class="p">(</span><span class="nv">Xt</span><span class="p">))</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="nf">mat_trace</span><span class="p">(</span><span class="nv">Xt</span><span class="p">))</span><span class="w"> </span><span class="p">))$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"   so tr X = 0 ⟹ det exp(X) = 1.  The LINEAR condition tr X = 0 is"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   the infinitesimal form of the QUADRATIC one det A = 1, and this"</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   the infinitesimal form of the polynomial one det A = 1, and this"</span><span class="p">)$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"   identity is why."</span><span class="p">)$</span>
 </pre></div>
 </div>
@@ -7891,18 +7893,18 @@ det(exp X) = exp(tr X)  —  on a generic 2×2 matrix:
 Proviso: assuming d^2-2*a*d+4*b*c+a^2 # 0
    det exp(X) − exp(tr X) =  0
    so tr X = 0 ⟹ det exp(X) = 1.  The LINEAR condition tr X = 0 is
-   the infinitesimal form of the QUADRATIC one det A = 1, and this
+   the infinitesimal form of the polynomial one det A = 1, and this
    identity is why.</pre>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=94e7732a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=feaf46a0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="nv">algebraic</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="no">false</span><span class="p">$</span>
@@ -8003,12 +8005,12 @@ NOT SURJECTIVE on SL₂(ℝ).  For traceless X, with λ = √(a²+bc):
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d6cdb7b4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fb90738a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Ad and ad --- */</span>
@@ -8112,12 +8114,12 @@ Proviso: assuming 4*th # 0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=93dee00e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c95cdbae">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Baker–Campbell–Hausdorff --- */</span>
@@ -8205,7 +8207,7 @@ globally, and why the 4π period of 5.01 is invisible to BCH.</pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c97f0772">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f3e4b8c4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8215,7 +8217,7 @@ globally, and why the 4π period of 5.01 is invisible to BCH.</pre>
 <p><strong>Rodrigues, derived rather than quoted.</strong> For a unit axis, $\hat n^3 = -\hat n$ — verified symbolically once the constraint $|n|^2 = 1$ was handed to the rational simplifier via <code>tellrat</code>. That cubic relation truncates the exponential series onto $I$, $\hat n$, $\hat n^2$, giving</p>
 <p>$$\exp(\theta\hat n) = I + \sin\theta\,\hat n + (1-\cos\theta)\,\hat n^2.$$</p>
 <p>The partial sum to $\theta^8$ minus Rodrigues is identically zero, and <code>matrixexp</code> on a concrete axis agrees. It is the same mechanism as $e^{i\theta} = \cos\theta + i\sin\theta$: a low-degree relation collapsing an infinite series.</p>
-<p><strong>Linear conditions from quadratic ones.</strong> $\det(\exp X) = \exp(\operatorname{tr}X)$ was checked on a generic $2\times2$ matrix with difference zero — which is <em>why</em> $\operatorname{tr}X = 0$ is the infinitesimal form of $\det A = 1$. The Rodrigues form was checked orthogonal with determinant 1 symbolically.</p>
+<p><strong>Linear conditions from polynomial ones.</strong> $\det(\exp X) = \exp(\operatorname{tr}X)$ was checked on a generic $2\times2$ matrix with difference zero — which is <em>why</em> $\operatorname{tr}X = 0$ is the infinitesimal form of $\det A = 1$. The Rodrigues form was checked orthogonal with determinant 1 symbolically.</p>
 <p><strong>Where $\exp$ breaks.</strong></p>
 <table>
 <thead>

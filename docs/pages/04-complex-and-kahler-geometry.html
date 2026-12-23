@@ -7767,11 +7767,13 @@ a.anchor-link {
   .jp-Notebook { max-width: 900px !important; margin: 0 auto !important; padding: 0 1.5rem !important; }
   .jp-Cell { margin-bottom: 1rem !important; }
   .jp-Cell-outputWrapper { margin-left: 10px !important; margin-top: 1em !important; }
+  .maxima-plotly { width: 100%; }
+  .maxima-plotly-fallback { display: block; max-width: 100%; height: auto; }
 </style>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=98eeac99">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=091d9ec0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7784,7 +7786,7 @@ a.anchor-link {
 <p>$$g \text{ (metric)}, \qquad \omega \text{ (symplectic)}, \qquad J \text{ (complex)},$$</p>
 <p>compatible when $\omega(X,Y) = g(JX,Y)$ and $g(JX,JY) = g(X,Y)$. <strong>Any two determine the third.</strong> A manifold carrying all three, compatibly, with $J$ integrable and $d\omega = 0$, is <strong>Kähler</strong>.</p>
 <p>That is a strong condition, and where it holds, three subjects coincide: Riemannian geometry, symplectic geometry and complex analysis are describing the same object.</p>
-<p><strong>The Kähler potential.</strong> Locally $\omega = i\partial\bar\partial K$ for a real function $K$, so the entire metric comes from <strong>one scalar function</strong>. Compare Stage 4, where a metric needs $\tfrac12 n(n+1)$ independent components. The Fubini–Study metric on $\mathbb{CP}^n$ is the standard example, with</p>
+<p><strong>The Kähler potential.</strong> Locally $\omega = \tfrac{i}{2}\partial\bar\partial K$ for a real function $K$, so the entire metric comes from <strong>one scalar function</strong>. Compare Stage 4, where a metric needs $\tfrac12 n(n+1)$ independent components. The Fubini–Study metric on $\mathbb{CP}^n$ is the standard example, with</p>
 <p>$$K = \log\big(1 + |z|^2\big).$$</p>
 <p><strong>Where the journey has already been here.</strong></p>
 <table>
@@ -7817,7 +7819,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e8c4bfde">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ee0d064d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7946,7 +7948,7 @@ vanishes (Newlander–Nirenberg).  Two consequences worth stating:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=44e5d3b5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ed14d82b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8070,7 +8072,7 @@ STEREOGRAPHIC PROJECTION (2.05).  The inverse map to the unit sphere:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0e162386">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=74935d5b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8174,13 +8176,13 @@ BEYOND COMPLEX DIMENSION 1.
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=886955e4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=435bd60c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><p>$$\omega(X,Y) = g(JX,Y), \qquad J^2 = -\mathrm{id}, \qquad \omega = i\partial\bar\partial K$$</p>
+<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><p>$$\omega(X,Y) = g(JX,Y), \qquad J^2 = -\mathrm{id}, \qquad \omega = \tfrac{i}{2}\partial\bar\partial K$$</p>
 <p><strong>Three structures, two free.</strong> With $J$ multiplication by $i$ written real-linearly on $\mathbb{R}^4 = \mathbb{C}^2$: $J^2 = -I$, $J^TgJ = g$, and $\Omega = J^Tg$ came out antisymmetric with $\det\Omega = 1$ — a symplectic form of exactly 6.03's shape. Recovering $J$ from $(g,\Omega)$ and $g$ from $(J,\Omega)$ both returned the originals. <strong>Any two determine the third</strong>, and a Kähler manifold is one object that Riemannian geometry, symplectic geometry and complex analysis are all looking at.</p>
 <p><strong>Even dimension, three times over.</strong> $J^2 = -I_n$ forces $(\det J)^2 = (-1)^n$, so $n$ must be even. That is the same parity argument that made symplectic manifolds even-dimensional in 6.03 and restricted the Euler class to even rank in 5.06 — one fact about antisymmetry, showing up in three places.</p>
 <p><strong>One function is the whole metric.</strong> From $K = \log(1+|z|^2)$, differentiating once in $z$ and once in $\bar z$ gives</p>

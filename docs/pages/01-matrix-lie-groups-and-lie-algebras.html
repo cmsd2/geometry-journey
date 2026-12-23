@@ -7767,17 +7767,19 @@ a.anchor-link {
   .jp-Notebook { max-width: 900px !important; margin: 0 auto !important; padding: 0 1.5rem !important; }
   .jp-Cell { margin-bottom: 1rem !important; }
   .jp-Cell-outputWrapper { margin-left: 10px !important; margin-top: 1em !important; }
+  .maxima-plotly { width: 100%; }
+  .maxima-plotly-fallback { display: block; max-width: 100%; height: auto; }
 </style>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=95708b0e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e7c74e73">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="5.01-%E2%80%94-Matrix-Lie-Groups-and-Lie-Algebras">5.01 — Matrix Lie Groups and Lie Algebras<a class="anchor-link" href="#5.01-%E2%80%94-Matrix-Lie-Groups-and-Lie-Algebras">¶</a></h1><p>Stage 4 ended by showing that constant curvature and maximal symmetry are the same condition, and it produced the isometry groups of the three model geometries as spaces of <strong>Killing fields</strong>. Those fields form a vector space closed under the Lie bracket. That structure is what Stage 5 is about.</p>
+<h1 id="5.01-%E2%80%94-Matrix-Lie-Groups-and-Lie-Algebras">5.01 — Matrix Lie Groups and Lie Algebras<a class="anchor-link" href="#5.01-%E2%80%94-Matrix-Lie-Groups-and-Lie-Algebras">¶</a></h1><p>Stage 4 ended with the spaces of maximal symmetry, which have constant curvature, and it produced the isometry groups of the three model geometries as spaces of <strong>Killing fields</strong>. Those fields form a vector space closed under the Lie bracket. That structure is what Stage 5 is about.</p>
 <p><strong>A Lie group is a group that is also a smooth manifold</strong>, with multiplication and inversion smooth. The ones that matter here are subgroups of $GL_n$ cut out by polynomial equations:</p>
 <p>$$SL_n,\quad O(n),\ SO(n),\quad U(n),\ SU(n),\quad Sp(2n).$$</p>
 <p>Each is a manifold, and Stage 4's machinery applies to it — but the group structure gives something a surface does not have: <strong>the whole manifold looks the same from every point</strong>, because left multiplication $L_g$ is a diffeomorphism carrying the identity anywhere. So all the local geometry is concentrated at one point.</p>
@@ -7826,7 +7828,7 @@ a.anchor-link {
 </tr>
 </tbody>
 </table>
-<p>A quadratic condition on the group becomes a <strong>linear</strong> condition on the algebra. That is the whole point: the Lie algebra is a vector space, and linear algebra is easy.</p>
+<p>A polynomial condition on the group becomes a <strong>linear</strong> condition on the algebra. That is the whole point: the Lie algebra is a vector space, and linear algebra is easy.</p>
 <p><strong>The bracket.</strong> Matrix groups are not commutative, and the failure is measured by</p>
 <p>$$[X,Y] = XY - YX.$$</p>
 <p>It is bilinear, antisymmetric, closes on each algebra above, and satisfies the <strong>Jacobi identity</strong></p>
@@ -7835,7 +7837,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=353972c2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=28ec726f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7934,7 +7936,7 @@ since the condition XᵀJ + JX = 0 in 2×2 reduces to tr X = 0.</pre>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=460eab1d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fd80d4a0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8030,7 +8032,7 @@ Jacobi:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=553ad099">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cb35a412">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8141,7 +8143,7 @@ same Lie algebra, same local geometry, different global topology
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=559d2d8e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=aa6592c5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8264,7 +8266,7 @@ Compactness of the group tracks the sign of the curvature.</pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dc5447bf">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02e4fcdd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

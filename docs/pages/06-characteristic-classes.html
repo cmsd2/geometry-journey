@@ -7767,11 +7767,13 @@ a.anchor-link {
   .jp-Notebook { max-width: 900px !important; margin: 0 auto !important; padding: 0 1.5rem !important; }
   .jp-Cell { margin-bottom: 1rem !important; }
   .jp-Cell-outputWrapper { margin-left: 10px !important; margin-top: 1em !important; }
+  .maxima-plotly { width: 100%; }
+  .maxima-plotly-fallback { display: block; max-width: 100%; height: auto; }
 </style>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=81ae4d93">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=380965fd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7812,19 +7814,19 @@ a.anchor-link {
 </tbody>
 </table>
 <p>The Euler class is the odd one out: it is a <strong>Pfaffian</strong>, not a polynomial in the characteristic-polynomial ring, defined only for even-rank oriented bundles, and squaring to the top Pontryagin class.</p>
-<p><strong>The payoff, in two dimensions.</strong> For an oriented surface with the Levi-Civita connection, $F = -K\,\theta^1\wedge\theta^2$ (5.05), and the Euler class integrates to</p>
+<p><strong>The payoff, in two dimensions.</strong> For an oriented surface with the Levi-Civita connection, 5.05 found $F = -K\,\theta^1\wedge\theta^2$. The form $\omega^1_{\;2}$ there has the opposite sign to the one assumed in the table, so here $e = \mathrm{Pf}\big(-\tfrac{1}{2\pi}F\big) = \tfrac{1}{2\pi}K\,\theta^1\wedge\theta^2$, and the Euler class integrates to</p>
 <p>$$\int_M e = \frac{1}{2\pi}\int_M K\,dA = \chi(M).$$</p>
 <p>That is <strong>Gauss–Bonnet</strong> (3.08) — now visible as the two-dimensional instance of a general theorem, and the reason a purely local quantity was constrained by a global one all along. In dimension $2n$ the same statement is the <strong>Gauss–Bonnet–Chern theorem</strong>.</p>
-<p><strong>Quantisation.</strong> Because these classes come from integral cohomology, their integrals are <em>integers</em>. A curvature integral that could a priori be any real number is forced onto $\mathbb{Z}$ by topology. Physically: magnetic charge is quantised (5.05's $U(1)$ bundle over $S^2$), and the instanton number of a Yang–Mills field is an integer.</p>
+<p><strong>Quantisation.</strong> Because these classes come from integral cohomology, their integrals are <em>integers</em>. A curvature integral that could a priori be any real number is forced onto $\mathbb{Z}$ by topology. Physically: magnetic charge is quantised (the $U(1)$ bundle over $S^2$ below), and the instanton number of a Yang–Mills field is an integer.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b0b44ac0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8c8d54b0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"linearalgebra"</span><span class="p">)$</span>
@@ -7926,12 +7928,12 @@ perfect square and the Pfaffian is its square root:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7fcf2e4f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a469625c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Gauss–Bonnet as the Euler class, ∫ K dA / 2π = χ --- */</span>
@@ -8048,12 +8050,12 @@ closed hyperbolic surfaces (4.07): area = 2π|χ| with K = −1, so
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a3980a1a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d4a03776">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- The total Chern class as an expansion --- */</span>
@@ -8119,8 +8121,6 @@ closed hyperbolic surfaces (4.07): area = 2π|χ| with K = −1, so
 <span class="nf">print</span><span class="p">(</span><span class="s">"Beyond dimension 2:  for an SU(2) bundle over a 4-manifold the"</span><span class="p">)$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"instanton number is  (1/8π²)∫ tr(F∧F) ∈ ℤ, built from the SAME"</span><span class="p">)$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"construction with the invariant polynomial tr(X²) in place of tr(X)."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"6.02's Einstein equations and this are two applications of one idea:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"curvature, made gauge-invariant, becomes topology."</span><span class="p">)$</span>
 </pre></div>
 </div>
 </div>
@@ -8166,15 +8166,13 @@ THE DIRAC MONOPOLE.  A U(1) connection on S², in two patches:
            agree.
 Beyond dimension 2:  for an SU(2) bundle over a 4-manifold the
 instanton number is  (1/8π²)∫ tr(F∧F) ∈ ℤ, built from the SAME
-construction with the invariant polynomial tr(X²) in place of tr(X).
-6.02's Einstein equations and this are two applications of one idea:
-curvature, made gauge-invariant, becomes topology.</pre>
+construction with the invariant polynomial tr(X²) in place of tr(X).</pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=adfdbfb3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3d31660b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

@@ -7767,11 +7767,13 @@ a.anchor-link {
   .jp-Notebook { max-width: 900px !important; margin: 0 auto !important; padding: 0 1.5rem !important; }
   .jp-Cell { margin-bottom: 1rem !important; }
   .jp-Cell-outputWrapper { margin-left: 10px !important; margin-top: 1em !important; }
+  .maxima-plotly { width: 100%; }
+  .maxima-plotly-fallback { display: block; max-width: 100%; height: auto; }
 </style>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=188ba312">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=241a1de3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7782,16 +7784,16 @@ a.anchor-link {
 <p><strong>Bi-invariant metrics</strong> are the good ones: invariant under left <em>and</em> right translation, equivalently under $\mathrm{Ad}$:</p>
 <p>$$\langle \mathrm{Ad}_g X, \mathrm{Ad}_g Y\rangle = \langle X, Y\rangle \quad\Longleftrightarrow\quad \langle [Z,X], Y\rangle + \langle X, [Z,Y]\rangle = 0.$$</p>
 <p>The infinitesimal form on the right says $\mathrm{ad}_Z$ is <strong>skew-adjoint</strong>. Such a metric exists precisely when $G$ is compact (up to abelian factors), and then everything simplifies at once:</p>
-<p>$$\nabla_XY = \tfrac12[X,Y], \qquad R(X,Y)Z = \tfrac14[[X,Y],Z], \qquad K(X,Y) = \tfrac{\tfrac14\big|[X,Y]\big|^2}{|X|^2|Y|^2 - \langle X,Y\rangle^2}.$$</p>
+<p>$$\nabla_XY = \tfrac12[X,Y], \qquad R(X,Y)Z = -\tfrac14[[X,Y],Z], \qquad K(X,Y) = \tfrac{\tfrac14\big|[X,Y]\big|^2}{|X|^2|Y|^2 - \langle X,Y\rangle^2}.$$</p>
 <p><strong>Curvature is the bracket.</strong> $K \ge 0$ always, and $K = 0$ exactly where $X$ and $Y$ commute. All of Stage 4's machinery collapses into algebra — no Christoffel symbols to compute, no coordinates to choose. And the group exponential of 5.02 coincides with the Riemannian $\exp_e$ of 4.03: <strong>one-parameter subgroups are geodesics</strong>.</p>
 <p><strong>The Killing form.</strong></p>
 <p>$$B(X,Y) = \operatorname{tr}(\mathrm{ad}_X\,\mathrm{ad}_Y)$$</p>
-<p>is the canonical $\mathrm{Ad}$-invariant bilinear form, built from nothing but the bracket. Cartan's criterion: $\mathfrak g$ is semisimple iff $B$ is non-degenerate, and <strong>compact</strong> iff $B$ is negative definite. So $-B$ is a bi-invariant metric on a compact semisimple group, and 5.01's observation — compactness tracking the sign of curvature — becomes a computation.</p>
+<p>is the canonical $\mathrm{Ad}$-invariant bilinear form, built from nothing but the bracket. Cartan's criterion: $\mathfrak g$ is semisimple iff $B$ is non-degenerate. A connected semisimple group is <strong>compact</strong> iff $B$ is negative definite. (Without semisimplicity this fails: a torus is compact and has $B = 0$.) So $-B$ is a bi-invariant metric on a compact semisimple group, and 5.01's observation — compactness tracking the sign of curvature — becomes a computation.</p>
 <p><strong>Homogeneous spaces.</strong> If $G$ acts transitively on $M$ with stabiliser $H$ at a point, then $M \cong G/H$. This is Klein's Erlangen program (2.01) in Riemannian dress: the space is <em>reconstructed</em> from the group. Spheres, projective spaces and Grassmannians all arise this way, and a $G$-invariant metric on $G/H$ corresponds to an $\mathrm{Ad}(H)$-invariant inner product on $\mathfrak g/\mathfrak h$.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a8e0c99f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dbec38ec">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7918,7 +7920,7 @@ coincidence.</pre>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9a6e3608">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bd53dacc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8024,7 +8026,7 @@ Proviso: assuming 64*t # 0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bf6db61e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=584e8886">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8136,7 +8138,7 @@ the same surface, and 2.06 used neither.</pre>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=002c40c1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9673adb0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8276,7 +8278,7 @@ transitivity on S², target v =  [3/13,4/13,12/13]  :
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1899ecd8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=05ea1228">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
