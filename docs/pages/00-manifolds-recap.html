@@ -7767,396 +7767,265 @@ a.anchor-link {
   .jp-Notebook { max-width: 900px !important; margin: 0 auto !important; padding: 0 1.5rem !important; }
   .jp-Cell { margin-bottom: 1rem !important; }
   .jp-Cell-outputWrapper { margin-left: 10px !important; margin-top: 1em !important; }
+  .maxima-plotly { width: 100%; }
+  .maxima-plotly-fallback { display: block; max-width: 100%; height: auto; }
 </style>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d7c87ad5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1588bf29">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="4.00-%E2%80%94-Manifolds:-A-Recap">4.00 — Manifolds: A Recap<a class="anchor-link" href="#4.00-%E2%80%94-Manifolds:-A-Recap">¶</a></h1><p><strong>This notebook is a bridge, not a development.</strong> It fixes notation and reminds you of four ideas that Stage 4 uses constantly. The full construction — with proofs, pathologies and the point-set care they need — is in <a href="https://github.com/cmsd2/topology-journey">topology-journey Stage 3</a>, and this notebook cross-references it rather than repeating it.</p>
-<table>
-<thead>
-<tr>
-<th>Idea</th>
-<th>Full treatment</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>charts, atlases, topological manifolds</td>
-<td>topology-journey <strong>3.01</strong></td>
-</tr>
-<tr>
-<td>smooth structures, smooth maps</td>
-<td>topology-journey <strong>3.02</strong></td>
-</tr>
-<tr>
-<td>tangent vectors as derivations, $TM$, $T^*M$</td>
-<td>topology-journey <strong>3.03</strong></td>
-</tr>
-<tr>
-<td>differential forms, wedge, $d$</td>
-<td>topology-journey <strong>3.04</strong></td>
-</tr>
-</tbody>
-</table>
-<p>If those are fresh, skim this and move to 4.01.</p>
-<h2 id="Why-Stage-4-needs-them">Why Stage 4 needs them<a class="anchor-link" href="#Why-Stage-4-needs-them">¶</a></h2><p>Stage 3 did all its geometry on surfaces <strong>sitting in $\mathbb R^3$</strong>. Every construction leaned on the ambient space: the normal $n$, the second fundamental form, the Gauss map. Then 3.06 proved the Theorema Egregium — $K$ is computable from $E, F, G$ alone — and the ambient space turned out to be scaffolding for the one quantity that mattered most.</p>
-<p>Riemann's move, in his 1854 lecture, is to <strong>remove the scaffolding entirely</strong>. Specify a space and a metric on it; ask for no surrounding space at all. To do that you need somewhere for the metric to live, and that is what a manifold provides:</p>
-<p>$$\text{manifold} = \text{a space that looks locally like } \mathbb R^n, \text{ consistently.}$$</p>
-<p>Two payoffs justify the abstraction:</p>
-<ul>
-<li><strong>Dimension stops mattering.</strong> Surfaces were $n = 2$ because we could only embed so much in $\mathbb R^3$. Manifolds work in any dimension, which is required for the 4-dimensional spacetime of 6.02.</li>
-<li><strong>Spaces with no natural embedding become available.</strong> The hyperbolic plane, which by Hilbert's theorem (3.05) does <em>not</em> embed completely in $\mathbb R^3$, is a perfectly ordinary Riemannian manifold. So is $SO(3)$, and so is the space of all lines through the origin.</li>
+<h1 id="4.00:-Manifolds,-a-Recap">4.00: Manifolds, a Recap<a class="anchor-link" href="#4.00:-Manifolds,-a-Recap">¶</a></h1><p>In Stage 3 every surface was a subset of $\mathbb R^3$, and we described it by a map $\sigma(u,v)$ into $\mathbb R^3$. In 3.06 we found that the Gaussian curvature $K$ depends only on $E$, $F$ and $G$, so it can be measured without reference to the surrounding space. This suggests that we could do geometry on a space that is not placed inside a larger one. Stage 4 does this, in any number of dimensions.</p>
+<p>To begin we need a class of spaces on which we can use coordinates and calculus. These are the smooth manifolds. This notebook collects the facts about them that we shall use:</p>
+<ol>
+<li>charts, and how two charts must fit together,</li>
+<li>tangent vectors, defined without a surrounding space,</li>
+<li>covectors and differential forms.</li>
+</ol>
+<p>A full development, with proofs, is in Stage 3 of the <a href="https://github.com/cmsd2/topology-journey">topology-journey</a>. If you know this material you can go on to 4.01.</p>
+<h2 id="1.-Charts">1. Charts<a class="anchor-link" href="#1.-Charts">¶</a></h2><p><strong>Example.</strong> We want coordinates on the unit sphere $S^2$, given by $X^2 + Y^2 + Z^2 = 1$ in $\mathbb R^3$. In 2.05 we projected the sphere from its north pole $N = (0,0,1)$ to the plane. This stereographic projection is</p>
+<p>$$\varphi_N(X,Y,Z) = \Bigl(\frac{X}{1-Z},\; \frac{Y}{1-Z}\Bigr) .$$</p>
+<p>It gives a pair of numbers $(a,b)$ to every point of the sphere except $N$, and different points receive different pairs. To cover $N$ we need a second map. Projecting from the south pole $S = (0,0,-1)$ gives</p>
+<p>$$\varphi_S(X,Y,Z) = \Bigl(\frac{X}{1+Z},\; \frac{Y}{1+Z}\Bigr) ,$$</p>
+<p>which is defined everywhere except at $S$. Between them the two maps cover the sphere.</p>
+<p>Most points now have two pairs of coordinates, and we need to be able to pass from one to the other. The map that does this is $\varphi_S\circ\varphi_N^{-1}$. The next cell computes it, together with its matrix of partial derivatives.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b0d9ba0f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nv">ratprint</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="no">false</span><span class="p">$</span>
+
+<span class="cm">/* The two projections, and the inverse of the first */</span>
+<span class="nf">phiN</span><span class="p">(</span><span class="nv">p</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">[</span><span class="nv">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="mi">3</span><span class="p">]),</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="mi">3</span><span class="p">])]$</span>
+<span class="nf">phiS</span><span class="p">(</span><span class="nv">p</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">[</span><span class="nv">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="mi">3</span><span class="p">]),</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="mi">3</span><span class="p">])]$</span>
+<span class="nf">invN</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">b</span><span class="p">,</span><span class="w"> </span><span class="nv">a</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">b</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="p">(</span><span class="nv">a</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">b</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)$</span>
+
+<span class="nv">p</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">invN</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"invN(a,b) lies on the sphere:  X^2 + Y^2 + Z^2 = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">p</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">p</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"phiN(invN(a,b)) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">phiN</span><span class="p">(</span><span class="nv">p</span><span class="p">)))$</span>
+
+<span class="cm">/* The change of coordinates, and its Jacobian determinant */</span>
+<span class="nv">trans</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">phiS</span><span class="p">(</span><span class="nv">p</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"phiS(invN(a,b)) = "</span><span class="p">,</span><span class="w"> </span><span class="nv">trans</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"Jacobian determinant = "</span><span class="p">,</span>
+<span class="w">      </span><span class="nf">factor</span><span class="p">(</span><span class="nf">determinant</span><span class="p">(</span><span class="nf">jacobian</span><span class="p">(</span><span class="nv">trans</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">]))))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>invN(a,b) lies on the sphere:  X^2 + Y^2 + Z^2 =  1
+phiN(invN(a,b)) =  [a,b]
+phiS(invN(a,b)) =  [a/(b^2+a^2),b/(b^2+a^2)]
+Jacobian determinant =  -(1/(b^2+a^2)^2)</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=87fb8594">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The change of coordinates is</p>
+<p>$$(a,b) \;\longmapsto\; \frac{(a,b)}{a^2+b^2} ,$$</p>
+<p>which is inversion in the unit circle (2.05). It can be differentiated any number of times except at $a = b = 0$. That point represents the south pole, where the second chart is not defined, so it causes no difficulty.</p>
+<p>The general definition follows this example. A subset of $\mathbb R^n$ is <strong>open</strong> if around each of its points it contains a small ball. A <strong>chart</strong> on a set $M$ is a one-to-one map $\varphi$ from a part $U$ of $M$ onto an open subset of $\mathbb R^n$. The numbers $\varphi(p) = (x^1, \dots, x^n)$ are the coordinates of $p$. We write their indices as superscripts.</p>
+<p>If two charts $\varphi : U \to \mathbb R^n$ and $\psi : V \to \mathbb R^n$ overlap, the map $\psi\circ\varphi^{-1}$ changes coordinates from one to the other. It is called a <strong>transition map</strong>, and its domain is $\varphi(U\cap V)$.</p>
+<blockquote>
+<p><strong>Definition.</strong> A <strong>smooth manifold</strong> of dimension $n$ is a set $M$ with a collection of charts that covers it. The domain of each transition map must be open, and each transition map must be smooth, which means that it has partial derivatives of every order. The collection of charts is called an <strong>atlas</strong>.</p>
+</blockquote>
+<p>There are also two technical conditions: any two points can be separated by open sets, and countably many charts are enough. All our examples satisfy them. The notebooks on topological manifolds and smooth structures (topology-journey 3.01 and 3.02) explain why they are needed.</p>
+<p>The sphere is a smooth manifold of dimension 2, by the computation above. Any open subset of $\mathbb R^n$ is a manifold of dimension $n$ with a single chart, the identity map.</p>
+<p><strong>Smooth maps.</strong> Once we have charts we can say when a function $f : M \to \mathbb R$ is smooth. We write it in coordinates, as $f\circ\varphi^{-1}$, and ask that this function of $n$ variables is smooth. Because the transition maps are smooth, the answer does not depend on the chart we use. A map between two manifolds is smooth if it is smooth when written in charts on both sides. It is a <strong>diffeomorphism</strong> if it has a smooth inverse.</p>
+<p><strong>Why the sphere needs two charts.</strong> A subset of $\mathbb R^n$ is called <strong>compact</strong> if it is closed and bounded, where closed means that it contains the limit of every convergent sequence of its points. The sphere is compact. We quote a theorem: a continuous map takes a compact set to a compact set. If one chart covered the whole sphere, its image in $\mathbb R^2$ would be compact, and it would also be open. No non-empty subset $A$ of $\mathbb R^2$ is both. To see this, start at a point of $A$ and move along a ray. Since $A$ is bounded, the ray leaves it, and since $A$ is closed, there is a last point before it first leaves. Around that point $A$ contains no ball, so $A$ is not open.</p>
+<p>This is why spherical coordinates fail at the poles. In 3.07 the term $\cot u$ in the geodesic equations became infinite there. The fault lies in the chart, since the sphere has the same shape at every point.</p>
+<p><strong>Orientation.</strong> The Jacobian determinant of our transition map is negative, so the change of coordinates reverses the sense of rotation. If we replace $\varphi_S = (c,d)$ by $(c,-d)$, the determinant becomes positive. A manifold is <strong>orientable</strong> if it has an atlas in which every transition map has positive determinant, and choosing such an atlas gives it an <strong>orientation</strong>. The sphere is orientable. The Möbius band is not, and neither is the projective plane (2.02).</p>
+<h2 id="2.-Tangent-vectors">2. Tangent vectors<a class="anchor-link" href="#2.-Tangent-vectors">¶</a></h2><p>For a surface in $\mathbb R^3$, a tangent vector at $p$ was the velocity of a curve in the surface that passes through $p$. We keep this idea and remove the reference to $\mathbb R^3$.</p>
+<p>Let $\gamma(t)$ be a smooth curve in $M$ with $\gamma(0) = p$, and let $x^i(t)$ be its coordinates in some chart. In this chart the velocity has the components $v^i = \dot x^i(0)$. If $\tilde x^j$ are the coordinates of another chart, the chain rule gives</p>
+<p>$$\tilde v^j = \sum_{i} \frac{\partial\tilde x^j}{\partial x^i}\,v^i . \qquad (1)$$</p>
+<p>So if two curves through $p$ have the same velocity components in one chart, they have the same components in every chart. We say then that they have the same velocity at $p$. A <strong>tangent vector</strong> at $p$ is the velocity at $p$ of some curve. The tangent vectors at $p$ form a vector space of dimension $n$, the <strong>tangent space</strong> $T_pM$.</p>
+<p><strong>Vectors as derivatives.</strong> There is a second description, which does not mention components. Let $f$ be a smooth function defined near $p$. Its rate of change along $\gamma$ is</p>
+<p>$$\frac{d}{dt}f(\gamma(t))\Big|_{t=0} = \sum_i v^i\,\frac{\partial f}{\partial x^i}(p) .$$</p>
+<p>The result depends on $\gamma$ only through its velocity $v$, so we write it as $v(f)$. This gives an operation that takes a function to a number. It is linear, and it obeys the product rule</p>
+<p>$$v(fg) = v(f)\,g(p) + f(p)\,v(g) . \qquad (2)$$</p>
+<p>An operation with these two properties is called a <strong>derivation</strong> at $p$. We now show that there are no others.</p>
+<blockquote>
+<p><strong>Proposition.</strong> Every derivation $v$ at $p$ has the form $v(f) = \sum_i v^i\,\partial f/\partial x^i(p)$, where $v^i = v(x^i)$.</p>
+</blockquote>
+<p><strong>Proof.</strong> Choose the chart so that $p$ has coordinates $0$. First, $v(1) = v(1\cdot 1) = 2v(1)$ by (2), so $v(1) = 0$, and $v$ of any constant is $0$. Next, by the fundamental theorem of calculus,</p>
+<p>$$f(x) - f(0) = \int_0^1 \frac{d}{ds}f(sx)\,ds = \sum_i x^i\,h_i(x), \qquad h_i(x) = \int_0^1 \frac{\partial f}{\partial x^i}(sx)\,ds .$$</p>
+<p>Apply $v$ and use (2). The coordinates $x^i$ are zero at $p$, so $v(f) = \sum_i v(x^i)\,h_i(0)$, and $h_i(0) = \partial f/\partial x^i(0)$. $\blacksquare$</p>
+<p>We may therefore treat a tangent vector as the derivation it defines. The derivations</p>
+<p>$$\partial_1 = \frac{\partial}{\partial x^1}, \quad\dots,\quad \partial_n = \frac{\partial}{\partial x^n}$$</p>
+<p>form a basis of $T_pM$, the <strong>coordinate basis</strong>, and a tangent vector is $v = \sum_i v^i\,\partial_i$. The vector $\partial_i$ is the velocity of the curve along which $x^i$ increases at unit rate and the other coordinates are fixed. On a surface in $\mathbb R^3$ these are the vectors $\sigma_u$ and $\sigma_v$ of 3.03.</p>
+<p>A <strong>vector field</strong> gives a tangent vector at each point of $M$, with components that are smooth functions of the coordinates.</p>
+<p><strong>Example.</strong> On the plane take polar coordinates, with $x = r\cos\theta$ and $y = r\sin\theta$. The field $\partial_\theta$ is the velocity of rotation about the origin. Formula (1) gives its Cartesian components $\partial x/\partial\theta = -r\sin\theta = -y$ and $\partial y/\partial\theta = r\cos\theta = x$, so</p>
+<p>$$\partial_\theta = -y\,\partial_x + x\,\partial_y .$$</p>
+<p>The next cell applies both sides to an arbitrary function and compares the results.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0728f4a5">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* f stands for an arbitrary function of x and y.</span>
+<span class="cm">   fp is f written in polar coordinates, with the chain rule supplied by gradef. */</span>
+<span class="nf">gradef</span><span class="p">(</span><span class="nf">f</span><span class="p">(</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">),</span><span class="w"> </span><span class="nf">fx</span><span class="p">(</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">),</span><span class="w"> </span><span class="nf">fy</span><span class="p">(</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">))$</span>
+<span class="nv">polar</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">r</span><span class="o">*</span><span class="nf">cos</span><span class="p">(</span><span class="nv">th</span><span class="p">),</span><span class="w"> </span><span class="nv">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">r</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">th</span><span class="p">)]$</span>
+
+<span class="nv">left</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nf">f</span><span class="p">(</span><span class="nv">r</span><span class="o">*</span><span class="nf">cos</span><span class="p">(</span><span class="nv">th</span><span class="p">),</span><span class="w"> </span><span class="nv">r</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">th</span><span class="p">)),</span><span class="w"> </span><span class="nv">th</span><span class="p">)$</span>
+<span class="nv">right</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">subst</span><span class="p">(</span><span class="nv">polar</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="nv">y</span><span class="o">*</span><span class="nf">fx</span><span class="p">(</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">x</span><span class="o">*</span><span class="nf">fy</span><span class="p">(</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"d/dtheta applied to f, computed in polar coordinates:"</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   "</span><span class="p">,</span><span class="w"> </span><span class="nv">left</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"minus (-y d/dx + x d/dy) f, written in polar coordinates:"</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   difference = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">left</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">right</span><span class="p">))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>d/dtheta applied to f, computed in polar coordinates:
+    r*cos(th)*fy(r*cos(th),r*sin(th))-r*sin(th)*fx(r*cos(th),r*sin(th))
+minus (-y d/dx + x d/dy) f, written in polar coordinates:
+   difference =  0</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=40aceec0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>The differential of a map.</strong> Let $F : M \to N$ be a smooth map. If $\gamma$ is a curve in $M$ through $p$, then $F\circ\gamma$ is a curve in $N$ through $F(p)$. Sending the velocity of $\gamma$ to the velocity of $F\circ\gamma$ defines a linear map</p>
+<p>$$dF_p : T_pM \to T_{F(p)}N ,$$</p>
+<p>called the <strong>differential</strong> of $F$ at $p$. By the chain rule its matrix in coordinates is the Jacobian matrix $\bigl(\partial F^a/\partial x^i\bigr)$.</p>
+<h2 id="3.-Covectors-and-differential-forms">3. Covectors and differential forms<a class="anchor-link" href="#3.-Covectors-and-differential-forms">¶</a></h2><p><strong>Covectors.</strong> Fix a function $f$ and let the tangent vector vary. This gives a linear map</p>
+<p>$$df_p : T_pM \to \mathbb R, \qquad df_p(v) = v(f) .$$</p>
+<p>A linear map from $T_pM$ to $\mathbb R$ is called a <strong>covector</strong> at $p$, and the covectors form the <strong>cotangent space</strong> $T_p^*M$. Taking $f = x^i$ gives the covectors $dx^i$, which satisfy</p>
+<p>$$dx^i(\partial_j) = \frac{\partial x^i}{\partial x^j} = \begin{cases}1 &amp; i = j\\ 0 &amp; i\ne j .\end{cases}$$</p>
+<p>So $dx^i$ reads off the $i$-th component of a vector. The $dx^i$ form a basis of $T_p^*M$, and in this basis</p>
+<p>$$df = \sum_i \frac{\partial f}{\partial x^i}\,dx^i .$$</p>
+<p>If $\alpha = \sum_i\alpha_i\,dx^i$ in one chart, the components in another are</p>
+<p>$$\tilde\alpha_j = \sum_i \frac{\partial x^i}{\partial\tilde x^j}\,\alpha_i . \qquad (3)$$</p>
+<p>Compare this with (1). The matrix in (3) contains the derivatives of the old coordinates with respect to the new ones, and in (1) it is the other way round. The two matrices are inverse to each other, so the number $\alpha(v) = \sum_i\alpha_i v^i$ is the same in every chart. We write the components of vectors with upper indices and those of covectors with lower indices as a reminder of the two rules.</p>
+<p><strong>Forms.</strong> A field of covectors, with smooth components, is a <strong>1-form</strong>. From two 1-forms we can make an operation on pairs of vectors, the <strong>wedge product</strong>:</p>
+<p>$$(\alpha\wedge\beta)(v,w) = \alpha(v)\,\beta(w) - \alpha(w)\,\beta(v) .$$</p>
+<p>It changes sign when we exchange $v$ and $w$, and also when we exchange $\alpha$ and $\beta$. So $dx\wedge dy = -dy\wedge dx$ and $dx\wedge dx = 0$. In the plane $(dx\wedge dy)(v,w) = v^1w^2 - v^2w^1$, which is the signed area of the parallelogram with sides $v$ and $w$.</p>
+<p>In general a <strong>$k$-form</strong> gives, at each point, a function of $k$ tangent vectors that is linear in each and changes sign when two of them are exchanged. Every $k$-form is a sum of terms $a\,dx^{i_1}\wedge\dots\wedge dx^{i_k}$ with $a$ a function. A function is a 0-form. On an oriented manifold an $n$-form can be integrated over the manifold, and a $k$-form can be integrated over a piece of dimension $k$. For a 1-form and a curve this is the line integral</p>
+<p>$$\int_\gamma\alpha = \int \alpha(\dot\gamma)\,dt .$$</p>
+<p><strong>The exterior derivative.</strong> The operation $d$ takes a $k$-form to a $(k+1)$-form. On functions it is the differential $df$, and on a term $a\,dx^{i_1}\wedge\dots\wedge dx^{i_k}$ it gives $da\wedge dx^{i_1}\wedge\dots\wedge dx^{i_k}$. In the plane, for example,</p>
+<p>$$d(P\,dx + Q\,dy) = \Bigl(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\Bigr)dx\wedge dy .$$</p>
+<p>We quote two facts from topology-journey 3.04. The result does not depend on the chart, and $d(d\alpha) = 0$ for every form $\alpha$. When $\alpha$ is a function $f$ on the plane, the second fact says that $\partial^2 f/\partial x\partial y = \partial^2 f/\partial y\partial x$.</p>
+<p>A form $\alpha$ is <strong>closed</strong> if $d\alpha = 0$, and <strong>exact</strong> if $\alpha = d\beta$ for some form $\beta$. Since $d\,d = 0$, every exact form is closed. The converse can fail.</p>
+<p><strong>Example: the angle form.</strong> On the plane without the origin, let</p>
+<p>$$\omega = \frac{-y\,dx + x\,dy}{x^2+y^2} .$$</p>
+<p>Where $x \ne 0$ this is $d\bigl(\arctan(y/x)\bigr)$, so $\omega$ is the differential of the polar angle. The next cell checks that $\omega$ is closed, and integrates it once around the unit circle.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=51e90382">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* A 1-form P dx + Q dy on the plane is stored as [P, Q].</span>
+<span class="cm">   d1 returns the coefficient of dx^dy in its exterior derivative. */</span>
+<span class="nf">d1</span><span class="p">(</span><span class="nv">om</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">om</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">om</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">y</span><span class="p">))$</span>
+
+<span class="nv">om</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">]</span><span class="o">/</span><span class="p">(</span><span class="nv">x</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"d(omega) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">d1</span><span class="p">(</span><span class="nv">om</span><span class="p">),</span><span class="w"> </span><span class="s">" dx^dy"</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"omega - d(arctan(y/x)) = "</span><span class="p">,</span>
+<span class="w">      </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">om</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">[</span><span class="nf">diff</span><span class="p">(</span><span class="nf">atan</span><span class="p">(</span><span class="nv">y</span><span class="o">/</span><span class="nv">x</span><span class="p">),</span><span class="w"> </span><span class="nv">x</span><span class="p">),</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nf">atan</span><span class="p">(</span><span class="nv">y</span><span class="o">/</span><span class="nv">x</span><span class="p">),</span><span class="w"> </span><span class="nv">y</span><span class="p">)]))$</span>
+
+<span class="nv">circle</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nf">cos</span><span class="p">(</span><span class="nv">t</span><span class="p">),</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">t</span><span class="p">)]$</span>
+<span class="nv">integrand</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">trigsimp</span><span class="p">(</span><span class="nf">subst</span><span class="p">([</span><span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">t</span><span class="p">),</span><span class="w"> </span><span class="nv">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">t</span><span class="p">)],</span><span class="w"> </span><span class="nv">om</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">circle</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"integral around the unit circle = "</span><span class="p">,</span><span class="w"> </span><span class="nf">integrate</span><span class="p">(</span><span class="nv">integrand</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="p">))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>d(omega) =  0  dx^dy
+omega - d(arctan(y/x)) =  [0,0]
+integral around the unit circle =  2*%pi</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bfe7bde4">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The form is closed. If it were exact, say $\omega = df$, its integral along a curve would be the difference between the values of $f$ at the two ends, and around a closed curve this is zero. The integral is $2\pi$, so $\omega$ is not exact. The polar angle cannot be defined as a single smooth function on the whole plane without the origin, because it increases by $2\pi$ each time we go around.</p>
+<p>So a form that is closed but not exact can detect a hole in the space. We return to this in 5.06.</p>
+<p><strong>Stokes' theorem.</strong> For a compact oriented region $D$ of dimension $k+1$ with boundary $\partial D$, and a $k$-form $\alpha$,</p>
+<p>$$\int_D d\alpha = \int_{\partial D}\alpha .$$</p>
+<p>In the plane this is Green's theorem. We quote it here, and the proof is in topology-journey 3.06.</p>
+<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><ul>
+<li>A smooth manifold is a set covered by charts whose transition maps are smooth. We showed that the sphere is a manifold with two charts, and that one chart is not enough.</li>
+<li>A tangent vector is the velocity of a curve. We proved that tangent vectors at $p$ correspond to derivations at $p$, so we may write a vector as $v = \sum_i v^i\partial_i$.</li>
+<li>A covector is a linear function on tangent vectors. The differential $df$ is the main example.</li>
+<li>The components of vectors and covectors change with the chart, by formulas (1) and (3). The number $\alpha(v)$ does not.</li>
+<li>Differential forms can be multiplied with $\wedge$, differentiated with $d$ and integrated. Every exact form is closed, and the angle form shows that a closed form need not be exact.</li>
 </ul>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ba6f174b">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.-Charts,-and-why-more-than-one-is-needed">1. Charts, and why more than one is needed<a class="anchor-link" href="#1.-Charts,-and-why-more-than-one-is-needed">¶</a></h2><p>A <strong>chart</strong> is a homeomorphism $\varphi : U \to \tilde U \subseteq \mathbb R^n$ from an open piece of the space to an open piece of $\mathbb R^n$ — a coordinate system valid on part of the manifold. An <strong>atlas</strong> is a collection of charts covering everything, and the manifold is <strong>smooth</strong> when all transition maps</p>
-<p>$$\varphi_\beta \circ \varphi_\alpha^{-1}$$</p>
-<p>are smooth where defined. That compatibility condition is the whole definition: the charts must agree about what "smooth" means on their overlap.</p>
-<p><strong>One chart is rarely enough</strong>, and the sphere is the standard example: no single chart covers $S^2$, because $S^2$ is compact and $\mathbb R^2$ is not. Spherical coordinates fail at the poles — 3.07 met this as the geodesic equation's $\cot u$ blowing up at $u = 0$ and $u = \pi$, which is a defect of the chart and not of the sphere.</p>
-<p>Two <strong>stereographic</strong> charts do cover it. Projecting from the north pole gives coordinates on $S^2\setminus\{N\}$, from the south pole on $S^2\setminus\{S\}$, and together they miss nothing. We met the north-pole projection in 2.05, where it identified $S^2$ with $\hat{\mathbb C}$; here it is doing a different job, as one chart of an atlas.</p>
-<p>The transition map between them turns out to be inversion, $z \mapsto 1/\bar z$ in complex notation — smooth on the overlap $S^2 \setminus \{N, S\}$, which is exactly what the smooth-structure condition demands. Let us check it.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=89ca8d36">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"numerics"</span><span class="p">)$</span>
-<span class="nf">load</span><span class="p">(</span><span class="s">"ax-plots"</span><span class="p">)$</span>
-<span class="nf">load</span><span class="p">(</span><span class="s">"linearalgebra"</span><span class="p">)$</span>
-<span class="nv">ratprint</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="no">false</span><span class="p">$</span>
-
-<span class="cm">/* Two stereographic charts on the unit sphere X² + Y² + Z² = 1.</span>
-<span class="cm">   From the north pole N = (0,0,1), and from the south pole S = (0,0,−1). */</span>
-<span class="nf">phiN</span><span class="p">(</span><span class="nv">X_</span><span class="p">,</span><span class="nv">Y_</span><span class="p">,</span><span class="nv">Z_</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="nv">X_</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">Z_</span><span class="p">),</span><span class="w"> </span><span class="nv">Y_</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">Z_</span><span class="p">)</span><span class="w"> </span><span class="p">]$</span><span class="w">      </span><span class="cm">/* undefined at N */</span>
-<span class="nf">phiS</span><span class="p">(</span><span class="nv">X_</span><span class="p">,</span><span class="nv">Y_</span><span class="p">,</span><span class="nv">Z_</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="nv">X_</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">Z_</span><span class="p">),</span><span class="w"> </span><span class="nv">Y_</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">Z_</span><span class="p">)</span><span class="w"> </span><span class="p">]$</span><span class="w">      </span><span class="cm">/* undefined at S */</span>
-
-<span class="cm">/* Their inverses, back onto the sphere */</span>
-<span class="nf">invN</span><span class="p">(</span><span class="nv">a_</span><span class="p">,</span><span class="nv">b_</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">d</span><span class="p">],</span><span class="w"> </span><span class="nv">d</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">a_</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">b_</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">  </span><span class="p">[</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">a_</span><span class="o">/</span><span class="nv">d</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">b_</span><span class="o">/</span><span class="nv">d</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nv">a_</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">b_</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="nv">d</span><span class="w"> </span><span class="p">])$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">"check: φ_N ∘ φ_N⁻¹ = identity"</span><span class="p">)$</span>
-<span class="nv">pt</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">invN</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   φ_N⁻¹(a,b) on the sphere? |p|² = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nv">pt</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">pt</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">pt</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   φ_N(φ_N⁻¹(a,b)) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">phiN</span><span class="p">(</span><span class="nv">pt</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">pt</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">pt</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span><span class="w"> </span><span class="p">))$</span>
-
-<span class="cm">/* The transition map φ_S ∘ φ_N⁻¹ */</span>
-<span class="nv">trans</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">phiS</span><span class="p">(</span><span class="nv">pt</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">pt</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">pt</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"transition map φ_S ∘ φ_N⁻¹ (a,b) = "</span><span class="p">,</span><span class="w"> </span><span class="nv">trans</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   i.e. (a,b) ↦ (a, b)/(a² + b²) — inversion in the unit circle"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   (2.05 met this as z ↦ 1/z̄ )"</span><span class="p">)$</span>
-
-<span class="cm">/* It is smooth wherever it is defined: the only bad point is a = b = 0,</span>
-<span class="cm">   which is the image of the SOUTH pole, excluded from the overlap. */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"its Jacobian:"</span><span class="p">)$</span>
-<span class="nv">J</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="nf">diff</span><span class="p">(</span><span class="nv">trans</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="nv">a</span><span class="p">),</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">trans</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="nv">b</span><span class="p">)],</span>
-<span class="w">           </span><span class="p">[</span><span class="nf">diff</span><span class="p">(</span><span class="nv">trans</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="nv">a</span><span class="p">),</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">trans</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="nv">b</span><span class="p">)])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   J = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">J</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   det J = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">determinant</span><span class="p">(</span><span class="nv">J</span><span class="p">)))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   nonzero except at a = b = 0 — the south pole, not in the overlap."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   So the two charts are smoothly compatible, and S² is a smooth manifold."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>check: φ_N ∘ φ_N⁻¹ = identity
-   φ_N⁻¹(a,b) on the sphere? |p|² =  1
-   φ_N(φ_N⁻¹(a,b)) =  [a,b]
-transition map φ_S ∘ φ_N⁻¹ (a,b) =  [a/(b^2+a^2),b/(b^2+a^2)]
-   i.e. (a,b) ↦ (a, b)/(a² + b²) — inversion in the unit circle
-   (2.05 met this as z ↦ 1/z̄ )
-its Jacobian:
-   J =
-       matrix([(b^2-a^2)/(b^4+2*a^2*b^2+a^4),-((2*a*b)/(b^4+2*a^2*b^2+a^4))],
-              [-((2*a*b)/(b^4+2*a^2*b^2+a^4)),
-               -((b^2-a^2)/(b^4+2*a^2*b^2+a^4))])
-   det J =  -(1/(b^4+2*a^2*b^2+a^4))
-   nonzero except at a = b = 0 — the south pole, not in the overlap.
-   So the two charts are smoothly compatible, and S² is a smooth manifold.</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca9ac4ae">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><em>(Aside: $\det J &lt; 0$, so the two standard stereographic charts induce <strong>opposite</strong> orientations. To orient $S^2$ one composes one of them with a reflection, e.g. $(a,b)\mapsto(a,-b)$. Orientability is exactly the question of whether such a consistent choice exists across a whole atlas — it does for $S^2$, and does not for $\mathbb{RP}^2$, as 2.02 noted.)</em></p>
-<h2 id="2.-Tangent-vectors,-without-arrows">2. Tangent vectors, without arrows<a class="anchor-link" href="#2.-Tangent-vectors,-without-arrows">¶</a></h2><p>On a surface in $\mathbb R^3$ a tangent vector was an arrow in the ambient space, lying in the tangent plane. With the ambient space gone, that definition is unavailable — and the replacement is the one genuinely unintuitive step in the whole subject.</p>
-<p><strong>A tangent vector at $p$ is a derivation</strong>: a linear map $v$ on smooth functions near $p$ satisfying the Leibniz rule</p>
-<p>$$v(fg) = v(f)\,g(p) + f(p)\,v(g).$$</p>
-<p>The motivation: an arrow's only geometric job is to differentiate functions along itself. Directional derivative $\mapsto$ arrow is a bijection in $\mathbb R^n$, so we keep the derivative and discard the arrow. Everything an arrow could do, a derivation does.</p>
-<p><strong>The coordinate basis.</strong> In a chart $(x^1,\dots,x^n)$ the partial derivatives</p>
-<p>$$\frac{\partial}{\partial x^1}\bigg|_p,\;\dots,\;\frac{\partial}{\partial x^n}\bigg|_p$$</p>
-<p>form a basis of $T_pM$, so $\dim T_pM = n$ and a tangent vector is $v = v^i\,\partial_i$ as usual. What is <em>not</em> as usual: the components $v^i$ depend on the chart, and under a change of coordinates they transform by the Jacobian,</p>
-<p>$$\tilde v^j = \frac{\partial \tilde x^j}{\partial x^i}\,v^i .$$</p>
-<p>This is the origin of the index gymnastics of Stage 4. A "vector" is not a list of numbers; it is a list of numbers <em>together with a rule for how they change when the chart changes</em>. Objects transforming that way are called <strong>contravariant</strong>; those transforming by the inverse Jacobian — like the components of $df$ — are <strong>covariant</strong>, and live in the cotangent space $T_p^*M$.</p>
-<p>The metric $g_{ij}$ of 4.01 will be doubly covariant, which is why the line element $g_{ij}dx^idx^j$ comes out chart-independent even though every symbol in it is chart-dependent.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=26395926">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Derivations satisfy Leibniz --- */</span>
-<span class="nf">depends</span><span class="p">([</span><span class="nv">ff</span><span class="p">,</span><span class="w"> </span><span class="nv">gg</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">])$</span>
-<span class="nf">v</span><span class="p">(</span><span class="nv">h</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nv">aa</span><span class="o">*</span><span class="nf">diff</span><span class="p">(</span><span class="nv">h</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">bb</span><span class="o">*</span><span class="nf">diff</span><span class="p">(</span><span class="nv">h</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">)$</span><span class="w">        </span><span class="cm">/* a general tangent vector at a point */</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">"Leibniz rule for v = a ∂/∂x + b ∂/∂y:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   v(fg) − [v(f)·g + f·v(g)] = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">v</span><span class="p">(</span><span class="nv">ff</span><span class="o">*</span><span class="nv">gg</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="nf">v</span><span class="p">(</span><span class="nv">ff</span><span class="p">)</span><span class="o">*</span><span class="nv">gg</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">ff</span><span class="o">*</span><span class="nf">v</span><span class="p">(</span><span class="nv">gg</span><span class="p">))</span><span class="w"> </span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   ✓ — so v is a derivation, and that is all a tangent vector is"</span><span class="p">)$</span>
-
-<span class="cm">/* Linearity too */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   v(αf + βg) − [αv(f) + βv(g)] = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">v</span><span class="p">(</span><span class="nv">al</span><span class="o">*</span><span class="nv">ff</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">be</span><span class="o">*</span><span class="nv">gg</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="nv">al</span><span class="o">*</span><span class="nf">v</span><span class="p">(</span><span class="nv">ff</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">be</span><span class="o">*</span><span class="nf">v</span><span class="p">(</span><span class="nv">gg</span><span class="p">))</span><span class="w"> </span><span class="p">))$</span>
-
-<span class="cm">/* --- Components transform by the Jacobian --- */</span>
-<span class="cm">/* Polar coordinates as a second chart on (part of) the plane. */</span>
-<span class="nf">remove</span><span class="p">([</span><span class="nv">ff</span><span class="p">,</span><span class="nv">gg</span><span class="p">],</span><span class="w"> </span><span class="nv">dependency</span><span class="p">)$</span>
-<span class="nv">xofr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">r</span><span class="o">*</span><span class="nf">cos</span><span class="p">(</span><span class="nv">th</span><span class="p">)$</span><span class="w">   </span><span class="nv">yofr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">r</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">th</span><span class="p">)$</span>
-<span class="nv">Jac</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="nf">diff</span><span class="p">(</span><span class="nv">xofr</span><span class="p">,</span><span class="nv">r</span><span class="p">),</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">xofr</span><span class="p">,</span><span class="nv">th</span><span class="p">)],</span>
-<span class="w">             </span><span class="p">[</span><span class="nf">diff</span><span class="p">(</span><span class="nv">yofr</span><span class="p">,</span><span class="nv">r</span><span class="p">),</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">yofr</span><span class="p">,</span><span class="nv">th</span><span class="p">)])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"chart change (r,θ) → (x,y):  ∂(x,y)/∂(r,θ) = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Jac</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   det = "</span><span class="p">,</span><span class="w"> </span><span class="nf">trigsimp</span><span class="p">(</span><span class="nf">determinant</span><span class="p">(</span><span class="nv">Jac</span><span class="p">)),</span><span class="w"> </span><span class="s">"  — the familiar polar area factor"</span><span class="p">)$</span>
-
-<span class="cm">/* Take the vector field ∂/∂θ and express it in Cartesian components. */</span>
-<span class="cm">/* ∂/∂θ = (∂x/∂θ) ∂/∂x + (∂y/∂θ) ∂/∂y */</span>
-<span class="nv">dth_x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">xofr</span><span class="p">,</span><span class="w"> </span><span class="nv">th</span><span class="p">)$</span><span class="w">  </span><span class="nv">dth_y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">yofr</span><span class="p">,</span><span class="w"> </span><span class="nv">th</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"the field ∂/∂θ in Cartesian components:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   ∂/∂θ = "</span><span class="p">,</span><span class="w"> </span><span class="nv">dth_x</span><span class="p">,</span><span class="w"> </span><span class="s">" ∂/∂x + "</span><span class="p">,</span><span class="w"> </span><span class="nv">dth_y</span><span class="p">,</span><span class="w"> </span><span class="s">" ∂/∂y"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"        = −y ∂/∂x + x ∂/∂y   (substituting x = r cos θ, y = r sin θ)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   — the rotation field, which 1.03 met as the generator of SO(2)"</span><span class="p">)$</span>
-
-<span class="cm">/* Verify by applying both forms to a test function */</span>
-<span class="nv">f_test</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">x</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="o">*</span><span class="nv">y</span><span class="p">$</span>
-<span class="nv">lhs_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="w"> </span><span class="nf">subst</span><span class="p">([</span><span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">xofr</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">yofr</span><span class="p">],</span><span class="w"> </span><span class="nv">f_test</span><span class="p">),</span><span class="w"> </span><span class="nv">th</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nv">rhs_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">subst</span><span class="p">([</span><span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">xofr</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">yofr</span><span class="p">],</span><span class="w"> </span><span class="o">-</span><span class="nv">y</span><span class="o">*</span><span class="nf">diff</span><span class="p">(</span><span class="nv">f_test</span><span class="p">,</span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">x</span><span class="o">*</span><span class="nf">diff</span><span class="p">(</span><span class="nv">f_test</span><span class="p">,</span><span class="nv">y</span><span class="p">))</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"acting on f = x² + 3y:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   ∂/∂θ in polar   : "</span><span class="p">,</span><span class="w"> </span><span class="nv">lhs_</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   (−y∂ₓ + x∂_y) f : "</span><span class="p">,</span><span class="w"> </span><span class="nv">rhs_</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   difference      : "</span><span class="p">,</span><span class="w"> </span><span class="nf">trigsimp</span><span class="p">(</span><span class="nv">lhs_</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">rhs_</span><span class="p">),</span><span class="w"> </span><span class="s">"  ✓ same derivation, two charts"</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Leibniz rule for v = a ∂/∂x + b ∂/∂y:
-   v(fg) − [v(f)·g + f·v(g)] =  0
-   ✓ — so v is a derivation, and that is all a tangent vector is
-   v(αf + βg) − [αv(f) + βv(g)] =  0
-chart change (r,θ) → (x,y):  ∂(x,y)/∂(r,θ) =
-  matrix([cos(th),-(r*sin(th))],[sin(th),r*cos(th)])
-   det =  r   — the familiar polar area factor
-the field ∂/∂θ in Cartesian components:
-   ∂/∂θ =  -(r*sin(th))  ∂/∂x +  r*cos(th)  ∂/∂y
-        = −y ∂/∂x + x ∂/∂y   (substituting x = r cos θ, y = r sin θ)
-   — the rotation field, which 1.03 met as the generator of SO(2)
-acting on f = x² + 3y:
-   ∂/∂θ in polar   :  3*r*cos(th)-2*r^2*cos(th)*sin(th)
-   (−y∂ₓ + x∂_y) f :  3*r*cos(th)-2*r^2*cos(th)*sin(th)
-   difference      :  0   ✓ same derivation, two charts</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=312e43b9">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.-Covectors-and-forms,-in-one-page">3. Covectors and forms, in one page<a class="anchor-link" href="#3.-Covectors-and-forms,-in-one-page">¶</a></h2><p>Dual to $T_pM$ is the <strong>cotangent space</strong> $T_p^*M$, spanned by $dx^1,\dots,dx^n$ with $dx^i(\partial_j) = \delta^i_j$. The differential of a function,</p>
-<p>$$df = \frac{\partial f}{\partial x^i}\,dx^i,$$</p>
-<p>is the model covector: it eats a tangent vector and returns the derivative of $f$ along it, $df(v) = v(f)$.</p>
-<p><strong>Forms</strong> are the alternating multilinear generalisation. A $k$-form is built with the wedge product, which is associative, bilinear and <strong>anticommuting</strong>:</p>
-<p>$$dx \wedge dy = -\,dy\wedge dx, \qquad dx\wedge dx = 0 .$$</p>
-<p>This is the honest version of the cross product from 1.01 — as warned there, what generalises is $\Lambda^k$, and in $\mathbb R^3$ the coincidence $\binom32 = 3$ let a 2-form masquerade as a vector.</p>
-<p>The <strong>exterior derivative</strong> $d$ takes $k$-forms to $(k{+}1)$-forms, agrees with $df$ on functions, and satisfies</p>
-<p>$$d^2 = 0,$$</p>
-<p>which is just equality of mixed partials in disguise. Stokes' theorem, $\int_M d\omega = \int_{\partial M}\omega$, unifies the classical Green/Gauss/Stokes theorems, and de Rham cohomology measures the failure of closed forms ($d\omega = 0$) to be exact ($\omega = d\eta$).</p>
-<p><strong>All of this is developed properly in <a href="https://github.com/cmsd2/topology-journey">topology-journey 3.04–3.06</a>.</strong> Stage 4 uses forms lightly — the volume form $\sqrt{\det g}\,dx^1\wedge\cdots\wedge dx^n$, and the curvature 2-form in 5.05 — so the summary above plus the cross-reference is deliberately all that is offered here.</p>
-<p>One check is worth doing, because $d^2 = 0$ is the engine of everything downstream.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b0ba9099">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- d² = 0 is equality of mixed partials --- */</span>
-<span class="cm">/* Represent a 1-form ω = P dx + Q dy by its coefficient list [P, Q].</span>
-<span class="cm">   Then dω = (∂Q/∂x − ∂P/∂y) dx∧dy, a single coefficient. */</span>
-<span class="nf">depends</span><span class="p">([</span><span class="nv">P</span><span class="p">,</span><span class="w"> </span><span class="nv">Q</span><span class="p">,</span><span class="w"> </span><span class="nv">F</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">])$</span>
-
-<span class="nf">d0</span><span class="p">(</span><span class="nv">f_</span><span class="p">)</span><span class="w">     </span><span class="o">:=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">f_</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">),</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">f_</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">)</span><span class="w"> </span><span class="p">]$</span><span class="w">          </span><span class="cm">/* function → 1-form  */</span>
-<span class="nf">d1</span><span class="p">(</span><span class="nv">om</span><span class="p">)</span><span class="w">     </span><span class="o">:=</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">om</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">om</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">y</span><span class="p">)$</span><span class="w">        </span><span class="cm">/* 1-form  → 2-form  */</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">"for a function F:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   dF        = "</span><span class="p">,</span><span class="w"> </span><span class="nf">d0</span><span class="p">(</span><span class="nv">F</span><span class="p">),</span><span class="w"> </span><span class="s">"  (as coefficients of dx, dy)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   d(dF)     = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">d1</span><span class="p">(</span><span class="nf">d0</span><span class="p">(</span><span class="nv">F</span><span class="p">))</span><span class="w"> </span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   — zero because ∂²F/∂x∂y = ∂²F/∂y∂x.  That is all d² = 0 says."</span><span class="p">)$</span>
-
-<span class="cm">/* A concrete closed-but-not-exact form: the angle form on the punctured plane */</span>
-<span class="nv">om_theta</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="o">-</span><span class="nv">y</span><span class="o">/</span><span class="p">(</span><span class="nv">x</span><span class="o">^</span><span class="mi">2</span><span class="o">+</span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="nv">x</span><span class="o">/</span><span class="p">(</span><span class="nv">x</span><span class="o">^</span><span class="mi">2</span><span class="o">+</span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">]$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"the angle form ω = (−y dx + x dy)/(x² + y²):"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   dω = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">om_theta</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">om_theta</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="nv">y</span><span class="p">)</span><span class="w"> </span><span class="p">),</span>
-<span class="w">      </span><span class="s">"   — closed"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   but ∮ω around the unit circle = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">integrate</span><span class="p">(</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">subst</span><span class="p">([</span><span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">t</span><span class="p">),</span><span class="w"> </span><span class="nv">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">t</span><span class="p">)],</span>
-<span class="w">        </span><span class="nv">om_theta</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="o">-</span><span class="nf">sin</span><span class="p">(</span><span class="nv">t</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">om_theta</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="nf">cos</span><span class="p">(</span><span class="nv">t</span><span class="p">))</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="nv">t</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="w"> </span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   nonzero, so ω is NOT exact: no F on the punctured plane has dF = ω."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"Closed but not exact — the failure is measured by de Rham cohomology,"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"and it detects the hole. This is the same information the Umlaufsatz"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"(3.01) and Gauss–Bonnet (3.08) were reporting, in the language forms use."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>for a function F:
-   dF        =  ['diff(F,x,1),'diff(F,y,1)]   (as coefficients of dx, dy)
-   d(dF)     =  0
-   — zero because ∂²F/∂x∂y = ∂²F/∂y∂x.  That is all d² = 0 says.
-the angle form ω = (−y dx + x dy)/(x² + y²):
-   dω =  0    — closed
-   but ∮ω around the unit circle =  2*%pi
-   nonzero, so ω is NOT exact: no F on the punctured plane has dF = ω.
-Closed but not exact — the failure is measured by de Rham cohomology,
-and it detects the hole. This is the same information the Umlaufsatz
-(3.01) and Gauss–Bonnet (3.08) were reporting, in the language forms use.</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7a6fd42d">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Summary-%E2%80%94-the-vocabulary-Stage-4-assumes">Summary — the vocabulary Stage 4 assumes<a class="anchor-link" href="#Summary-%E2%80%94-the-vocabulary-Stage-4-assumes">¶</a></h2><table>
-<thead>
-<tr>
-<th>Object</th>
-<th>Is</th>
-<th>Transforms</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>chart $\varphi: U \to \mathbb R^n$</td>
-<td>local coordinates</td>
-<td>—</td>
-</tr>
-<tr>
-<td>smooth structure</td>
-<td>atlas with smooth transitions</td>
-<td>—</td>
-</tr>
-<tr>
-<td>tangent vector $v \in T_pM$</td>
-<td>a <strong>derivation</strong>: linear, Leibniz</td>
-<td>by the Jacobian (contravariant)</td>
-</tr>
-<tr>
-<td>$\partial_1,\dots,\partial_n$</td>
-<td>basis of $T_pM$</td>
-<td>—</td>
-</tr>
-<tr>
-<td>covector $\in T_p^*M$</td>
-<td>linear functional on $T_pM$</td>
-<td>by the inverse Jacobian (covariant)</td>
-</tr>
-<tr>
-<td>$k$-form</td>
-<td>alternating, built with $\wedge$</td>
-<td>—</td>
-</tr>
-<tr>
-<td>$d$</td>
-<td>exterior derivative, $d^2 = 0$</td>
-<td>—</td>
-</tr>
-</tbody>
-</table>
-<p>Checked here: the two stereographic charts on $S^2$ are smoothly compatible, with transition map the inversion $(a,b)\mapsto(a,b)/(a^2+b^2)$ and $\det J = -1/(a^2+b^2)^2$ — nonzero on the overlap, and negative, so the charts are oppositely oriented. A general $v = a\partial_x + b\partial_y$ satisfies Leibniz identically. The field $\partial/\partial\theta$ equals $-y\partial_x + x\partial_y$, verified by applying both to a test function. And $d^2 = 0$ reduces to equality of mixed partials, while the angle form is closed with $\oint\omega = 2\pi$ — closed but not exact, detecting the puncture.</p>
-<h2 id="The-one-thing-to-carry-forward">The one thing to carry forward<a class="anchor-link" href="#The-one-thing-to-carry-forward">¶</a></h2><p><strong>A "vector" is components plus a transformation rule.</strong> Nothing in Stage 4 is a bare list of numbers. $g_{ij}$, $\Gamma^k_{ij}$, $R^l_{ijk}$ all carry indices whose position records how they respond to a change of chart, and the whole point of the formalism is that the <em>geometry</em> — lengths, angles, curvature — comes out chart-independent even though every component is chart-dependent.</p>
-<p>The Christoffel symbols are the instructive exception: they carry indices but are <strong>not</strong> a tensor. They transform with an extra inhomogeneous term, which is precisely why they can be made to vanish at a point (normal coordinates, 3.07) — and why curvature, which <em>is</em> a tensor, cannot.</p>
-<h2 id="Next">Next<a class="anchor-link" href="#Next">¶</a></h2><p><strong>4.01 — Riemannian Metrics</strong> puts an inner product on each tangent space and lets it vary smoothly. Everything from 3.03 returns with the ambient space deleted: $E,F,G$ become $g_{ij}$, lengths and areas are computed from $g$ alone, and the sphere, the flat torus and the hyperbolic plane appear as metrics rather than as surfaces in space.</p>
-<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><p>The full development of everything above:</p>
+<p>In <strong>4.01</strong> we add a way to measure lengths and angles, by choosing an inner product on each tangent space.</p>
+<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><p>A star (★) marks a book consulted while writing this notebook.</p>
 <ul>
-<li>★ Lee, J.M. (2011) <em>Introduction to Topological Manifolds</em>. 2nd edn. New York: Springer. Chapters 2–4 for charts, atlases and the topological prerequisites.</li>
-<li>★ Lee, J.M. (2013) <em>Introduction to Smooth Manifolds</em>. 2nd edn. New York: Springer. The standard reference: Chapter 1 (smooth structures), Chapter 3 (tangent vectors as derivations), Chapter 11 (cotangent bundle), Chapter 14 (forms), Chapter 16 (Stokes).</li>
-<li><a href="https://github.com/cmsd2/topology-journey">topology-journey</a> Stage 3 — 3.01 topological manifolds, 3.02 smooth structures, 3.03 tangent and cotangent bundles, 3.04 differential forms, 3.05 de Rham cohomology, 3.06 Stokes' theorem. <strong>This is the companion treatment</strong>; the present notebook exists only to fix notation.</li>
-<li>★ Naber, G.L. (1997) <em>Topology, Geometry, and Gauge Fields</em>. New York: Springer. doi:10.1007/978-1-4757-2742-5. Chapters 1–2, with the physics motivation running alongside.</li>
+<li>★ Lee, J.M. (2011) <em>Introduction to Topological Manifolds</em>. 2nd edn. New York: Springer. Chapters 2 to 4 cover charts and the topology that we have left out.</li>
+<li>★ Lee, J.M. (2013) <em>Introduction to Smooth Manifolds</em>. 2nd edn. New York: Springer. Chapter 1 treats smooth structures, Chapter 3 tangent vectors, Chapter 11 covectors, Chapter 14 differential forms and Chapter 16 Stokes' theorem.</li>
+<li><a href="https://github.com/cmsd2/topology-journey">topology-journey</a>, Stage 3. Notebooks 3.01 to 3.06 develop the material of this one in full.</li>
+<li>★ Naber, G.L. (1997) <em>Topology, Geometry, and Gauge Fields</em>. New York: Springer. doi:10.1007/978-1-4757-2742-5. Chapter 4 covers manifolds, tangent vectors and forms, and Chapter 1 the topology behind them.</li>
 </ul>
-<p>Riemann, B. (1854) <em>Über die Hypothesen, welche der Geometrie zu Grunde liegen</em> is the origin of the whole programme; the manifold concept took another seventy years to reach its modern form, largely through Weyl and Whitney.</p>
-<hr/>
-<p><em>Marked ★ = consulted directly while writing; the rest are standard references given from knowledge, not consulted here. Every code cell in this notebook was executed and its output is the real result; the prose is written from knowledge and checked against these sources where they cover the material.</em></p>
+<p>Riemann proposed a geometry of spaces of any dimension in his lecture of 1854, <em>Über die Hypothesen, welche der Geometrie zu Grunde liegen</em>. The definition of a manifold used here took shape in the first decades of the twentieth century, in work of Weyl and Whitney among others.</p>
 </div>
 </div>
 </div>

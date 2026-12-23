@@ -7773,100 +7773,77 @@ a.anchor-link {
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8dc835e0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fea37391">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="4.05-%E2%80%94-Sectional,-Ricci-and-Scalar-Curvature">4.05 — Sectional, Ricci and Scalar Curvature<a class="anchor-link" href="#4.05-%E2%80%94-Sectional,-Ricci-and-Scalar-Curvature">¶</a></h1><p>4.04 produced a tensor with $\tfrac{1}{12}n^2(n^2-1)$ independent components — 20 in dimension 4. That is too much information to hold at once, so one takes <strong>traces</strong>, each throwing away structure in exchange for legibility.</p>
-<p><strong>Sectional curvature</strong> loses nothing. For a 2-plane $\sigma = \mathrm{span}(X,Y) \subset T_pM$,</p>
-<p>$$K(\sigma) = \frac{Rm(X,Y,Y,X)}{|X|^2|Y|^2 - \langle X,Y\rangle^2}.$$</p>
-<p>This is the Gaussian curvature of the surface swept out by geodesics through $p$ tangent to $\sigma$ — so it is Stage 3's $K$, recovered one plane at a time. Knowing $K(\sigma)$ for <em>every</em> plane determines $Rm$ completely; it is a repackaging, not a reduction.</p>
-<p><strong>Ricci curvature</strong> averages over planes. Contracting the first and last indices,</p>
-<p>$$\mathrm{Ric}_{ij} = R^k_{\;kij},$$</p>
-<p>gives a symmetric 2-tensor with $\tfrac12 n(n+1)$ components — 10 in dimension 4. Geometrically $\mathrm{Ric}(v,v)$ is $(n-1)$ times the average of $K(\sigma)$ over planes containing $v$, and it controls how the <strong>volume</strong> of a small geodesic ball deviates from the Euclidean value. This is the curvature Einstein's field equations are written in.</p>
-<p><strong>Scalar curvature</strong> traces once more:</p>
-<p>$$S = g^{ij}\mathrm{Ric}_{ij},$$</p>
-<p>a single function. For constant sectional curvature $K$,</p>
-<p>$$\mathrm{Ric} = (n-1)K\,g, \qquad S = n(n-1)K.$$</p>
-<p>Each trace discards something. In dimension 2 nothing is lost — one component means $K$, $\mathrm{Ric}$ and $S$ are equivalent. In dimension 3, $\mathrm{Ric}$ has 6 components and so does $Rm$: still no loss. From <strong>dimension 4</strong> the counts diverge, $20 &gt; 10$, and the difference is the <strong>Weyl tensor</strong> — the part of curvature invisible to $\mathrm{Ric}$. That gap is why gravitational waves can travel through empty space.</p>
+<h1 id="4.05:-Sectional,-Ricci-and-Scalar-Curvature">4.05: Sectional, Ricci and Scalar Curvature<a class="anchor-link" href="#4.05:-Sectional,-Ricci-and-Scalar-Curvature">¶</a></h1><p>In 4.04 we defined the curvature tensor $R$. It has 6 independent components in dimension 3 and 20 in dimension 4, and their values depend on the coordinates. That makes them hard to interpret one at a time.</p>
+<p>In this notebook we find quantities built from $R$ that have a geometric meaning. We need them for the rest of Stage 4: the theorems of 4.06 begin from a bound on the Ricci or the sectional curvature, and 4.07 studies the spaces in which the sectional curvature is constant.</p>
+<p>The plan is as follows.</p>
+<ol>
+<li>We assign a curvature to each plane of directions at a point. This is the sectional curvature.</li>
+<li>We average it over the planes that contain a given direction. This gives the Ricci curvature.</li>
+<li>We average over all directions and obtain a single function, the scalar curvature.</li>
+<li>We relate the last two to the volumes of small balls.</li>
+<li>We ask how much of $R$ can be recovered from the averages. The answer depends on the dimension.</li>
+<li>We look at a curved space of dimension 4 whose Ricci curvature is zero.</li>
+</ol>
+<h2 id="1.-The-curvature-of-a-plane">1. The curvature of a plane<a class="anchor-link" href="#1.-The-curvature-of-a-plane">¶</a></h2><p>Let $X$ and $Y$ be linearly independent tangent vectors at $p$. They span a plane in $T_pM$. On a surface we found $\langle R(e_1,e_2)e_2, e_1\rangle = K$ for orthonormal vectors. We use the same expression in any dimension.</p>
+<blockquote>
+<p><strong>Definition.</strong> The <strong>sectional curvature</strong> of the plane spanned by $X$ and $Y$ is
+$$K(X,Y) = \frac{\langle R(X,Y)Y, X\rangle}{|X|^2|Y|^2 - \langle X,Y\rangle^2} .$$</p>
+</blockquote>
+<p><strong>It depends only on the plane.</strong> Let $X' = aX + bY$ and $Y' = cX + dY$ be another basis of the same plane. Since $R(X,Y)$ changes sign when we exchange $X$ and $Y$, we have $R(X',Y') = (ad - bc)\,R(X,Y)$. By relation (b) of 4.04, the pair $Y', X'$ gives a second factor $ad - bc$. So the numerator is multiplied by $(ad-bc)^2$. The denominator is the square of the area of the parallelogram spanned by $X$ and $Y$, and it is multiplied by the same factor.</p>
+<p><strong>Meaning.</strong> The geodesics that leave $p$ in the directions of the plane sweep out a small surface. Its Gaussian curvature at $p$ is $K(X,Y)$. We quote this from Lee (2018), Chapter 8.</p>
+<p><strong>Example: the product $S^2\times\mathbb R$.</strong> A point of this space consists of a point of the unit sphere and a real number $w$, and its metric is</p>
+<p>$$ds^2 = du^2 + \sin^2u\,dv^2 + dw^2 .$$</p>
+<p>Let $e_1 = \partial_u$, $e_2 = \partial_v/\sin u$ and $e_3 = \partial_w$. These are orthonormal. The metric does not depend on $w$ and has no terms that mix $w$ with $u$ and $v$, so every Christoffel symbol with an index $w$ is zero. Therefore $R$ vanishes whenever one of its vectors is $e_3$, and on $e_1, e_2$ it is the curvature tensor of the sphere.</p>
+<p>Now take the plane spanned by $e_1$ and $Y = \cos t\,e_2 + \sin t\,e_3$. Only the part of $Y$ along $e_2$ contributes, and it occurs twice, so</p>
+<p>$$K(e_1, Y) = \cos^2t\;\langle R(e_1,e_2)e_2, e_1\rangle = \cos^2 t .$$</p>
+<p>For $t = 0$ the plane is tangent to the sphere and has curvature 1. For $t = \pi/2$ it contains the line and has curvature 0. At a single point the sectional curvature takes every value between 0 and 1. The next cell checks this with the component formula of 4.04.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d4b612f2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8c3bac54">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"linearalgebra"</span><span class="p">)$</span>
-<span class="nv">ratprint</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="no">false</span><span class="p">$</span>
+<div class="highlight hl-maxima"><pre><span></span><span class="nv">ratprint</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="no">false</span><span class="p">$</span>
+<span class="nf">assume</span><span class="p">(</span><span class="nv">R0</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="no">%pi</span><span class="p">)$</span>
 <span class="nf">ts</span><span class="p">(</span><span class="nv">e</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">trigsimp</span><span class="p">(</span><span class="nv">e</span><span class="p">))$</span>
 
-<span class="nf">christoffel_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">ginv</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span><span class="w">  </span><span class="nv">ginv</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">invert</span><span class="p">(</span><span class="nv">g</span><span class="p">)),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
-<span class="w">    </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">ginv</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">l</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">j</span><span class="p">][</span><span class="nv">l</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span>
-<span class="w">                        </span><span class="o">+</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">l</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span>
-<span class="w">                        </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">l</span><span class="p">])</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="w"> </span><span class="p">),</span>
-<span class="w">    </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
+<span class="cm">/* From 4.04.  G[k][i][j]: Christoffel symbols.  curvature: R^l_{ijk} as [l][i][j][k] */</span>
+<span class="nf">christoffel</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">ginv</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">invert</span><span class="p">(</span><span class="nv">g</span><span class="p">))],</span>
+<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span>
+<span class="w">    </span><span class="nf">ts</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nv">ginv</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">l</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">j</span><span class="p">][</span><span class="nv">l</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">l</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span>
+<span class="w">                       </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">l</span><span class="p">])),</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">))$</span>
+<span class="nf">curvature</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">G</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">christoffel</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)],</span>
+<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span>
+<span class="w">    </span><span class="nf">ts</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span>
+<span class="w">       </span><span class="o">+</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">G</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">G</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">)),</span>
+<span class="w">    </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">))$</span>
 
-<span class="cm">/* R^l_{ijk}, Lee's convention (see 4.04) */</span>
-<span class="nf">riem_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">G</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">G</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">christoffel_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
-<span class="w">    </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span>
-<span class="w">        </span><span class="o">+</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">G</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">G</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">),</span>
-<span class="w">    </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
+<span class="nf">ip</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nv">X</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">g</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">Y</span><span class="p">$</span>
 
-<span class="nf">riem_low_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">Rr</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">Rr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">riem_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
-<span class="w">    </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">g</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">Rr</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">),</span>
-<span class="w">    </span><span class="nv">l</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
+<span class="cm">/* The components of R(X,Y)Z, and the sectional curvature */</span>
+<span class="nf">R_of</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">,</span><span class="w"> </span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">,</span><span class="w"> </span><span class="nv">Z</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">Rm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">curvature</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)],</span>
+<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nv">Rm</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">]</span><span class="o">*</span><span class="nv">X</span><span class="p">[</span><span class="nv">i</span><span class="p">]</span><span class="o">*</span><span class="nv">Y</span><span class="p">[</span><span class="nv">j</span><span class="p">]</span><span class="o">*</span><span class="nv">Z</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">))$</span>
+<span class="nf">sectional</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">,</span><span class="w"> </span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="nf">ts</span><span class="p">(</span><span class="nf">ip</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nf">R_of</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">,</span><span class="w"> </span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">),</span><span class="w"> </span><span class="nv">X</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="nf">ip</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">X</span><span class="p">)</span><span class="o">*</span><span class="nf">ip</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">ip</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">))$</span>
 
-<span class="cm">/* Ric_{ij} = R^k_{kij} : trace on the FIRST upper index and the first lower */</span>
-<span class="nf">ricci_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">Rr</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">Rr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">riem_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">genmatrix</span><span class="p">(</span><span class="w"> </span><span class="nf">lambda</span><span class="p">([</span><span class="nv">i</span><span class="p">,</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">Rr</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">k</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)),</span><span class="w"> </span><span class="nv">n_</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
+<span class="nv">g_sph</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="nv">R0</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">R0</span><span class="o">^</span><span class="mi">2</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">])$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"sphere of radius R0 : K = "</span><span class="p">,</span><span class="w"> </span><span class="nf">sectional</span><span class="p">(</span><span class="nv">g_sph</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]))$</span>
 
-<span class="nf">scalar_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">Rc</span><span class="p">,</span><span class="w"> </span><span class="nv">ginv</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">Rc</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ricci_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">ginv</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">invert</span><span class="p">(</span><span class="nv">g</span><span class="p">)),</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">ginv</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">]</span><span class="o">*</span><span class="nv">Rc</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="nf">assume</span><span class="p">(</span><span class="nv">R0</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="no">%pi</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)$</span>
-
-<span class="cm">/* ---- sphere of radius R₀: constant K = 1/R₀², n = 2 ---- */</span>
-<span class="nv">g_sph</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="nv">R0</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="nv">R0</span><span class="o">^</span><span class="mi">2</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">])$</span>
-<span class="nv">Rc_s</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="nf">ricci_hand</span><span class="p">(</span><span class="nv">g_sph</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="nv">v</span><span class="p">])$</span>
-<span class="nv">S_s</span><span class="w">   </span><span class="o">:</span><span class="w"> </span><span class="nf">scalar_hand</span><span class="p">(</span><span class="nv">g_sph</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="nv">v</span><span class="p">])$</span>
-<span class="nv">K_s</span><span class="w">   </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="nv">R0</span><span class="o">^</span><span class="mi">2</span><span class="p">$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"SPHERE, radius R₀ (n = 2, K = 1/R₀²)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Ric      = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Rc_s</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   (n−1)K g = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">((</span><span class="mi">2</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="nv">K_s</span><span class="o">*</span><span class="nv">g_sph</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   difference = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">Rc_s</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="nv">K_s</span><span class="o">*</span><span class="nv">g_sph</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   S = "</span><span class="p">,</span><span class="w"> </span><span class="nv">S_s</span><span class="p">,</span><span class="w"> </span><span class="s">"     n(n−1)K = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="mi">1</span><span class="o">*</span><span class="nv">K_s</span><span class="p">))$</span>
-
-<span class="cm">/* ---- hyperbolic half-plane: K = −1 ---- */</span>
-<span class="nv">g_hyp</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="o">/</span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="o">/</span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"HYPERBOLIC half-plane (n = 2, K = −1)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Ric = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ricci_hand</span><span class="p">(</span><span class="nv">g_hyp</span><span class="p">,[</span><span class="nv">x</span><span class="p">,</span><span class="nv">y</span><span class="p">]),</span><span class="w"> </span><span class="s">"   = (n−1)K g = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">ratsimp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="o">*</span><span class="nv">g_hyp</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   S   = "</span><span class="p">,</span><span class="w"> </span><span class="nf">scalar_hand</span><span class="p">(</span><span class="nv">g_hyp</span><span class="p">,[</span><span class="nv">x</span><span class="p">,</span><span class="nv">y</span><span class="p">]),</span><span class="w"> </span><span class="s">"     n(n−1)K = "</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="p">)$</span>
-
-<span class="cm">/* ---- unit 3-sphere: the counts start to matter ---- */</span>
-<span class="nv">g_s3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="nf">sin</span><span class="p">(</span><span class="nv">ch</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="nf">sin</span><span class="p">(</span><span class="nv">ch</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">te</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"UNIT 3-SPHERE (n = 3, K = 1)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Ric = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ricci_hand</span><span class="p">(</span><span class="nv">g_s3</span><span class="p">,[</span><span class="nv">ch</span><span class="p">,</span><span class="nv">te</span><span class="p">,</span><span class="nv">ph</span><span class="p">]))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   (n−1)K g = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="nv">g_s3</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   difference = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">ricci_hand</span><span class="p">(</span><span class="nv">g_s3</span><span class="p">,[</span><span class="nv">ch</span><span class="p">,</span><span class="nv">te</span><span class="p">,</span><span class="nv">ph</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">g_s3</span><span class="w"> </span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   S = "</span><span class="p">,</span><span class="w"> </span><span class="nf">scalar_hand</span><span class="p">(</span><span class="nv">g_s3</span><span class="p">,[</span><span class="nv">ch</span><span class="p">,</span><span class="nv">te</span><span class="p">,</span><span class="nv">ph</span><span class="p">]),</span><span class="w"> </span><span class="s">"     n(n−1)K = "</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
-<span class="w">      </span><span class="s">"   (4.04 got 6 from ctensor ✓)"</span><span class="p">)$</span>
+<span class="nv">g_prod</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">])$</span><span class="w">   </span><span class="nv">vp</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">,</span><span class="w"> </span><span class="nv">w</span><span class="p">]$</span>
+<span class="nv">Kt</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">sectional</span><span class="p">(</span><span class="nv">g_prod</span><span class="p">,</span><span class="w"> </span><span class="nv">vp</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">t</span><span class="p">)</span><span class="o">/</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">),</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">t</span><span class="p">)])$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"S^2 x R, plane at angle t : K = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Kt</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   other planes:  K(e_2, e_3) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">sectional</span><span class="p">(</span><span class="nv">g_prod</span><span class="p">,</span><span class="w"> </span><span class="nv">vp</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]))$</span>
 </pre></div>
 </div>
 </div>
@@ -7879,365 +7856,186 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>SPHERE, radius R₀ (n = 2, K = 1/R₀²)
-   Ric      =  matrix([1,0],[0,sin(u)^2])
-   (n−1)K g =  matrix([1,0],[0,sin(u)^2])
-   difference =  matrix([0,0],[0,0])
-   S =  2/R0^2      n(n−1)K =  2/R0^2
-HYPERBOLIC half-plane (n = 2, K = −1)
-   Ric =  matrix([-(1/y^2),0],[0,-(1/y^2)])    = (n−1)K g =
-         matrix([-(1/y^2),0],[0,-(1/y^2)])
-   S   =  -2      n(n−1)K =  -2
-UNIT 3-SPHERE (n = 3, K = 1)
-   Ric =  matrix([2,0,0],[0,2*sin(ch)^2,0],[0,0,2*sin(ch)^2*sin(te)^2])
-   (n−1)K g =  matrix([2,0,0],[0,2*sin(ch)^2,0],[0,0,2*sin(ch)^2*sin(te)^2])
-   difference =  matrix([0,0,0],[0,0,0],[0,0,0])
-   S =  6      n(n−1)K =  6    (4.04 got 6 from ctensor ✓)</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d36163c9">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Sectional curvature of an arbitrary 2-plane --- */</span>
-<span class="cm">/* NOTE: named secK, not sec — `sec` is Maxima's secant, and defining over it</span>
-<span class="cm">   fails with "function name cannot be a built-in operator or special symbol".</span>
-<span class="cm">   Same family of trap as `col`, `orbit`, `diag` elsewhere in this repo. */</span>
-<span class="nf">ip</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">]</span><span class="o">*</span><span class="nv">X</span><span class="p">[</span><span class="nv">i</span><span class="p">]</span><span class="o">*</span><span class="nv">Y</span><span class="p">[</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nf">length</span><span class="p">(</span><span class="nv">X</span><span class="p">)),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nf">length</span><span class="p">(</span><span class="nv">X</span><span class="p">))</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="nf">secK</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">,</span><span class="w"> </span><span class="nv">X</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">Rm</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">,</span><span class="w"> </span><span class="nv">num</span><span class="p">,</span><span class="w"> </span><span class="nv">den</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">Rm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">riem_low_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span>
-<span class="w">  </span><span class="nv">num</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span>
-<span class="w">          </span><span class="nv">Rm</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">][</span><span class="nv">l</span><span class="p">]</span><span class="o">*</span><span class="nv">X</span><span class="p">[</span><span class="nv">i</span><span class="p">]</span><span class="o">*</span><span class="nv">Y</span><span class="p">[</span><span class="nv">j</span><span class="p">]</span><span class="o">*</span><span class="nv">Y</span><span class="p">[</span><span class="nv">k</span><span class="p">]</span><span class="o">*</span><span class="nv">X</span><span class="p">[</span><span class="nv">l</span><span class="p">],</span>
-<span class="w">        </span><span class="nv">l</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span>
-<span class="w">  </span><span class="nv">den</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ip</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="nv">X</span><span class="p">,</span><span class="nv">X</span><span class="p">)</span><span class="o">*</span><span class="nf">ip</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="nv">Y</span><span class="p">,</span><span class="nv">Y</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">ip</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="nv">X</span><span class="p">,</span><span class="nv">Y</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span>
-<span class="w">  </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nv">num</span><span class="o">/</span><span class="nv">den</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="cm">/* sanity: on the sphere every plane is the whole tangent space, K = 1/R₀² */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"sphere, the only plane span(∂u,∂v):  K = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">secK</span><span class="p">(</span><span class="nv">g_sph</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="nv">v</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]))$</span>
-
-<span class="cm">/* --- A product: S² × ℝ, coords (u, v, w), g = diag(1, sin²u, 1) --- */</span>
-<span class="nv">g_prod</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])$</span>
-<span class="nv">vp</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">,</span><span class="w"> </span><span class="nv">w</span><span class="p">]$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"PRODUCT  S²(1) × ℝ,  g = "</span><span class="p">,</span><span class="w"> </span><span class="nv">g_prod</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K(∂u, ∂v) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">secK</span><span class="p">(</span><span class="nv">g_prod</span><span class="p">,</span><span class="w"> </span><span class="nv">vp</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]),</span>
-<span class="w">      </span><span class="s">"    the spherical factor"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K(∂u, ∂w) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">secK</span><span class="p">(</span><span class="nv">g_prod</span><span class="p">,</span><span class="w"> </span><span class="nv">vp</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]),</span>
-<span class="w">      </span><span class="s">"    a plane containing the flat direction"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K(∂v, ∂w) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">secK</span><span class="p">(</span><span class="nv">g_prod</span><span class="p">,</span><span class="w"> </span><span class="nv">vp</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]))$</span>
-
-<span class="cm">/* a one-parameter family of planes tilting from the sphere into ℝ */</span>
-<span class="nv">Xt</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">]$</span>
-<span class="nv">Yt</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">t</span><span class="p">)</span><span class="o">/</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">),</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">t</span><span class="p">)]$</span><span class="w">          </span><span class="cm">/* unit, orthogonal to Xt */</span>
-<span class="nv">Kt</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">trigsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">secK</span><span class="p">(</span><span class="nv">g_prod</span><span class="p">,</span><span class="w"> </span><span class="nv">vp</span><span class="p">,</span><span class="w"> </span><span class="nv">Xt</span><span class="p">,</span><span class="w"> </span><span class="nv">Yt</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   tilting the second vector by angle t out of the sphere:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K(t) = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Kt</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      t = 0     : "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">subst</span><span class="p">(</span><span class="nv">t</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">Kt</span><span class="p">)))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      t = π/4   : "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">subst</span><span class="p">(</span><span class="nv">t</span><span class="o">=</span><span class="no">%pi</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nv">Kt</span><span class="p">)))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      t = π/2   : "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">subst</span><span class="p">(</span><span class="nv">t</span><span class="o">=</span><span class="no">%pi</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nv">Kt</span><span class="p">)))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   sectional curvature runs continuously from 1 down to 0."</span><span class="p">)$</span>
-
-<span class="cm">/* --- Ricci as the average of sectional curvatures --- */</span>
-<span class="nv">Rc_p</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ricci_hand</span><span class="p">(</span><span class="nv">g_prod</span><span class="p">,</span><span class="w"> </span><span class="nv">vp</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Ric = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Rc_p</span><span class="p">,</span><span class="w"> </span><span class="s">"   — degenerate: the ℝ direction has Ric(∂w,∂w) = 0"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   S   = "</span><span class="p">,</span><span class="w"> </span><span class="nf">scalar_hand</span><span class="p">(</span><span class="nv">g_prod</span><span class="p">,</span><span class="w"> </span><span class="nv">vp</span><span class="p">),</span><span class="w"> </span><span class="s">"   (= the sphere's S; ℝ adds nothing)"</span><span class="p">)$</span>
-<span class="nv">avg</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">integrate</span><span class="p">(</span><span class="nv">Kt</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   average of K over the planes containing ∂u : "</span><span class="p">,</span><span class="w"> </span><span class="nv">avg</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   (n−1)·average = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">((</span><span class="mi">3</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="nv">avg</span><span class="p">),</span>
-<span class="w">      </span><span class="s">"     Ric(∂u,∂u) = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Rc_p</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="s">"  ✓"</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>sphere, the only plane span(∂u,∂v):  K =  1/R0^2
-PRODUCT  S²(1) × ℝ,  g =  matrix([1,0,0],[0,sin(u)^2,0],[0,0,1])
-   K(∂u, ∂v) =  1     the spherical factor
-   K(∂u, ∂w) =  0     a plane containing the flat direction
-   K(∂v, ∂w) =  0
-   tilting the second vector by angle t out of the sphere:
-   K(t) =  cos(t)^2
-      t = 0     :  1
-      t = π/4   :  1/2
-      t = π/2   :  0
-   sectional curvature runs continuously from 1 down to 0.
-   Ric =  matrix([1,0,0],[0,sin(u)^2,0],[0,0,0])
-            — degenerate: the ℝ direction has Ric(∂w,∂w) = 0
-   S   =  2    (= the sphere's S; ℝ adds nothing)
-   average of K over the planes containing ∂u :  1/2
-   (n−1)·average =  1      Ric(∂u,∂u) =  1   ✓</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3bfc60c4">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- The Einstein tensor  G = Ric − (S/2) g  --- */</span>
-<span class="nf">einstein_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">ricci_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="nv">vars</span><span class="p">)</span>
-<span class="w">                                   </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="nf">scalar_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="nv">vars</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nv">g</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">"Einstein tensor in dimension 2:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   sphere     : "</span><span class="p">,</span><span class="w"> </span><span class="nf">einstein_hand</span><span class="p">(</span><span class="nv">g_sph</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="nv">v</span><span class="p">]))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   hyperbolic : "</span><span class="p">,</span><span class="w"> </span><span class="nf">einstein_hand</span><span class="p">(</span><span class="nv">g_hyp</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="nv">y</span><span class="p">]))$</span>
-
-<span class="cm">/* a general surface of revolution — no constant-curvature assumption */</span>
-<span class="nf">depends</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="p">)$</span>
-<span class="nv">g_rev</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="nv">f</span><span class="o">^</span><span class="mi">2</span><span class="p">])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   a general surface of revolution, g = "</span><span class="p">,</span><span class="w"> </span><span class="nv">g_rev</span><span class="p">,</span><span class="w"> </span><span class="s">" with f = f(u):"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      K   = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="o">-</span><span class="nf">diff</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="nv">u</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="nv">f</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="s">"   (= −f''/f, as 3.05 found)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      Ric = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ricci_hand</span><span class="p">(</span><span class="nv">g_rev</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="nv">v</span><span class="p">]))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      S   = "</span><span class="p">,</span><span class="w"> </span><span class="nf">scalar_hand</span><span class="p">(</span><span class="nv">g_rev</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="nv">v</span><span class="p">]))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      G   = "</span><span class="p">,</span><span class="w"> </span><span class="nf">einstein_hand</span><span class="p">(</span><span class="nv">g_rev</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="nv">v</span><span class="p">]))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"G vanishes identically in dimension 2, for ANY metric: with only one"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"curvature component, Ric = K g and S = 2K, so Ric − (S/2)g = 0."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"The Einstein field equations G = 8πT would then force T = 0 — which is"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"why there is no 2-dimensional general relativity worth the name."</span><span class="p">)$</span>
-<span class="nf">remove</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">dependency</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Einstein tensor in dimension 2:
-   sphere     :  matrix([0,0],[0,0])
-   hyperbolic :  matrix([0,0],[0,0])
-   a general surface of revolution, g =
-  matrix([1,0],[0,f^2])  with f = f(u):
-      K   =  -('diff(f,u,2)/f)    (= −f''/f, as 3.05 found)
-      Ric =  matrix([-('diff(f,u,2)/f),0],[0,-(f*'diff(f,u,2))])
-      S   =  -((2*'diff(f,u,2))/f)
-      G   =  matrix([0,0],[0,0])
-G vanishes identically in dimension 2, for ANY metric: with only one
-curvature component, Ric = K g and S = 2K, so Ric − (S/2)g = 0.
-The Einstein field equations G = 8πT would then force T = 0 — which is
-why there is no 2-dimensional general relativity worth the name.</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4a28b64e">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Dimension 4: Ricci-flat is not flat --- */</span>
-<span class="cm">/* The Schwarzschild metric, in coordinates (t, r, θ, φ).  6.02 treats it</span>
-<span class="cm">   properly; here it is only needed as an example of a metric with</span>
-<span class="cm">   Ric = 0 and Rm ≠ 0. */</span>
-<span class="nf">assume</span><span class="p">(</span><span class="nv">r</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">M</span><span class="p">,</span><span class="w"> </span><span class="nv">M</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">te</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">te</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="no">%pi</span><span class="p">)$</span>
-<span class="nv">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">M</span><span class="o">/</span><span class="nv">r</span><span class="p">$</span>
-<span class="nv">g_sch</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="o">-</span><span class="nv">h</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
-<span class="w">               </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="nv">h</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span>
-<span class="w">               </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">r</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span>
-<span class="w">               </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">r</span><span class="o">^</span><span class="mi">2</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">te</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">])$</span>
-<span class="nv">vsch</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">tt</span><span class="p">,</span><span class="w"> </span><span class="nv">r</span><span class="p">,</span><span class="w"> </span><span class="nv">te</span><span class="p">,</span><span class="w"> </span><span class="nv">ph</span><span class="p">]$</span>
-
-<span class="nv">Rc_sch</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ricci_hand</span><span class="p">(</span><span class="nv">g_sch</span><span class="p">,</span><span class="w"> </span><span class="nv">vsch</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"SCHWARZSCHILD, dimension 4"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Ric = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Rc_sch</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   S   = "</span><span class="p">,</span><span class="w"> </span><span class="nf">scalar_hand</span><span class="p">(</span><span class="nv">g_sch</span><span class="p">,</span><span class="w"> </span><span class="nv">vsch</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   vacuum: Ric = 0, so the Einstein equations G = 0 are satisfied."</span><span class="p">)$</span>
-
-<span class="nv">Rm_sch</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">riem_low_hand</span><span class="p">(</span><span class="nv">g_sch</span><span class="p">,</span><span class="w"> </span><span class="nv">vsch</span><span class="p">)$</span>
-<span class="nv">nz</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">i</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">j</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">k</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">l</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">Rm_sch</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">][</span><span class="nv">l</span><span class="p">])</span><span class="w"> </span><span class="o">#</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">nz</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">nz</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   but Rm has "</span><span class="p">,</span><span class="w"> </span><span class="nv">nz</span><span class="p">,</span><span class="w"> </span><span class="s">" non-zero components out of 256:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      Rm_trtr = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">Rm_sch</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">][</span><span class="mi">2</span><span class="p">][</span><span class="mi">1</span><span class="p">]))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      Rm_θφφθ = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">Rm_sch</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">4</span><span class="p">][</span><span class="mi">4</span><span class="p">][</span><span class="mi">3</span><span class="p">]))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Curvature is emphatically not zero.  Spacetime outside a star is"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   curved; it is only the Ricci part that vanishes."</span><span class="p">)$</span>
-
-<span class="cm">/* Where does the cancellation actually happen?  In the trace itself. */</span>
-<span class="nv">Rr_sch</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">riem_hand</span><span class="p">(</span><span class="nv">g_sch</span><span class="p">,</span><span class="w"> </span><span class="nv">vsch</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Ric_rr = Σₖ R^k_{k r r}, term by term:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      "</span><span class="p">,</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">Rr_sch</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">k</span><span class="p">][</span><span class="mi">2</span><span class="p">][</span><span class="mi">2</span><span class="p">]),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      one positive term of size 2M cancels two negative ones of size M."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Ric_θθ = Σₖ R^k_{k θ θ}:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      "</span><span class="p">,</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">Rr_sch</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">k</span><span class="p">][</span><span class="mi">3</span><span class="p">][</span><span class="mi">3</span><span class="p">]),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      same pattern, opposite arrangement."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Radial stretching is exactly balanced by transverse squeezing —"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   a tidally distorted ball of dust changes shape but not volume."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Ric measures volume change, so it vanishes; Rm measures shape"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   change, so it does not."</span><span class="p">)$</span>
-
-<span class="cm">/* A caveat on sectional curvature in Lorentzian signature */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   (Sectional curvature needs care here.  For the plane span(∂t,∂r)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"    the denominator |X|²|Y|² − ⟨X,Y⟩² = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">g_sch</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="nv">g_sch</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">2</span><span class="p">]),</span>
-<span class="w">      </span><span class="s">", which is negative:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"    the plane is timelike.  The formula K(∂t,∂r) = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">secK</span><span class="p">(</span><span class="nv">g_sch</span><span class="p">,</span><span class="w"> </span><span class="nv">vsch</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">])),</span>
-<span class="w">      </span><span class="s">" therefore returns the"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"    same sign as K(∂θ,∂φ) = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">secK</span><span class="p">(</span><span class="nv">g_sch</span><span class="p">,</span><span class="w"> </span><span class="nv">vsch</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])),</span>
-<span class="w">      </span><span class="s">" even though Rm_trtr and Rm_θφφθ have"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"    opposite signs.  In Lorentzian signature the sign of K is not"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"    comparable across planes of different causal character.)"</span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"Counts in dimension 4:  Rm has 20 independent components,"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"Ric has 10.  The remaining "</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="s">" make up the WEYL tensor, the"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"part of curvature that survives in vacuum.  Gravitational waves"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"are Weyl curvature propagating through Ric = 0 regions."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>SCHWARZSCHILD, dimension 4
-   Ric =  matrix([0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0])
-   S   =  0
-   vacuum: Ric = 0, so the Einstein equations G = 0 are satisfied.
-   but Rm has  24  non-zero components out of 256:
-      Rm_trtr =  -((2*M)/r^3)
-      Rm_θφφθ =  2*M*r*sin(te)^2
-   Curvature is emphatically not zero.  Spacetime outside a star is
-   curved; it is only the Ricci part that vanishes.
-   Ric_rr = Σₖ R^k_{k r r}, term by term:
-       [(2*M)/(r^3-2*M*r^2),0,-(M/(r^3-2*M*r^2)),-(M/(r^3-2*M*r^2))]
-      one positive term of size 2M cancels two negative ones of size M.
-   Ric_θθ = Σₖ R^k_{k θ θ}:
-       [-(M/r),-(M/r),0,(2*M)/r]
-      same pattern, opposite arrangement.
-   Radial stretching is exactly balanced by transverse squeezing —
-   a tidally distorted ball of dust changes shape but not volume.
-   Ric measures volume change, so it vanishes; Rm measures shape
-   change, so it does not.
-   (Sectional curvature needs care here.  For the plane span(∂t,∂r)
-    the denominator |X|²|Y|² − ⟨X,Y⟩² =  -1 , which is negative:
-    the plane is timelike.  The formula K(∂t,∂r) =
-  (2*M)/r^3  therefore returns the
-    same sign as K(∂θ,∂φ) =  (2*M)/r^3  even though Rm_trtr and Rm_θφφθ have
-    opposite signs.  In Lorentzian signature the sign of K is not
-    comparable across planes of different causal character.)
-Counts in dimension 4:  Rm has 20 independent components,
-Ric has 10.  The remaining  10  make up the WEYL tensor, the
-part of curvature that survives in vacuum.  Gravitational waves
-are Weyl curvature propagating through Ric = 0 regions.</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=82259d9b">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Why scalar curvature is a volume statement --- */</span>
-<span class="cm">/* The volume of a small geodesic ball of radius ρ obeys</span>
-<span class="cm">      Vol(ρ) = ω_n ρⁿ ( 1 − S ρ²/(6(n+2)) + O(ρ⁴) ),</span>
-<span class="cm">   so S is precisely the leading correction to Euclidean volume.  On the</span>
-<span class="cm">   sphere of radius R₀ the exact area of a geodesic disc is known, so the</span>
-<span class="cm">   expansion can be checked rather than asserted. */</span>
-<span class="nv">area_exact</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="o">*</span><span class="nv">R0</span><span class="o">^</span><span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">rho</span><span class="o">/</span><span class="nv">R0</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"sphere of radius R₀, geodesic disc of radius ρ:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   exact area  = "</span><span class="p">,</span><span class="w"> </span><span class="nv">area_exact</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Taylor to ρ⁴: "</span><span class="p">,</span><span class="w"> </span><span class="nf">expand</span><span class="p">(</span><span class="nf">taylor</span><span class="p">(</span><span class="nv">area_exact</span><span class="p">,</span><span class="w"> </span><span class="nv">rho</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)))$</span>
-
-<span class="nv">Kv</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="nv">R0</span><span class="o">^</span><span class="mi">2</span><span class="p">$</span>
-<span class="nv">Sv</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">Kv</span><span class="p">$</span><span class="w">                       </span><span class="cm">/* n = 2, S = n(n−1)K */</span>
-<span class="nv">pred</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="no">%pi</span><span class="o">*</span><span class="nv">rho</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">Sv</span><span class="o">*</span><span class="nv">rho</span><span class="o">^</span><span class="mi">2</span><span class="o">/</span><span class="p">(</span><span class="mi">6</span><span class="o">*</span><span class="p">(</span><span class="mi">2</span><span class="o">+</span><span class="mi">2</span><span class="p">)))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   predicted   = ω₂ρ²(1 − Sρ²/(6·4)) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">expand</span><span class="p">(</span><span class="nv">pred</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   difference to O(ρ⁴) = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">expand</span><span class="p">(</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">taylor</span><span class="p">(</span><span class="nv">area_exact</span><span class="p">,</span><span class="w"> </span><span class="nv">rho</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">pred</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"Positive S ⟹ balls are smaller than Euclidean; negative S ⟹ larger."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"On the hyperbolic plane, S = −2, and geodesic discs grow"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"exponentially — the fact behind 2.06's crowded tessellations."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>sphere of radius R₀, geodesic disc of radius ρ:
-   exact area  =  2*%pi*R0^2*(1-cos(rho/R0))
-   Taylor to ρ⁴:  %pi*rho^2-(%pi*rho^4)/(12*R0^2)
-   predicted   = ω₂ρ²(1 − Sρ²/(6·4)) =  %pi*rho^2-(%pi*rho^4)/(12*R0^2)
-   difference to O(ρ⁴) =  0
-Positive S ⟹ balls are smaller than Euclidean; negative S ⟹ larger.
-On the hyperbolic plane, S = −2, and geodesic discs grow
-exponentially — the fact behind 2.06's crowded tessellations.</pre>
+<pre>sphere of radius R0 : K =  1/R0^2
+S^2 x R, plane at angle t : K =  cos(t)^2
+   other planes:  K(e_2, e_3) =  0</pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0d26dd86">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09d0f561">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><p>$$K(\sigma) \;\xrightarrow{\;\text{average}\;}\; \mathrm{Ric} \;\xrightarrow{\;\text{trace}\;}\; S$$</p>
-<p><strong>Constant curvature, verified in two dimensions and three.</strong> For the sphere, the hyperbolic plane and the unit 3-sphere, $\mathrm{Ric} - (n-1)Kg$ came out identically zero and $S = n(n-1)K$ exactly. The 3-sphere's $S = 6$ matches the value 4.04 obtained independently from <code>ctensor</code>.</p>
-<p><strong>Where the traces lose information.</strong> $S^2 \times \mathbb{R}$ makes it concrete. Tilting a plane out of the spherical factor by an angle $t$ gives $K(t) = \cos^2 t$, running smoothly from 1 to 0 — a whole range of sectional curvatures at one point. Ricci keeps only the average: $\mathrm{Ric}(\partial_u,\partial_u) = 2 \cdot \tfrac12 = 1$, computed here by literally integrating $K(t)$ over the circle of planes. And $S = 2$, the same scalar as the plain sphere, so the flat $\mathbb{R}$ factor is invisible at that level of resolution.</p>
-<p>$\mathrm{Ric}$ is also <em>degenerate</em> here — $\mathrm{Ric}(\partial_w,\partial_w) = 0$ — which is how a product with a flat factor announces itself.</p>
-<p><strong>Dimension 2 is degenerate in a different way.</strong> The Einstein tensor $G = \mathrm{Ric} - \tfrac{S}{2}g$ was computed for a <em>general</em> surface of revolution, with no constant-curvature assumption, and vanished identically. With one curvature component there is nothing for $G$ to be. There is no two-dimensional general relativity.</p>
-<p><strong>Dimension 4, and the gap.</strong> Schwarzschild has $\mathrm{Ric} = 0$ exactly and yet 24 non-zero Riemann components. The cancellation is visible term by term in the trace: $\mathrm{Ric}_{rr}$ is one $+2M$ against two $-M$, and $\mathrm{Ric}_{\theta\theta}$ the same pattern rearranged. Radial stretching balances transverse squeezing, so a falling ball of dust is distorted in shape but not in volume — and volume is exactly what $\mathrm{Ric}$ measures.</p>
+<p>We lose nothing by passing from $R$ to the sectional curvatures. If two tensors have the symmetries of 4.04 and give the same $K(X,Y)$ for every plane, then they are equal. The proof is algebraic and we quote it from Lee (2018), Chapter 8. We shall use this fact in 4.07.</p>
+<h2 id="2.-Ricci-curvature">2. Ricci curvature<a class="anchor-link" href="#2.-Ricci-curvature">¶</a></h2><p>A space of dimension $n$ has many planes at each point. To obtain something simpler we fix one direction and average over the planes that contain it.</p>
+<p>Let $v$ be a unit vector at $p$, and choose an orthonormal basis $e_1, \dots, e_n$ of $T_pM$ with $e_1 = v$. We add the sectional curvatures of the $n-1$ planes spanned by $v$ and another basis vector:</p>
+<p>$$K(v,e_2) + K(v,e_3) + \dots + K(v,e_n) = \sum_{a=1}^n\langle R(e_a,v)v, e_a\rangle .$$</p>
+<p>The term with $a = 1$ is zero, so we may include it. The right-hand side is the trace of the linear map $W \mapsto R(W,v)v$, and a trace does not depend on the choice of basis. This suggests the general definition.</p>
+<blockquote>
+<p><strong>Definition.</strong> The <strong>Ricci curvature</strong> $\mathrm{Ric}(Y,Z)$ is the trace of the linear map $W \mapsto R(W,Y)Z$. In coordinates
+$$\mathrm{Ric}_{ij} = R^k_{\;kij} .$$</p>
+</blockquote>
+<p>By relation (d) of 4.04, $\mathrm{Ric}(Y,Z) = \mathrm{Ric}(Z,Y)$. It is therefore a symmetric tensor, like the metric, with $\tfrac12n(n+1)$ independent components.</p>
+<p><strong>Ricci curvature as an average.</strong> For a unit vector $v$ we have shown that $\mathrm{Ric}(v,v)$ is the sum of the sectional curvatures of $n-1$ perpendicular planes through $v$. The sum is the same for every orthonormal basis that contains $v$. Averaging over all these bases, we find that $\mathrm{Ric}(v,v)$ is $n-1$ times the average of $K$ over all planes that contain $v$.</p>
+<p><strong>The example again.</strong> In $S^2\times\mathbb R$ the planes that contain $e_1$ have $K = \cos^2t$, whose average over a full turn is $\tfrac12$. With $n = 3$ this gives $\mathrm{Ric}(e_1,e_1) = 2\cdot\tfrac12 = 1$. Every plane that contains $e_3$ has curvature 0, so $\mathrm{Ric}(e_3,e_3) = 0$.</p>
+<p><strong>Constant sectional curvature.</strong> If every plane at $p$ has the same curvature $K$, then $\mathrm{Ric}(v,v) = (n-1)K$ for every unit vector $v$. A symmetric bilinear form is determined by its values on pairs of equal vectors, so</p>
+<p>$$\mathrm{Ric} = (n-1)\,K\,g .$$</p>
+<h2 id="3.-Scalar-curvature">3. Scalar curvature<a class="anchor-link" href="#3.-Scalar-curvature">¶</a></h2><p>We can average once more, over the direction $v$. For an orthonormal basis we set</p>
+<p>$$S = \sum_a\mathrm{Ric}(e_a,e_a) = \sum_{a\ne b}K(e_a,e_b) .$$</p>
+<p>This is again a trace and does not depend on the basis. In coordinates it is $S = g^{ij}\,\mathrm{Ric}_{ij}$, and we call it the <strong>scalar curvature</strong>. Each plane of the basis is counted twice, so on a surface $S = 2K$. If the sectional curvature is constant, then</p>
+<p>$$S = n(n-1)K .$$</p>
+<p>The next cell computes both quantities for the sphere, the half-plane, the unit 3-sphere and the product $S^2\times\mathbb R$. The 3-sphere is the set of points in $\mathbb R^4$ at distance 1 from the origin. In coordinates like the spherical coordinates of $S^2$ its metric is</p>
+<p>$$ds^2 = d\chi^2 + \sin^2\chi\,\bigl(d\theta^2 + \sin^2\theta\,d\varphi^2\bigr) .$$</p>
+<p>For the 3-sphere we compare the result with Maxima's <code>ctensor</code> package.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cc59f7ae">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nf">ricci_of</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">Rm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">curvature</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)],</span>
+<span class="w">  </span><span class="nf">genmatrix</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nf">ts</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nv">Rm</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">k</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">))),</span><span class="w"> </span><span class="nv">n</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">))$</span>
+<span class="nf">scalar_of</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">Rc</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ricci_of</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">invert</span><span class="p">(</span><span class="nv">g</span><span class="p">))],</span>
+<span class="w">  </span><span class="nf">ts</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nv">h</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">]</span><span class="o">*</span><span class="nv">Rc</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">)))$</span>
+
+<span class="nf">report</span><span class="p">(</span><span class="nv">name</span><span class="p">,</span><span class="w"> </span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">,</span><span class="w"> </span><span class="nv">K</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">)],</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="nv">name</span><span class="p">,</span><span class="w"> </span><span class="s">":  Ric - (n-1)K g = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">ricci_of</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="nv">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="nv">K</span><span class="o">*</span><span class="nv">g</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"   S = "</span><span class="p">,</span><span class="w"> </span><span class="nf">scalar_of</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="s">"   n(n-1)K = "</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="o">*</span><span class="p">(</span><span class="nv">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="nv">K</span><span class="p">))$</span>
+
+<span class="nv">g_hyp</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="o">/</span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">])$</span>
+<span class="nv">g_s3</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">ch</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">ch</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">te</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">])$</span>
+<span class="nf">report</span><span class="p">(</span><span class="s">"sphere of radius R0"</span><span class="p">,</span><span class="w"> </span><span class="nv">g_sph</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="nv">R0</span><span class="o">^</span><span class="mi">2</span><span class="p">)$</span>
+<span class="nf">report</span><span class="p">(</span><span class="s">"half-plane         "</span><span class="p">,</span><span class="w"> </span><span class="nv">g_hyp</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">],</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)$</span>
+<span class="nf">report</span><span class="p">(</span><span class="s">"unit 3-sphere      "</span><span class="p">,</span><span class="w"> </span><span class="nv">g_s3</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">ch</span><span class="p">,</span><span class="w"> </span><span class="nv">te</span><span class="p">,</span><span class="w"> </span><span class="nv">ph</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">)$</span>
+
+<span class="nf">print</span><span class="p">(</span><span class="s">"S^2 x R :  Ric = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ricci_of</span><span class="p">(</span><span class="nv">g_prod</span><span class="p">,</span><span class="w"> </span><span class="nv">vp</span><span class="p">),</span><span class="w"> </span><span class="s">"   S = "</span><span class="p">,</span><span class="w"> </span><span class="nf">scalar_of</span><span class="p">(</span><span class="nv">g_prod</span><span class="p">,</span><span class="w"> </span><span class="nv">vp</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   2 * (average of K over planes containing e_1) = "</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nf">integrate</span><span class="p">(</span><span class="nv">Kt</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="p">))$</span>
+
+<span class="nf">load</span><span class="p">(</span><span class="nv">ctensor</span><span class="p">)$</span>
+<span class="nv">dim</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">3</span><span class="p">$</span><span class="w">   </span><span class="nv">ct_coords</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">ch</span><span class="p">,</span><span class="w"> </span><span class="nv">te</span><span class="p">,</span><span class="w"> </span><span class="nv">ph</span><span class="p">]$</span><span class="w">   </span><span class="nv">lg</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">g_s3</span><span class="p">$</span>
+<span class="nf">cmetric</span><span class="p">(</span><span class="no">false</span><span class="p">)$</span><span class="w">  </span><span class="nf">christof</span><span class="p">(</span><span class="no">false</span><span class="p">)$</span><span class="w">  </span><span class="nf">riemann</span><span class="p">(</span><span class="no">false</span><span class="p">)$</span><span class="w">  </span><span class="nf">ricci</span><span class="p">(</span><span class="no">false</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"unit 3-sphere, S from ctensor : "</span><span class="p">,</span><span class="w"> </span><span class="nf">trigsimp</span><span class="p">(</span><span class="nf">scurvature</span><span class="p">()))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>sphere of radius R0 :  Ric - (n-1)K g =  matrix([0,0],[0,0])    S =  2/R0^2
+                      n(n-1)K =  2/R0^2
+half-plane          :  Ric - (n-1)K g =  matrix([0,0],[0,0])    S =  -2
+                      n(n-1)K =  -2
+unit 3-sphere       :  Ric - (n-1)K g =  matrix([0,0,0],[0,0,0],[0,0,0])
+                      S =  6    n(n-1)K =  6
+S^2 x R :  Ric =  matrix([1,0,0],[0,sin(u)^2,0],[0,0,0])    S =  2
+   2 * (average of K over planes containing e_1) =  1
+unit 3-sphere, S from ctensor :  6</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d37adcbb">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>For the three spaces of constant curvature the difference is the zero matrix, and $S = n(n-1)K$. The unit 3-sphere has $S = 6$, and <code>ctensor</code> gives the same value.</p>
+<p>The product $S^2\times\mathbb R$ has $S = 2$, which is also the scalar curvature of $S^2$. The scalar curvature alone does not distinguish directions, and so it cannot show that one direction of the product is flat. The Ricci curvature does show it, because $\mathrm{Ric}(e_3,e_3) = 0$.</p>
+<h2 id="4.-Curvature-and-volume">4. Curvature and volume<a class="anchor-link" href="#4.-Curvature-and-volume">¶</a></h2><p>A circle of radius $\rho$ on a sphere is shorter than one of the same radius in the plane, and it encloses a smaller area. The Ricci and scalar curvature express this in every dimension.</p>
+<p>Take normal coordinates at $p$ (4.03). The volume element at the point with coordinates $x$ is</p>
+<p>$$\sqrt{\det g} = 1 - \tfrac16\,\mathrm{Ric}_{ij}\,x^ix^j + O(|x|^3) .$$</p>
+<p>We quote this expansion. It comes from the second-order terms of the metric in normal coordinates, which we computed for two surfaces in 4.03. It says that $\mathrm{Ric}(v,v)$ controls how volume changes as we move away from $p$ in the direction $v$.</p>
+<p>We can deduce the volume of a small ball. In normal coordinates the geodesic ball of radius $\rho$ is the ordinary ball $|x| \le \rho$. Let $\omega_n$ be the volume of the unit ball in $\mathbb R^n$. By symmetry the integral of $x^ix^j$ over the ball is zero for $i \ne j$, and for $i = j$ it is</p>
+<p>$$\frac1n\int_{|x|\le\rho}|x|^2\,dx = \frac1n\int_0^\rho s^2\,n\,\omega_n s^{n-1}\,ds = \frac{\omega_n\,\rho^{n+2}}{n+2} .$$</p>
+<p>At $p$ we have $g_{ij} = \delta_{ij}$, so the sum of the $\mathrm{Ric}_{ii}$ is $S$, and</p>
+<p>$$\mathrm{Vol}(\rho) = \omega_n\rho^n\Bigl(1 - \frac{S}{6(n+2)}\,\rho^2 + \cdots\Bigr) .$$</p>
+<p>Where $S$ is positive, small balls have less volume than in Euclidean space. Where $S$ is negative, they have more.</p>
+<p>We check this on three spaces where the exact volume is known. A disc of radius $\rho$ has area $2\pi R_0^2\,(1 - \cos(\rho/R_0))$ on the sphere and $2\pi(\cosh\rho - 1)$ on the hyperbolic plane. In the unit 3-sphere the sphere of radius $s$ about $p$ has area $4\pi\sin^2s$, which we integrate from 0 to $\rho$.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c226e141">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nf">assume</span><span class="p">(</span><span class="nv">rho</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)$</span>
+<span class="cm">/* Volume of a small ball from the formula, with om = volume of the Euclidean unit ball */</span>
+<span class="nf">small_ball</span><span class="p">(</span><span class="nv">n</span><span class="p">,</span><span class="w"> </span><span class="nv">om</span><span class="p">,</span><span class="w"> </span><span class="nv">S</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">expand</span><span class="p">(</span><span class="nv">om</span><span class="o">*</span><span class="nv">rho</span><span class="o">^</span><span class="nv">n</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">S</span><span class="o">*</span><span class="nv">rho</span><span class="o">^</span><span class="mi">2</span><span class="o">/</span><span class="p">(</span><span class="mi">6</span><span class="o">*</span><span class="p">(</span><span class="nv">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">))))$</span>
+
+<span class="nf">compare</span><span class="p">(</span><span class="nv">name</span><span class="p">,</span><span class="w"> </span><span class="nv">exact</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">,</span><span class="w"> </span><span class="nv">om</span><span class="p">,</span><span class="w"> </span><span class="nv">S</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="nv">name</span><span class="p">,</span><span class="w"> </span><span class="s">":  exact volume = "</span><span class="p">,</span><span class="w"> </span><span class="nf">expand</span><span class="p">(</span><span class="nf">taylor</span><span class="p">(</span><span class="nv">exact</span><span class="p">,</span><span class="w"> </span><span class="nv">rho</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">)),</span><span class="w"> </span><span class="s">" + ..."</span><span class="p">),</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"      formula minus exact, up to rho^"</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s">" : "</span><span class="p">,</span>
+<span class="w">        </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">small_ball</span><span class="p">(</span><span class="nv">n</span><span class="p">,</span><span class="w"> </span><span class="nv">om</span><span class="p">,</span><span class="w"> </span><span class="nv">S</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">taylor</span><span class="p">(</span><span class="nv">exact</span><span class="p">,</span><span class="w"> </span><span class="nv">rho</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">))))$</span>
+
+<span class="nf">compare</span><span class="p">(</span><span class="s">"sphere, radius R0"</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="o">*</span><span class="nv">R0</span><span class="o">^</span><span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">rho</span><span class="o">/</span><span class="nv">R0</span><span class="p">)),</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="no">%pi</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">/</span><span class="nv">R0</span><span class="o">^</span><span class="mi">2</span><span class="p">)$</span>
+<span class="nf">compare</span><span class="p">(</span><span class="s">"hyperbolic plane "</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="o">*</span><span class="p">(</span><span class="nf">cosh</span><span class="p">(</span><span class="nv">rho</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="no">%pi</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="p">)$</span>
+<span class="nf">compare</span><span class="p">(</span><span class="s">"unit 3-sphere    "</span><span class="p">,</span><span class="w"> </span><span class="nf">integrate</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="no">%pi</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">s</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nv">s</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">rho</span><span class="p">),</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="o">*</span><span class="no">%pi</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">)$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>sphere, radius R0 :  exact volume =  %pi*rho^2-(%pi*rho^4)/(12*R0^2)  + ...
+      formula minus exact, up to rho^ 4  :  0
+hyperbolic plane  :  exact volume =  (%pi*rho^4)/12+%pi*rho^2  + ...
+      formula minus exact, up to rho^ 4  :  0
+unit 3-sphere     :  exact volume =  (4*%pi*rho^3)/3-(4*%pi*rho^5)/15  + ...
+      formula minus exact, up to rho^ 5  :  0</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3ba441e7">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The formula agrees with the exact volume to the order claimed in all three cases.</p>
+<h2 id="5.-How-much-do-the-averages-keep?">5. How much do the averages keep?<a class="anchor-link" href="#5.-How-much-do-the-averages-keep?">¶</a></h2><p>We now compare the information in $R$, $\mathrm{Ric}$ and $S$ at a point.</p>
+<p><strong>Dimension 2.</strong> There is one plane, so $K$ determines everything: $\mathrm{Ric} = Kg$ and $S = 2K$.</p>
+<p><strong>Dimension 3.</strong> The tensors $R$ and $\mathrm{Ric}$ both have 6 independent components, and in fact $\mathrm{Ric}$ determines $R$. To see this, take an orthonormal basis and write $K_{12} = K(e_1,e_2)$, and so on. Then</p>
+<p>$$\mathrm{Ric}_{11} = K_{12} + K_{13}, \qquad \mathrm{Ric}_{22} = K_{12} + K_{23}, \qquad \mathrm{Ric}_{33} = K_{13} + K_{23} .$$</p>
+<p>We can solve these for the sectional curvatures, for example</p>
+<p>$$K_{12} = \tfrac12\bigl(\mathrm{Ric}_{11} + \mathrm{Ric}_{22} - \mathrm{Ric}_{33}\bigr) .$$</p>
+<p>This works in every orthonormal basis, so $\mathrm{Ric}$ determines the curvature of every plane, and by the result quoted in section 1 it determines $R$. In particular, a space of dimension 3 with $\mathrm{Ric} = 0$ is flat.</p>
+<p><strong>Dimension 4.</strong> Here $R$ has 20 independent components and $\mathrm{Ric}$ has 10. The other 10 cannot be recovered from $\mathrm{Ric}$. They form a tensor called the <strong>Weyl tensor</strong>, which is the part of $R$ whose traces are all zero.</p>
 <table>
 <thead>
 <tr>
-<th>dimension</th>
-<th>$Rm$</th>
+<th>$n$</th>
+<th>$R$</th>
 <th>$\mathrm{Ric}$</th>
-<th>Weyl</th>
+<th>Weyl tensor</th>
 </tr>
 </thead>
 <tbody>
@@ -8257,22 +8055,156 @@ exponentially — the fact behind 2.06's crowded tessellations.</pre>
 <td>4</td>
 <td>20</td>
 <td>10</td>
-<td><strong>10</strong></td>
+<td>10</td>
 </tr>
 </tbody>
 </table>
-<p>Below dimension 4 the Weyl tensor is zero, so Ricci-flat means flat and gravity cannot propagate in vacuum. From dimension 4 it does not, and gravitational waves exist.</p>
-<p><strong>A signature warning, hit while writing this.</strong> The sectional-curvature formula returned the <em>same</em> sign for the $(t,r)$ and $(\theta,\varphi)$ planes of Schwarzschild despite $Rm_{trtr}$ and $Rm_{\theta\varphi\varphi\theta}$ having opposite signs — because the $(t,r)$ plane is timelike and its normalising denominator is $-1$. In Lorentzian signature the sign of $K(\sigma)$ is not comparable across planes of different causal character. The first draft of this notebook asserted "equal and opposite" and the printed output said otherwise.</p>
-<p><strong>Scalar curvature is a statement about volume.</strong> $\mathrm{Vol}(\rho) = \omega_n\rho^n(1 - \tfrac{S\rho^2}{6(n+2)} + O(\rho^4))$. Checked against the exact geodesic-disc area on the sphere, $2\pi R_0^2(1-\cos(\rho/R_0))$: the two agree to $O(\rho^4)$ with difference zero.</p>
-<h2 id="Next">Next<a class="anchor-link" href="#Next">¶</a></h2><p><strong>4.06 — Jacobi Fields and Comparison</strong> turns these curvatures into statements about geodesics. The Jacobi equation $\ddot J + R(J,\dot\gamma)\dot\gamma = 0$ governs how neighbouring geodesics separate — the same equation as geodesic deviation in relativity — and gives the precise conditions under which a geodesic stops minimising.</p>
-<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><ul>
-<li>★ Lee, J.M. (2018) <em>Introduction to Riemannian Manifolds</em>. Cham: Springer. doi:10.1007/978-3-319-91755-9. Chapter 8 for sectional, Ricci and scalar curvature and the constant-curvature identities; Chapter 7 §"The Ricci Identity" for the decomposition into Weyl and Ricci parts.</li>
-<li>do Carmo, M.P. (1992) <em>Riemannian Geometry</em>. Boston: Birkhäuser. Chapter 4 §3, and Chapter 4 exercises for the volume expansion.</li>
-<li>★ Callahan, J.J. (2000) <em>The Geometry of Spacetime</em>. New York: Springer. doi:10.1007/978-1-4757-6736-0. Chapters 6–8 for Schwarzschild, tidal forces and the physical reading of $\mathrm{Ric} = 0$.</li>
-<li>Besse, A.L. (1987) <em>Einstein Manifolds</em>. Berlin: Springer. The reference work on metrics with $\mathrm{Ric} = \lambda g$; well beyond this journey, but the place the subject goes.</li>
+<p>In dimension 2 the symmetric tensor $\mathrm{Ric}$ would have 3 components in general, but it is always a multiple of $g$, and we have counted that multiple.</p>
+<p><strong>The Einstein tensor.</strong> One combination of these quantities has a name of its own,</p>
+<p>$$G = \mathrm{Ric} - \tfrac12\,S\,g .$$</p>
+<p>It appears in Einstein's equations for gravitation, which we use in 6.02. In dimension 2 we have $G = Kg - \tfrac12(2K)g = 0$ for every metric. The next cell confirms this for a general surface of revolution, with $ds^2 = du^2 + f(u)^2dv^2$, and recovers the curvature $K_{12} = 1$ of $S^2\times\mathbb R$ from its Ricci tensor.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=17e2cc3a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nf">einstein_of</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">ricci_of</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">scalar_of</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="o">*</span><span class="nv">g</span><span class="p">)$</span>
+
+<span class="nf">depends</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">u</span><span class="p">)$</span>
+<span class="nv">g_rev</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">f</span><span class="o">^</span><span class="mi">2</span><span class="p">])$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"surface of revolution:  Ric = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ricci_of</span><span class="p">(</span><span class="nv">g_rev</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">]),</span><span class="w"> </span><span class="s">"   S = "</span><span class="p">,</span><span class="w"> </span><span class="nf">scalar_of</span><span class="p">(</span><span class="nv">g_rev</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">]))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   Einstein tensor = "</span><span class="p">,</span><span class="w"> </span><span class="nf">einstein_of</span><span class="p">(</span><span class="nv">g_rev</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">]))$</span>
+<span class="nf">remove</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">dependency</span><span class="p">)$</span>
+
+<span class="cm">/* Ricci tensor of S^2 x R in the orthonormal basis e_1, e_2, e_3 */</span>
+<span class="nv">E</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="nf">sin</span><span class="p">(</span><span class="nv">u</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">])$</span>
+<span class="nv">Rc</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ts</span><span class="p">(</span><span class="nv">E</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">ricci_of</span><span class="p">(</span><span class="nv">g_prod</span><span class="p">,</span><span class="w"> </span><span class="nv">vp</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">E</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"S^2 x R:  Ric in an orthonormal basis = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Rc</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   K_12 = "</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nv">Rc</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">Rc</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">Rc</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">3</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span>
+<span class="w">      </span><span class="s">"   K_13 = "</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nv">Rc</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">Rc</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">Rc</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">2</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span>
+<span class="w">      </span><span class="s">"   K_23 = "</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nv">Rc</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">Rc</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">Rc</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span><span class="p">)$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>surface of revolution:  Ric =
+                              matrix([-('diff(f,u,2)/f),0],
+                                     [0,-(f*'diff(f,u,2))])    S =
+                              -((2*'diff(f,u,2))/f)
+   Einstein tensor =  matrix([0,0],[0,0])
+S^2 x R:  Ric in an orthonormal basis =  matrix([1,0,0],[0,1,0],[0,0,0])
+   K_12 =  1    K_13 =  0    K_23 =  0</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b9f15f20">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="6.-A-curved-space-with-zero-Ricci-curvature">6. A curved space with zero Ricci curvature<a class="anchor-link" href="#6.-A-curved-space-with-zero-Ricci-curvature">¶</a></h2><p>In dimension 4 a space can be curved and still have $\mathrm{Ric} = 0$. The best-known example comes from general relativity, and we need to extend our definition of a metric slightly to describe it.</p>
+<p>In relativity a point is an event, with one coordinate $t$ for time and three for space. The metric is still a symmetric matrix $g_{ij}$ with an inverse, but we allow $\langle v,v\rangle$ to be negative for some vectors. We ask that an orthogonal basis have one vector with $\langle v,v\rangle &lt; 0$ and three with $\langle v,v\rangle &gt; 0$. Such a metric is called <strong>Lorentzian</strong>. The Levi-Civita connection and the formulas for $R$, $\mathrm{Ric}$ and $S$ used only the inverse of $g$, so they apply without change.</p>
+<p>The <strong>Schwarzschild metric</strong> describes the space and time outside a spherical star of mass $M$. In units chosen so that the speed of light and the constant of gravitation are both 1, it is</p>
+<p>$$ds^2 = -\Bigl(1 - \frac{2M}r\Bigr)dt^2 + \Bigl(1 - \frac{2M}r\Bigr)^{-1}dr^2 + r^2\,d\theta^2 + r^2\sin^2\theta\,d\varphi^2 \qquad (r &gt; 2M) .$$</p>
+<p>We take it as given here. In 6.02 we derive it from the condition $\mathrm{Ric} = 0$ and study its geodesics.</p>
+<p>The coordinate vectors are orthogonal. The next cell computes the Ricci tensor and the sectional curvature of each of the six coordinate planes. The formula of section 1 still makes sense for these planes, because its denominator is not zero.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4c6d78af">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nf">assume</span><span class="p">(</span><span class="nv">M</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">M</span><span class="p">,</span><span class="w"> </span><span class="nv">te</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">te</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="no">%pi</span><span class="p">)$</span>
+<span class="nv">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">M</span><span class="o">/</span><span class="nv">r</span><span class="p">$</span>
+<span class="nv">g_sch</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="o">-</span><span class="nv">h</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="nv">h</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">r</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">r</span><span class="o">^</span><span class="mi">2</span><span class="o">*</span><span class="nf">sin</span><span class="p">(</span><span class="nv">te</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">])$</span>
+<span class="nv">vs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">tt</span><span class="p">,</span><span class="w"> </span><span class="nv">r</span><span class="p">,</span><span class="w"> </span><span class="nv">te</span><span class="p">,</span><span class="w"> </span><span class="nv">ph</span><span class="p">]$</span><span class="w">   </span><span class="nv">name</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s">"t"</span><span class="p">,</span><span class="w"> </span><span class="s">"r"</span><span class="p">,</span><span class="w"> </span><span class="s">"theta"</span><span class="p">,</span><span class="w"> </span><span class="s">"phi"</span><span class="p">]$</span>
+
+<span class="nf">print</span><span class="p">(</span><span class="s">"Ric = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ricci_of</span><span class="p">(</span><span class="nv">g_sch</span><span class="p">,</span><span class="w"> </span><span class="nv">vs</span><span class="p">),</span><span class="w"> </span><span class="s">"   S = "</span><span class="p">,</span><span class="w"> </span><span class="nf">scalar_of</span><span class="p">(</span><span class="nv">g_sch</span><span class="p">,</span><span class="w"> </span><span class="nv">vs</span><span class="p">))$</span>
+
+<span class="nv">Rs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">curvature</span><span class="p">(</span><span class="nv">g_sch</span><span class="p">,</span><span class="w"> </span><span class="nv">vs</span><span class="p">)$</span><span class="w">   </span><span class="nv">id</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ident</span><span class="p">(</span><span class="mi">4</span><span class="p">)$</span>
+<span class="nv">comps</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">flatten</span><span class="p">(</span><span class="nv">Rs</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"non-zero components of R: "</span><span class="p">,</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nf">delete</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">comps</span><span class="p">)),</span><span class="w"> </span><span class="s">" out of "</span><span class="p">,</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">comps</span><span class="p">))$</span>
+
+<span class="cm">/* Sectional curvature of the plane of coordinates a, b: g is diagonal, so only R^a_{abb} is needed */</span>
+<span class="nf">Kab</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ts</span><span class="p">(</span><span class="nv">Rs</span><span class="p">[</span><span class="nv">a</span><span class="p">][</span><span class="nv">a</span><span class="p">][</span><span class="nv">b</span><span class="p">][</span><span class="nv">b</span><span class="p">]</span><span class="o">/</span><span class="nv">g_sch</span><span class="p">[</span><span class="nv">b</span><span class="p">][</span><span class="nv">b</span><span class="p">])$</span>
+<span class="k">for</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"   K("</span><span class="p">,</span><span class="w"> </span><span class="nv">name</span><span class="p">[</span><span class="nv">a</span><span class="p">],</span><span class="w"> </span><span class="s">","</span><span class="p">,</span><span class="w"> </span><span class="nv">name</span><span class="p">[</span><span class="nv">b</span><span class="p">],</span><span class="w"> </span><span class="s">") = "</span><span class="p">,</span><span class="w"> </span><span class="nf">Kab</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"sum of K over the three planes that contain each direction: "</span><span class="p">,</span>
+<span class="w">      </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nf">Kab</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">),</span><span class="w"> </span><span class="nv">b</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)),</span><span class="w"> </span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Ric =  matrix([0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0])    S =  0
+non-zero components of R:  24  out of  256
+   K( t , r ) =  (2*M)/r^3
+   K( t , theta ) =  -(M/r^3)
+   K( t , phi ) =  -(M/r^3)
+   K( r , theta ) =  -(M/r^3)
+   K( r , phi ) =  -(M/r^3)
+   K( theta , phi ) =  (2*M)/r^3
+sum of K over the three planes that contain each direction:  [0,0,0,0]</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ee02939f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The Ricci tensor is zero, but 24 components of $R$ are not. The sectional curvatures show how this happens. Two of the six planes have curvature $2M/r^3$, and four have curvature $-M/r^3$:</p>
+<p>$$K(t,r) = K(\theta,\varphi) = \frac{2M}{r^3}, \qquad K(t,\theta) = K(t,\varphi) = K(r,\theta) = K(r,\varphi) = -\frac M{r^3} .$$</p>
+<p>Each coordinate direction lies in one plane of the first kind and two of the second, so the three curvatures add up to zero. The calculation of section 2 also works for an orthogonal basis of a Lorentzian metric, and gives $\mathrm{Ric}(v,v)$ as $\langle v,v\rangle$ times this sum. So $\mathrm{Ric}(v,v) = 0$ for each coordinate direction $v$, as the matrix shows.</p>
+<p>Physically, the condition $\mathrm{Ric} = 0$ is Einstein's equation for empty space, and the curvature that remains is all in the Weyl tensor. It describes the tidal forces near the star, which we study in 6.02. This needs dimension 4 at least. By the argument of section 5, which carries over to Lorentzian metrics, in dimension 3 an empty region of space and time would be flat.</p>
+<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><ul>
+<li>The sectional curvature $K(X,Y)$ assigns a number to each plane in the tangent space. We proved that it depends only on the plane. Together the sectional curvatures determine $R$, which we quoted.</li>
+<li>$\mathrm{Ric}(v,v)$, for a unit vector $v$, is the sum of the sectional curvatures of $n-1$ perpendicular planes through $v$, and equals $n-1$ times their average over all planes containing $v$.</li>
+<li>The scalar curvature $S$ is the trace of $\mathrm{Ric}$. For constant sectional curvature, $\mathrm{Ric} = (n-1)Kg$ and $S = n(n-1)K$. We proved this, and checked it on two surfaces and the 3-sphere, where $S = 6$.</li>
+<li>A small ball of radius $\rho$ has volume $\omega_n\rho^n\bigl(1 - \tfrac{S}{6(n+2)}\rho^2 + \cdots\bigr)$. We deduced this from a quoted expansion of the volume element, and checked it on three spaces.</li>
+<li>In dimension 3 the Ricci tensor determines $R$. In dimension 4 it does not, and the remaining part is the Weyl tensor.</li>
+<li>The Schwarzschild metric has $\mathrm{Ric} = 0$ and $R \ne 0$. We verified this by computation.</li>
 </ul>
-<hr/>
-<p><em>Marked ★ = consulted directly while writing; the rest are standard references given from knowledge, not consulted here. Every code cell was executed; the Schwarzschild signature error described above was caught by comparing printed output against the prose, not by inspection.</em></p>
+<p>In <strong>4.06</strong> we use these curvatures to study how neighbouring geodesics approach or separate, and what a bound on the curvature says about the whole space.</p>
+<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><p>A star (★) marks a book consulted while writing this notebook.</p>
+<ul>
+<li>★ Lee, J.M. (2018) <em>Introduction to Riemannian Manifolds</em>. Cham: Springer. doi:10.1007/978-3-319-91755-9. Chapter 7 covers the Ricci and scalar curvature and the Weyl tensor, and Chapter 8 the sectional curvature.</li>
+<li>do Carmo, M.P. (1992) <em>Riemannian Geometry</em>. Boston: Birkhäuser. Chapter 4 defines the same curvatures.</li>
+<li>★ Callahan, J.J. (2000) <em>The Geometry of Spacetime</em>. New York: Springer. doi:10.1007/978-1-4757-6736-0. Chapter 7 covers tidal forces and the equation $\mathrm{Ric} = 0$, and Chapter 8 the Schwarzschild metric.</li>
+<li>Besse, A.L. (1987) <em>Einstein Manifolds</em>. Berlin: Springer. An advanced reference on metrics with $\mathrm{Ric} = \lambda g$ for a constant $\lambda$.</li>
+</ul>
 </div>
 </div>
 </div>
