@@ -7773,120 +7773,76 @@ a.anchor-link {
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=091d9ec0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aa3b5ecd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="6.04-%E2%80%94-Complex-and-K%C3%A4hler-Geometry">6.04 — Complex and Kähler Geometry<a class="anchor-link" href="#6.04-%E2%80%94-Complex-and-K%C3%A4hler-Geometry">¶</a></h1><p>4.01 put a metric on a manifold. 6.03 put a symplectic form on one. This notebook puts <strong>both, plus a complex structure</strong>, and demands they agree.</p>
-<p><strong>Complex structure.</strong> An almost complex structure is a bundle map $J: TM \to TM$ with $J^2 = -\mathrm{id}$ — multiplication by $i$, done real-linearly. It forces even dimension, since $\det(J)^2 = \det(-I) = (-1)^{2n}$ and no real $J$ with $J^2 = -I$ exists in odd dimension.</p>
-<p>$J$ is <strong>integrable</strong> — genuinely coming from holomorphic coordinates — iff its Nijenhuis tensor vanishes (Newlander–Nirenberg). On a surface every $J$ is integrable, which is why every orientable surface with a metric is a <strong>Riemann surface</strong>.</p>
-<p><strong>The three structures.</strong></p>
-<p>$$g \text{ (metric)}, \qquad \omega \text{ (symplectic)}, \qquad J \text{ (complex)},$$</p>
-<p>compatible when $\omega(X,Y) = g(JX,Y)$ and $g(JX,JY) = g(X,Y)$. <strong>Any two determine the third.</strong> A manifold carrying all three, compatibly, with $J$ integrable and $d\omega = 0$, is <strong>Kähler</strong>.</p>
-<p>That is a strong condition, and where it holds, three subjects coincide: Riemannian geometry, symplectic geometry and complex analysis are describing the same object.</p>
-<p><strong>The Kähler potential.</strong> Locally $\omega = \tfrac{i}{2}\partial\bar\partial K$ for a real function $K$, so the entire metric comes from <strong>one scalar function</strong>. Compare Stage 4, where a metric needs $\tfrac12 n(n+1)$ independent components. The Fubini–Study metric on $\mathbb{CP}^n$ is the standard example, with</p>
-<p>$$K = \log\big(1 + |z|^2\big).$$</p>
-<p><strong>Where the journey has already been here.</strong></p>
-<table>
-<thead>
-<tr>
-<th>earlier</th>
-<th>now</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2.05 Möbius maps on the Riemann sphere</td>
-<td>$\mathbb{CP}^1$ with its complex structure</td>
-</tr>
-<tr>
-<td>2.07 the round $S^2$</td>
-<td>the Fubini–Study metric on $\mathbb{CP}^1$</td>
-</tr>
-<tr>
-<td>5.03 $\mathbb{CP}^n = SU(n+1)/S(U(n){\times}U(1))$</td>
-<td>the same space, now with its metric</td>
-</tr>
-<tr>
-<td>6.03 symplectic forms</td>
-<td>$\omega$, here compatible with a metric</td>
-</tr>
-</tbody>
-</table>
-<p>Stereographic projection (2.05) and the Fubini–Study metric turn out to be the same construction seen twice, and this notebook checks that they agree.</p>
+<h1 id="6.04:-Complex-and-K%C3%A4hler-Geometry">6.04: Complex and Kähler Geometry<a class="anchor-link" href="#6.04:-Complex-and-K%C3%A4hler-Geometry">¶</a></h1><p>In 4.01 we put a metric on a manifold, and in 6.03 we put a symplectic form on one. In this notebook we add a third structure, which lets us multiply a tangent vector by $i$. We then ask what follows when the three fit together.</p>
+<p>We have met one space with all three. In 2.05 we described the sphere as the complex plane with one more point, and the maps $z\mapsto(az+b)/(cz+d)$ act on it. The sphere also has its round metric, and its area form is a symplectic form. We shall see that one function, $\log(1+|z|^2)$, produces both the metric and the area form, and that the same formula works in higher dimensions.</p>
+<p>The plan is as follows.</p>
+<ol>
+<li>We define the derivative of a function of a complex variable, and the functions that have one.</li>
+<li>We define complex manifolds, starting from the sphere.</li>
+<li>We describe multiplication by $i$ on tangent vectors, without coordinates.</li>
+<li>We combine it with a metric, and define Kähler manifolds.</li>
+<li>We show how a Kähler metric comes from a single function.</li>
+<li>We carry this out for the sphere, and then for complex projective space.</li>
+</ol>
+<h2 id="1.-Holomorphic-functions">1. Holomorphic functions<a class="anchor-link" href="#1.-Holomorphic-functions">¶</a></h2><p>Let $f$ be a function of $z = x+iy$ with complex values. We would like to define its derivative as in real calculus, by</p>
+<p>$$f'(z) = \lim_{h\to0}\frac{f(z+h)-f(z)}{h} .$$</p>
+<p>Here $h$ is a complex number, and it can approach 0 from any direction. The limit must be the same for all of them.</p>
+<p><strong>Example.</strong> For $f(z) = z^2$ the quotient is $2z+h$, which tends to $2z$ from every direction. For $f(z) = \bar z$ the quotient is $\bar h/h$. This is $1$ when $h$ is real and $-1$ when $h$ is imaginary, so there is no limit. The function $\bar z$ has no derivative in this sense at any point, although its real and imaginary parts $x$ and $-y$ are as smooth as possible.</p>
+<blockquote>
+<p><strong>Definition.</strong> A function on an open subset of $\mathbb C$ is <strong>holomorphic</strong> if the limit above exists at every point.</p>
+</blockquote>
+<p><strong>A test.</strong> Suppose that $f$ has continuous partial derivatives $f_x$ and $f_y$. If $h$ is real, the quotient tends to $f_x$. If $h = ik$ with $k$ real, it tends to $f_y/i = -if_y$. So a holomorphic function satisfies $f_x = -if_y$, or</p>
+<p>$$f_x + if_y = 0 .$$</p>
+<p>Conversely, for small $h = a+ib$ the change in $f$ is $af_x + bf_y$ up to terms small compared with $h$. If $f_y = if_x$, this is $(a+ib)f_x = hf_x$, so the limit exists and equals $f_x$. The equation is therefore equivalent to being holomorphic. If $f = u+iv$, its real and imaginary parts are the Cauchy-Riemann equations $u_x = v_y$, $u_y = -v_x$ of 2.05.</p>
+<p><strong>The operators $\partial/\partial z$ and $\partial/\partial\bar z$.</strong> We can write a function of $x$ and $y$ in terms of $z$ and $\bar z$, using $x = \tfrac12(z+\bar z)$ and $y = \tfrac1{2i}(z-\bar z)$. The chain rule then suggests the definitions</p>
+<p>$$\frac{\partial f}{\partial z} = \frac12\bigl(f_x - if_y\bigr), \qquad \frac{\partial f}{\partial\bar z} = \frac12\bigl(f_x + if_y\bigr) .$$</p>
+<p>They obey the sum and product rules, and they give</p>
+<p>$$\frac{\partial z}{\partial z} = 1, \quad \frac{\partial\bar z}{\partial z} = 0, \quad \frac{\partial z}{\partial\bar z} = 0, \quad \frac{\partial\bar z}{\partial\bar z} = 1 .$$</p>
+<p>So we may differentiate as if $z$ and $\bar z$ were independent variables. For example $\partial|z|^2/\partial\bar z = \partial(z\bar z)/\partial\bar z = z$. By the test above, $f$ is holomorphic when $\partial f/\partial\bar z = 0$, that is, when its formula does not contain $\bar z$. One more identity will be useful:</p>
+<p>$$\frac{\partial^2f}{\partial z\,\partial\bar z} = \frac14\bigl(f_{xx}+f_{yy}\bigr) . \tag{1}$$</p>
+<p><strong>What a holomorphic function does near a point.</strong> We have $f(z+h)\approx f(z)+f'(z)h$. Multiplication by the complex number $f'(z)$ is a rotation combined with a scaling, as we saw in 2.05. So, where $f'(z)\neq0$, a small square goes to a figure that is close to a square. For a function that is not holomorphic it goes in general to a figure close to some other parallelogram.</p>
+<p>The next cell computes $\partial f/\partial\bar z$ for three functions, and draws a grid of squares with its images under $z^2$ and under $z+\tfrac12\bar z$. We look at the shape of the small cells.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ee0d064d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8013eb61">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"linearalgebra"</span><span class="p">)$</span>
+<div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"ax-plots"</span><span class="p">)$</span>
 <span class="nv">ratprint</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="no">false</span><span class="p">$</span>
+<span class="nf">declare</span><span class="p">([</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">],</span><span class="w"> </span><span class="nv">real</span><span class="p">)$</span>
 
-<span class="cm">/* --- The linear algebra of the compatible triple --- */</span>
-<span class="cm">/* ℝ⁴ = ℂ² with coordinates (x₁,x₂,y₁,y₂); J is multiplication by i. */</span>
-<span class="nv">Jm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
-<span class="w">            </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
-<span class="w">            </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
-<span class="w">            </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">])$</span>
-<span class="nv">gm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ident</span><span class="p">(</span><span class="mi">4</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"J (multiplication by i, written real-linearly) = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Jm</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   J² + I = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Jm</span><span class="o">.</span><span class="nv">Jm</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">ident</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="s">"   so J² = −I ✓"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   compatibility g(JX,JY) = g(X,Y) :  JᵀgJ − g = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Jm</span><span class="p">)</span><span class="o">.</span><span class="nv">gm</span><span class="o">.</span><span class="nv">Jm</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">gm</span><span class="p">)$</span>
-<span class="nv">Omm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Jm</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">gm</span><span class="p">$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   ω(X,Y) := g(JX,Y), so Ω = Jᵀg = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Omm</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   antisymmetric ?  Ω + Ωᵀ = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Omm</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Omm</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   non-degenerate ? det Ω = "</span><span class="p">,</span><span class="w"> </span><span class="nf">determinant</span><span class="p">(</span><span class="nv">Omm</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   — a symplectic form, exactly the shape of 6.03's Ω."</span><span class="p">)$</span>
+<span class="nf">d_z</span><span class="p">(</span><span class="nv">f</span><span class="p">)</span><span class="w">    </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">((</span><span class="nf">diff</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="no">%i</span><span class="o">*</span><span class="nf">diff</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">))</span><span class="o">/</span><span class="mi">2</span><span class="p">)$</span>
+<span class="nf">d_zbar</span><span class="p">(</span><span class="nv">f</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">((</span><span class="nf">diff</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="no">%i</span><span class="o">*</span><span class="nf">diff</span><span class="p">(</span><span class="nv">f</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">))</span><span class="o">/</span><span class="mi">2</span><span class="p">)$</span>
+<span class="nv">z</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="no">%i</span><span class="o">*</span><span class="nv">y</span><span class="p">$</span><span class="w">   </span><span class="nv">zb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="no">%i</span><span class="o">*</span><span class="nv">y</span><span class="p">$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"df/dzbar for f = z^2         : "</span><span class="p">,</span><span class="w"> </span><span class="nf">d_zbar</span><span class="p">(</span><span class="nv">z</span><span class="o">^</span><span class="mi">2</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"df/dzbar for f = 1/z         : "</span><span class="p">,</span><span class="w"> </span><span class="nf">d_zbar</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="nv">z</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"df/dzbar for f = z + zbar/2  : "</span><span class="p">,</span><span class="w"> </span><span class="nf">d_zbar</span><span class="p">(</span><span class="nv">z</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">zb</span><span class="o">/</span><span class="mi">2</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"d/dz of |z|^2                : "</span><span class="p">,</span><span class="w"> </span><span class="nf">d_z</span><span class="p">(</span><span class="nv">z</span><span class="o">*</span><span class="nv">zb</span><span class="p">),</span><span class="w"> </span><span class="s">"  which is zbar"</span><span class="p">)$</span>
 
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"ANY TWO DETERMINE THE THIRD:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   from g and Ω :  J = −g⁻¹Ω = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="o">-</span><span class="nf">invert</span><span class="p">(</span><span class="nv">gm</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">Omm</span><span class="w"> </span><span class="p">),</span>
-<span class="w">      </span><span class="s">"     matches J ? "</span><span class="p">,</span><span class="w"> </span><span class="nf">is</span><span class="p">(</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="o">-</span><span class="nf">invert</span><span class="p">(</span><span class="nv">gm</span><span class="p">)</span><span class="o">.</span><span class="nv">Omm</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Jm</span><span class="w"> </span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   from J and Ω :  g = (Jᵀ)⁻¹Ω = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">invert</span><span class="p">(</span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Jm</span><span class="p">))</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">Omm</span><span class="w"> </span><span class="p">),</span>
-<span class="w">      </span><span class="s">"   matches g ? "</span><span class="p">,</span><span class="w"> </span><span class="nf">is</span><span class="p">(</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">invert</span><span class="p">(</span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Jm</span><span class="p">))</span><span class="o">.</span><span class="nv">Omm</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">gm</span><span class="w"> </span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   That is what makes Kähler geometry special: one object, three"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   descriptions, and three subjects looking at the same thing."</span><span class="p">)$</span>
-
-<span class="cm">/* --- why the dimension must be even --- */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"EVEN DIMENSION IS FORCED.  If J² = −Iₙ then"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   (det J)² = det(−Iₙ) = (−1)ⁿ, and (det J)² ≥ 0 for real J."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      n     (−1)ⁿ     real J with J² = −I possible?"</span><span class="p">)$</span>
-<span class="k">for</span><span class="w"> </span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="k">thru</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"     "</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">,</span><span class="w"> </span><span class="s">"      "</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">^</span><span class="nv">n</span><span class="p">,</span><span class="w"> </span><span class="s">"         "</span><span class="p">,</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">^</span><span class="nv">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="s">"yes"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"no"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   The same parity argument closed off odd dimensions for symplectic"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   forms in 6.03 and for the Euler class in 5.06.  Three appearances"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   of one fact about antisymmetry."</span><span class="p">)$</span>
-
-<span class="cm">/* --- integrability --- */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"INTEGRABILITY.  A J with J² = −I is 'almost complex'; it comes from"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"actual holomorphic coordinates only when its Nijenhuis tensor"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"vanishes (Newlander–Nirenberg).  Two consequences worth stating:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   • In real dimension 2 the tensor vanishes identically, so EVERY"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"     almost complex structure on a surface is integrable.  With a"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"     metric and an orientation, J is determined (rotate the tangent"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"     plane by 90°), so every oriented Riemannian surface is a"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"     RIEMANN SURFACE.  That is why 2.05's Möbius maps and 4.07's"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"     classification of surfaces were telling the same story."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   • In higher dimensions the two notions genuinely differ.  S⁶"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"     carries an almost complex structure built from the octonions,"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"     and whether it carries an INTEGRABLE one is a long-standing"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"     open problem; announced proofs have not gained acceptance."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"     S² and S⁶ are the only spheres admitting even an almost"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"     complex structure."</span><span class="p">)$</span>
+<span class="cm">/* The grid lines of the square 0.4 &lt;= x, y &lt;= 1.4, moved by the map F(x,y) */</span>
+<span class="nf">grid</span><span class="p">(</span><span class="nv">F</span><span class="p">,</span><span class="w"> </span><span class="nv">col</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">s</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="mf">0.4</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">k</span><span class="o">/</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="nv">t</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="mf">0.4</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">k</span><span class="o">/</span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">),</span><span class="w"> </span><span class="nv">c</span><span class="p">],</span>
+<span class="w">  </span><span class="nv">c</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">lambda</span><span class="p">([</span><span class="nv">pts</span><span class="p">],</span><span class="w"> </span><span class="nf">lines</span><span class="p">(</span><span class="nf">map</span><span class="p">(</span><span class="nv">first</span><span class="p">,</span><span class="w"> </span><span class="nv">pts</span><span class="p">),</span><span class="w"> </span><span class="nf">map</span><span class="p">(</span><span class="nv">second</span><span class="p">,</span><span class="w"> </span><span class="nv">pts</span><span class="p">),</span><span class="w"> </span><span class="nv">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">col</span><span class="p">,</span><span class="w"> </span><span class="nv">line_width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">)),</span>
+<span class="w">  </span><span class="nf">append</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">float</span><span class="p">(</span><span class="nf">F</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)),</span><span class="w"> </span><span class="nv">b</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">)),</span><span class="w"> </span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">s</span><span class="p">),</span>
+<span class="w">         </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="nf">makelist</span><span class="p">(</span><span class="nf">float</span><span class="p">(</span><span class="nf">F</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)),</span><span class="w"> </span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">)),</span><span class="w"> </span><span class="nv">b</span><span class="p">,</span><span class="w"> </span><span class="nv">s</span><span class="p">)))$</span>
+<span class="nf">ax_draw2d</span><span class="p">(</span>
+<span class="w">  </span><span class="nf">grid</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">]),</span><span class="w"> </span><span class="s">"#666666"</span><span class="p">),</span>
+<span class="w">  </span><span class="nf">grid</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">a</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">b</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">a</span><span class="o">*</span><span class="nv">b</span><span class="p">]),</span><span class="w"> </span><span class="s">"#257de0"</span><span class="p">),</span>
+<span class="w">  </span><span class="nf">grid</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="o">*</span><span class="nv">a</span><span class="o">/</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="o">/</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.6</span><span class="p">]),</span><span class="w"> </span><span class="s">"#f47230"</span><span class="p">),</span>
+<span class="w">  </span><span class="nf">label</span><span class="p">([</span><span class="s">"squares"</span><span class="p">,</span><span class="w"> </span><span class="mf">0.9</span><span class="p">,</span><span class="w"> </span><span class="mf">0.15</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="s">"image under z²"</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="s">"image under z + z̄/2"</span><span class="p">,</span><span class="w"> </span><span class="mf">7.35</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">],</span><span class="w"> </span><span class="nv">font_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">14</span><span class="p">),</span>
+<span class="w">  </span><span class="nv">diagram</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">true</span><span class="p">,</span><span class="w"> </span><span class="nv">xrange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">8.4</span><span class="p">],</span><span class="w"> </span><span class="nv">yrange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">4.1</span><span class="p">],</span>
+<span class="w">  </span><span class="nv">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"A holomorphic map (blue) and a map that is not holomorphic (orange)"</span><span class="p">)$</span>
 </pre></div>
 </div>
 </div>
@@ -7899,344 +7855,388 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>J (multiplication by i, written real-linearly) =
-  matrix([0,0,-1,0],[0,0,0,-1],[1,0,0,0],[0,1,0,0])
-   J² + I =  matrix([0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0])    so J² = −I ✓
-   compatibility g(JX,JY) = g(X,Y) :  JᵀgJ − g =
-  matrix([0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0])
-   ω(X,Y) := g(JX,Y), so Ω = Jᵀg =
-                                   matrix([0,0,1,0],[0,0,0,1],[-1,0,0,0],
-                                          [0,-1,0,0])
-   antisymmetric ?  Ω + Ωᵀ =  matrix([0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0])
-   non-degenerate ? det Ω =  1
-   — a symplectic form, exactly the shape of 6.03's Ω.
-ANY TWO DETERMINE THE THIRD:
-   from g and Ω :  J = −g⁻¹Ω =
-                               matrix([0,0,-1,0],[0,0,0,-1],[1,0,0,0],
-                                      [0,1,0,0])      matches J ?  true
-   from J and Ω :  g = (Jᵀ)⁻¹Ω =
-                                 matrix([1,0,0,0],[0,1,0,0],[0,0,1,0],
-                                        [0,0,0,1])    matches g ?  true
-   That is what makes Kähler geometry special: one object, three
-   descriptions, and three subjects looking at the same thing.
-EVEN DIMENSION IS FORCED.  If J² = −Iₙ then
-   (det J)² = det(−Iₙ) = (−1)ⁿ, and (det J)² ≥ 0 for real J.
-      n     (−1)ⁿ     real J with J² = −I possible?
-      2        1           yes
-      3        -1           no
-      4        1           yes
-      5        -1           no
-   The same parity argument closed off odd dimensions for symplectic
-   forms in 6.03 and for the Euler class in 5.06.  Three appearances
-   of one fact about antisymmetry.
-INTEGRABILITY.  A J with J² = −I is 'almost complex'; it comes from
-actual holomorphic coordinates only when its Nijenhuis tensor
-vanishes (Newlander–Nirenberg).  Two consequences worth stating:
-   • In real dimension 2 the tensor vanishes identically, so EVERY
-     almost complex structure on a surface is integrable.  With a
-     metric and an orientation, J is determined (rotate the tangent
-     plane by 90°), so every oriented Riemannian surface is a
-     RIEMANN SURFACE.  That is why 2.05's Möbius maps and 4.07's
-     classification of surfaces were telling the same story.
-   • In higher dimensions the two notions genuinely differ.  S⁶
-     carries an almost complex structure built from the octonions,
-     and whether it carries an INTEGRABLE one is a long-standing
-     open problem; announced proofs have not gained acceptance.
-     S² and S⁶ are the only spheres admitting even an almost
-     complex structure.</pre>
+<pre>df/dzbar for f = z^2         :  0
+df/dzbar for f = 1/z         :  0
+df/dzbar for f = z + zbar/2  :  1/2
+d/dz of |z|^2                :  x-%i*y   which is zbar</pre>
 </div>
 </div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ed14d82b">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- The Fubini–Study metric on ℂP¹, from one scalar function --- */</span>
-<span class="cm">/* Treat z and z̄ as independent symbols, which is the standard device for</span>
-<span class="cm">   computing ∂∂̄ without splitting into real and imaginary parts. */</span>
-<span class="nv">Kpot</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">zz</span><span class="o">*</span><span class="nv">zb</span><span class="p">)$</span>
-<span class="nv">gzzb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">Kpot</span><span class="p">,</span><span class="w"> </span><span class="nv">zz</span><span class="p">),</span><span class="w"> </span><span class="nv">zb</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"Kähler potential K = log(1 + |z|²)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   g_{zz̄} = ∂²K/∂z∂z̄ = "</span><span class="p">,</span><span class="w"> </span><span class="nv">gzzb</span><span class="p">,</span><span class="w"> </span><span class="s">"   = 1/(1+|z|²)²"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   ONE real function determines the whole metric.  Compare Stage 4,"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   where a metric in real dimension 2 needs 3 independent"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   components and in dimension 4 needs 10."</span><span class="p">)$</span>
-
-<span class="cm">/* the same thing in real coordinates */</span>
-<span class="nf">declare</span><span class="p">([</span><span class="nv">xv</span><span class="p">,</span><span class="w"> </span><span class="nv">yv</span><span class="p">],</span><span class="w"> </span><span class="nv">real</span><span class="p">)$</span>
-<span class="nv">rr2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">xv</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">yv</span><span class="o">^</span><span class="mi">2</span><span class="p">$</span>
-<span class="nv">conf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">rr2</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">$</span><span class="w">                  </span><span class="cm">/* ds² = conf·(dx² + dy²) */</span>
-<span class="nv">gFS</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="nv">conf</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">conf</span><span class="p">])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"in real coordinates z = x + iy :  ds² = "</span><span class="p">,</span><span class="w"> </span><span class="nv">conf</span><span class="p">,</span><span class="w"> </span><span class="s">" (dx² + dy²)"</span><span class="p">)$</span>
-
-<span class="cm">/* Gaussian curvature of a conformal metric e^{2φ}(dx²+dy²) is −e^{−2φ}Δφ */</span>
-<span class="nv">phi</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="nf">sqrt</span><span class="p">(</span><span class="nv">conf</span><span class="p">))</span><span class="w"> </span><span class="p">)$</span>
-<span class="nv">lap</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">phi</span><span class="p">,</span><span class="w"> </span><span class="nv">xv</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">phi</span><span class="p">,</span><span class="w"> </span><span class="nv">yv</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nv">Kconf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="o">-</span><span class="nv">lap</span><span class="o">/</span><span class="nv">conf</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   writing ds² = e^{2φ}(dx²+dy²) with φ = "</span><span class="p">,</span><span class="w"> </span><span class="nv">phi</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Δφ = "</span><span class="p">,</span><span class="w"> </span><span class="nv">lap</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K = −e^{−2φ}Δφ = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Kconf</span><span class="p">)$</span>
-
-<span class="cm">/* cross-check with the Stage 4 machinery */</span>
-<span class="nf">ts</span><span class="p">(</span><span class="nv">e</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">trigsimp</span><span class="p">(</span><span class="nv">e</span><span class="p">))$</span>
-<span class="nf">christoffel_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">ginv</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span><span class="w">  </span><span class="nv">ginv</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">invert</span><span class="p">(</span><span class="nv">g</span><span class="p">)),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
-<span class="w">    </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">ginv</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">l</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">j</span><span class="p">][</span><span class="nv">l</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">l</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span>
-<span class="w">                        </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">l</span><span class="p">])</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="w"> </span><span class="p">),</span>
-<span class="w">    </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">riem_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">G</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">G</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">christoffel_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
-<span class="w">    </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">i</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">vars</span><span class="p">[</span><span class="nv">j</span><span class="p">])</span>
-<span class="w">        </span><span class="o">+</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">G</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">G</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">G</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">),</span>
-<span class="w">    </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">riem_low_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">Rr</span><span class="p">,</span><span class="w"> </span><span class="nv">n_</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">Rr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">riem_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">),</span><span class="w"> </span><span class="nv">n_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">vars</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span>
-<span class="w">    </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="w"> </span><span class="nv">g</span><span class="p">[</span><span class="nv">l</span><span class="p">][</span><span class="nv">m</span><span class="p">]</span><span class="o">*</span><span class="nv">Rr</span><span class="p">[</span><span class="nv">m</span><span class="p">][</span><span class="nv">i</span><span class="p">][</span><span class="nv">j</span><span class="p">][</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">),</span>
-<span class="w">    </span><span class="nv">l</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nv">n_</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">K2d</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">Rm</span><span class="p">],</span><span class="w"> </span><span class="nv">Rm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">riem_low_hand</span><span class="p">(</span><span class="nv">g</span><span class="p">,</span><span class="w"> </span><span class="nv">vars</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">ts</span><span class="p">(</span><span class="w"> </span><span class="nv">Rm</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">][</span><span class="mi">2</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nf">determinant</span><span class="p">(</span><span class="nv">g</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   cross-check with the 4.04 machinery: K = "</span><span class="p">,</span><span class="w"> </span><span class="nf">K2d</span><span class="p">(</span><span class="nv">gFS</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">xv</span><span class="p">,</span><span class="w"> </span><span class="nv">yv</span><span class="p">]))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Constant curvature 4 ⟹ a round sphere of radius 1/2, since"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K = 1/R²."</span><span class="p">)$</span>
-
-<span class="cm">/* --- and it IS the round sphere: stereographic projection --- */</span>
-<span class="cm">/* Inverse stereographic projection of the UNIT sphere from the north pole. */</span>
-<span class="nv">sph</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">xv</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="nv">rr2</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">yv</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="nv">rr2</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="nv">rr2</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="nv">rr2</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">]$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"STEREOGRAPHIC PROJECTION (2.05).  The inverse map to the unit sphere:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   σ(x,y) = "</span><span class="p">,</span><span class="w"> </span><span class="nv">sph</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   on the sphere ? |σ|² − 1 = "</span><span class="p">,</span>
-<span class="w">      </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nv">sph</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">sph</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">sph</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">))$</span>
-<span class="nv">su</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">map</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">e</span><span class="p">],</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">e</span><span class="p">,</span><span class="w"> </span><span class="nv">xv</span><span class="p">)),</span><span class="w"> </span><span class="nv">sph</span><span class="p">)$</span>
-<span class="nv">sv</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">map</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">e</span><span class="p">],</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">e</span><span class="p">,</span><span class="w"> </span><span class="nv">yv</span><span class="p">)),</span><span class="w"> </span><span class="nv">sph</span><span class="p">)$</span>
-<span class="nf">dt3</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nv">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">a</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">a</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">3</span><span class="p">]$</span>
-<span class="nv">EE</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">dt3</span><span class="p">(</span><span class="nv">su</span><span class="p">,</span><span class="nv">su</span><span class="p">))$</span><span class="w">  </span><span class="nv">FF</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">dt3</span><span class="p">(</span><span class="nv">su</span><span class="p">,</span><span class="nv">sv</span><span class="p">))$</span><span class="w">  </span><span class="nv">GG</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">dt3</span><span class="p">(</span><span class="nv">sv</span><span class="p">,</span><span class="nv">sv</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   induced first fundamental form (3.03):"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"      E = "</span><span class="p">,</span><span class="w"> </span><span class="nv">EE</span><span class="p">,</span><span class="w"> </span><span class="s">"     F = "</span><span class="p">,</span><span class="w"> </span><span class="nv">FF</span><span class="p">,</span><span class="w"> </span><span class="s">"     G = "</span><span class="p">,</span><span class="w"> </span><span class="nv">GG</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   i.e. ds² = "</span><span class="p">,</span><span class="w"> </span><span class="nv">EE</span><span class="p">,</span><span class="w"> </span><span class="s">" (dx² + dy²) — conformal, as 2.05 required."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   That is 4× the Fubini–Study metric, so FS is the sphere of"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   radius 1/2:  4·conf − E = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="mi">4</span><span class="o">*</span><span class="nv">conf</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">EE</span><span class="w"> </span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Stereographic projection and the Kähler potential log(1+|z|²)"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   are the same construction, arrived at from opposite directions —"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   2.05 from circle geometry, this from complex analysis."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Kähler potential K = log(1 + |z|²)
-   g_{zz̄} = ∂²K/∂z∂z̄ =  1/(zb^2*zz^2+2*zb*zz+1)    = 1/(1+|z|²)²
-   ONE real function determines the whole metric.  Compare Stage 4,
-   where a metric in real dimension 2 needs 3 independent
-   components and in dimension 4 needs 10.
-in real coordinates z = x + iy :  ds² =  1/(yv^2+xv^2+1)^2  (dx² + dy²)
-   writing ds² = e^{2φ}(dx²+dy²) with φ =  -log(yv^2+xv^2+1)
-   Δφ =  -(4/(yv^4+(2*xv^2+2)*yv^2+xv^4+2*xv^2+1))
-   K = −e^{−2φ}Δφ =  4
-   cross-check with the 4.04 machinery: K =  4
-   Constant curvature 4 ⟹ a round sphere of radius 1/2, since
-   K = 1/R².
-STEREOGRAPHIC PROJECTION (2.05).  The inverse map to the unit sphere:
-   σ(x,y) =
-            [(2*xv)/(yv^2+xv^2+1),(2*yv)/(yv^2+xv^2+1),
-             (yv^2+xv^2-1)/(yv^2+xv^2+1)]
-   on the sphere ? |σ|² − 1 =  0
-   induced first fundamental form (3.03):
-      E =  4/(yv^4+(2*xv^2+2)*yv^2+xv^4+2*xv^2+1)      F =  0      G =
-          4/(yv^4+(2*xv^2+2)*yv^2+xv^4+2*xv^2+1)
-   i.e. ds² =  4/(yv^4+(2*xv^2+2)*yv^2+xv^4+2*xv^2+1)
-               (dx² + dy²) — conformal, as 2.05 required.
-   That is 4× the Fubini–Study metric, so FS is the sphere of
-   radius 1/2:  4·conf − E =  0
-   Stereographic projection and the Kähler potential log(1+|z|²)
-   are the same construction, arrived at from opposite directions —
-   2.05 from circle geometry, this from complex analysis.</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=74935d5b">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- The Kähler condition, and what the area computes --- */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"THE KÄHLER CONDITION dω = 0."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Here ω = "</span><span class="p">,</span><span class="w"> </span><span class="nv">conf</span><span class="p">,</span><span class="w"> </span><span class="s">" dx ∧ dy, a 2-form on a 2-dimensional space."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   There are no 3-forms in 2 dimensions, so dω = 0 automatically:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   EVERY Hermitian metric on a Riemann surface is Kähler.  The"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   condition only starts to bite in complex dimension 2 and above."</span><span class="p">)$</span>
-
-<span class="cm">/* area of ℂP¹ in the Fubini–Study metric */</span>
-<span class="nf">assume</span><span class="p">(</span><span class="nv">rho</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)$</span>
-<span class="nv">area</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">integrate</span><span class="p">(</span><span class="w"> </span><span class="nv">rho</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="nv">rho</span><span class="o">^</span><span class="mi">2</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nv">rho</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="no">inf</span><span class="w"> </span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"AREA.  ∫∫ dx dy/(1+x²+y²)² in polar coordinates:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   2π ∫₀^∞ ρ dρ/(1+ρ²)² = "</span><span class="p">,</span><span class="w"> </span><span class="nv">area</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   A sphere of radius 1/2 has area 4πR² = "</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="o">*</span><span class="no">%pi</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s">"  ✓"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   (The plane covers the sphere minus one point, which has measure"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   zero, so the integral is the whole area.)"</span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"GAUSS–BONNET (3.08, 5.06):"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   ∫K dA / 2π = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="mi">4</span><span class="o">*</span><span class="nv">area</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="p">)</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="s">" = χ(S²) ✓"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   K = 4 everywhere and the area is π; the product is forced to be"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   4π by topology, whatever the geometry."</span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"AND THE CHERN CLASS.  5.06 found that a U(1) bundle over S² has"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"∫F/2π = n ∈ ℤ, with n = 1 the Hopf bundle.  Here"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   ∫ω/π = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">area</span><span class="o">/</span><span class="no">%pi</span><span class="p">),</span><span class="w"> </span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   so ω/π is the generator of H²(ℂP¹;ℤ), which is c₁ of the"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   hyperplane bundle — the n = 1 monopole of 5.06, met again as a"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Kähler form.  The symplectic form and the curvature of a line"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   bundle are the same 2-form."</span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"BEYOND COMPLEX DIMENSION 1."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Kähler ⟹ symplectic, and Kähler ⟹ complex, but neither converse"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   holds.  The Kodaira–Thurston manifold is compact symplectic and"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   admits no Kähler metric at all: its first Betti number is odd,"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   and Hodge theory forces b₁ to be EVEN on a compact Kähler"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   manifold.  A purely topological obstruction to a geometric"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   structure — the same flavour of argument as 4.07's Gauss–Bonnet"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   constraint on which surfaces admit which curvature."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   ℂPⁿ with the Fubini–Study metric is Kähler for every n, is"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   SU(n+1)/S(U(n)×U(1)) as 5.03 computed, and is a symmetric space"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   of rank 1 in the sense of 5.04 — so it sits at the intersection"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   of every thread in Stage 5."</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>THE KÄHLER CONDITION dω = 0.
-   Here ω =  1/(yv^2+xv^2+1)^2  dx ∧ dy, a 2-form on a 2-dimensional space.
-   There are no 3-forms in 2 dimensions, so dω = 0 automatically:
-   EVERY Hermitian metric on a Riemann surface is Kähler.  The
-   condition only starts to bite in complex dimension 2 and above.
-AREA.  ∫∫ dx dy/(1+x²+y²)² in polar coordinates:
-   2π ∫₀^∞ ρ dρ/(1+ρ²)² =  %pi
-   A sphere of radius 1/2 has area 4πR² =  %pi   ✓
-   (The plane covers the sphere minus one point, which has measure
-   zero, so the integral is the whole area.)
-GAUSS–BONNET (3.08, 5.06):
-   ∫K dA / 2π =  2  = χ(S²) ✓
-   K = 4 everywhere and the area is π; the product is forced to be
-   4π by topology, whatever the geometry.
-AND THE CHERN CLASS.  5.06 found that a U(1) bundle over S² has
-∫F/2π = n ∈ ℤ, with n = 1 the Hopf bundle.  Here
-   ∫ω/π =  1
-   so ω/π is the generator of H²(ℂP¹;ℤ), which is c₁ of the
-   hyperplane bundle — the n = 1 monopole of 5.06, met again as a
-   Kähler form.  The symplectic form and the curvature of a line
-   bundle are the same 2-form.
-BEYOND COMPLEX DIMENSION 1.
-   Kähler ⟹ symplectic, and Kähler ⟹ complex, but neither converse
-   holds.  The Kodaira–Thurston manifold is compact symplectic and
-   admits no Kähler metric at all: its first Betti number is odd,
-   and Hodge theory forces b₁ to be EVEN on a compact Kähler
-   manifold.  A purely topological obstruction to a geometric
-   structure — the same flavour of argument as 4.07's Gauss–Bonnet
-   constraint on which surfaces admit which curvature.
-   ℂPⁿ with the Fubini–Study metric is Kähler for every n, is
-   SU(n+1)/S(U(n)×U(1)) as 5.03 computed, and is a symmetric space
-   of rank 1 in the sense of 5.04 — so it sits at the intersection
-   of every thread in Stage 5.</pre>
+<div class="jp-OutputArea-output" data-mime-type="application/x-maxima-plotly" tabindex="0">
+<div class="maxima-plotly" style="min-height: 415px">
+<script class="maxima-plotly-figure" type="application/json">{"data":[{"x":[0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4],"y":[0.4,0.4333333,0.4666667,0.5,0.5333333,0.5666667,0.6,0.6333333,0.6666667,0.7,0.7333333,0.7666667,0.8,0.8333333,0.8666667,0.9,0.9333333,0.9666667,1.0,1.033333,1.066667,1.1,1.133333,1.166667,1.2,1.233333,1.266667,1.3,1.333333,1.366667,1.4],"type":"scatter","mode":"lines","line":{"color":"#666666","width":2},"name":"lines"},{"x":[0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6],"y":[0.4,0.4333333,0.4666667,0.5,0.5333333,0.5666667,0.6,0.6333333,0.6666667,0.7,0.7333333,0.7666667,0.8,0.8333333,0.8666667,0.9,0.9333333,0.9666667,1.0,1.033333,1.066667,1.1,1.133333,1.166667,1.2,1.233333,1.266667,1.3,1.333333,1.366667,1.4],"type":"scatter","mode":"lines","line":{"color":"#666666","width":2},"name":"lines"},{"x":[0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8],"y":[0.4,0.4333333,0.4666667,0.5,0.5333333,0.5666667,0.6,0.6333333,0.6666667,0.7,0.7333333,0.7666667,0.8,0.8333333,0.8666667,0.9,0.9333333,0.9666667,1.0,1.033333,1.066667,1.1,1.133333,1.166667,1.2,1.233333,1.266667,1.3,1.333333,1.366667,1.4],"type":"scatter","mode":"lines","line":{"color":"#666666","width":2},"name":"lines"},{"x":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"y":[0.4,0.4333333,0.4666667,0.5,0.5333333,0.5666667,0.6,0.6333333,0.6666667,0.7,0.7333333,0.7666667,0.8,0.8333333,0.8666667,0.9,0.9333333,0.9666667,1.0,1.033333,1.066667,1.1,1.133333,1.166667,1.2,1.233333,1.266667,1.3,1.333333,1.366667,1.4],"type":"scatter","mode":"lines","line":{"color":"#666666","width":2},"name":"lines"},{"x":[1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2],"y":[0.4,0.4333333,0.4666667,0.5,0.5333333,0.5666667,0.6,0.6333333,0.6666667,0.7,0.7333333,0.7666667,0.8,0.8333333,0.8666667,0.9,0.9333333,0.9666667,1.0,1.033333,1.066667,1.1,1.133333,1.166667,1.2,1.233333,1.266667,1.3,1.333333,1.366667,1.4],"type":"scatter","mode":"lines","line":{"color":"#666666","width":2},"name":"lines"},{"x":[1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4],"y":[0.4,0.4333333,0.4666667,0.5,0.5333333,0.5666667,0.6,0.6333333,0.6666667,0.7,0.7333333,0.7666667,0.8,0.8333333,0.8666667,0.9,0.9333333,0.9666667,1.0,1.033333,1.066667,1.1,1.133333,1.166667,1.2,1.233333,1.266667,1.3,1.333333,1.366667,1.4],"type":"scatter","mode":"lines","line":{"color":"#666666","width":2},"name":"lines"},{"x":[0.4,0.4333333,0.4666667,0.5,0.5333333,0.5666667,0.6,0.6333333,0.6666667,0.7,0.7333333,0.7666667,0.8,0.8333333,0.8666667,0.9,0.9333333,0.9666667,1.0,1.033333,1.066667,1.1,1.133333,1.166667,1.2,1.233333,1.266667,1.3,1.333333,1.366667,1.4],"y":[0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4],"type":"scatter","mode":"lines","line":{"color":"#666666","width":2},"name":"lines"},{"x":[0.4,0.4333333,0.4666667,0.5,0.5333333,0.5666667,0.6,0.6333333,0.6666667,0.7,0.7333333,0.7666667,0.8,0.8333333,0.8666667,0.9,0.9333333,0.9666667,1.0,1.033333,1.066667,1.1,1.133333,1.166667,1.2,1.233333,1.266667,1.3,1.333333,1.366667,1.4],"y":[0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6],"type":"scatter","mode":"lines","line":{"color":"#666666","width":2},"name":"lines"},{"x":[0.4,0.4333333,0.4666667,0.5,0.5333333,0.5666667,0.6,0.6333333,0.6666667,0.7,0.7333333,0.7666667,0.8,0.8333333,0.8666667,0.9,0.9333333,0.9666667,1.0,1.033333,1.066667,1.1,1.133333,1.166667,1.2,1.233333,1.266667,1.3,1.333333,1.366667,1.4],"y":[0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8],"type":"scatter","mode":"lines","line":{"color":"#666666","width":2},"name":"lines"},{"x":[0.4,0.4333333,0.4666667,0.5,0.5333333,0.5666667,0.6,0.6333333,0.6666667,0.7,0.7333333,0.7666667,0.8,0.8333333,0.8666667,0.9,0.9333333,0.9666667,1.0,1.033333,1.066667,1.1,1.133333,1.166667,1.2,1.233333,1.266667,1.3,1.333333,1.366667,1.4],"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"type":"scatter","mode":"lines","line":{"color":"#666666","width":2},"name":"lines"},{"x":[0.4,0.4333333,0.4666667,0.5,0.5333333,0.5666667,0.6,0.6333333,0.6666667,0.7,0.7333333,0.7666667,0.8,0.8333333,0.8666667,0.9,0.9333333,0.9666667,1.0,1.033333,1.066667,1.1,1.133333,1.166667,1.2,1.233333,1.266667,1.3,1.333333,1.366667,1.4],"y":[1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2],"type":"scatter","mode":"lines","line":{"color":"#666666","width":2},"name":"lines"},{"x":[0.4,0.4333333,0.4666667,0.5,0.5333333,0.5666667,0.6,0.6333333,0.6666667,0.7,0.7333333,0.7666667,0.8,0.8333333,0.8666667,0.9,0.9333333,0.9666667,1.0,1.033333,1.066667,1.1,1.133333,1.166667,1.2,1.233333,1.266667,1.3,1.333333,1.366667,1.4],"y":[1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4],"type":"scatter","mode":"lines","line":{"color":"#666666","width":2},"name":"lines"},{"x":[4.0,3.972222,3.942222,3.91,3.875556,3.838889,3.8,3.758889,3.715556,3.67,3.622222,3.572222,3.52,3.465556,3.408889,3.35,3.288889,3.225556,3.16,3.092222,3.022222,2.95,2.875556,2.798889,2.72,2.638889,2.555556,2.47,2.382222,2.292222,2.2],"y":[0.32,0.3466667,0.3733333,0.4,0.4266667,0.4533333,0.48,0.5066667,0.5333333,0.56,0.5866667,0.6133333,0.64,0.6666667,0.6933333,0.72,0.7466667,0.7733333,0.8,0.8266667,0.8533333,0.88,0.9066667,0.9333333,0.96,0.9866667,1.013333,1.04,1.066667,1.093333,1.12],"type":"scatter","mode":"lines","line":{"color":"#257de0","width":2},"name":"lines"},{"x":[4.2,4.172222,4.142222,4.11,4.075556,4.038889,4.0,3.958889,3.915556,3.87,3.822222,3.772222,3.72,3.665556,3.608889,3.55,3.488889,3.425556,3.36,3.292222,3.222222,3.15,3.075556,2.998889,2.92,2.838889,2.755556,2.67,2.582222,2.492222,2.4],"y":[0.48,0.52,0.56,0.6,0.64,0.68,0.72,0.76,0.8,0.84,0.88,0.92,0.96,1.0,1.04,1.08,1.12,1.16,1.2,1.24,1.28,1.32,1.36,1.4,1.44,1.48,1.52,1.56,1.6,1.64,1.68],"type":"scatter","mode":"lines","line":{"color":"#257de0","width":2},"name":"lines"},{"x":[4.48,4.452222,4.422222,4.39,4.355556,4.318889,4.28,4.238889,4.195556,4.15,4.102222,4.052222,4.0,3.945556,3.888889,3.83,3.768889,3.705556,3.64,3.572222,3.502222,3.43,3.355556,3.278889,3.2,3.118889,3.035556,2.95,2.862222,2.772222,2.68],"y":[0.64,0.6933333,0.7466667,0.8,0.8533333,0.9066667,0.96,1.013333,1.066667,1.12,1.173333,1.226667,1.28,1.333333,1.386667,1.44,1.493333,1.546667,1.6,1.653333,1.706667,1.76,1.813333,1.866667,1.92,1.973333,2.026667,2.08,2.133333,2.186667,2.24],"type":"scatter","mode":"lines","line":{"color":"#257de0","width":2},"name":"lines"},{"x":[4.84,4.812222,4.782222,4.75,4.715556,4.678889,4.64,4.598889,4.555556,4.51,4.462222,4.412222,4.36,4.305556,4.248889,4.19,4.128889,4.065556,4.0,3.932222,3.862222,3.79,3.715556,3.638889,3.56,3.478889,3.395556,3.31,3.222222,3.132222,3.04],"y":[0.8,0.8666667,0.9333333,1.0,1.066667,1.133333,1.2,1.266667,1.333333,1.4,1.466667,1.533333,1.6,1.666667,1.733333,1.8,1.866667,1.933333,2.0,2.066667,2.133333,2.2,2.266667,2.333333,2.4,2.466667,2.533333,2.6,2.666667,2.733333,2.8],"type":"scatter","mode":"lines","line":{"color":"#257de0","width":2},"name":"lines"},{"x":[5.28,5.252222,5.222222,5.19,5.155556,5.118889,5.08,5.038889,4.995556,4.95,4.902222,4.852222,4.8,4.745556,4.688889,4.63,4.568889,4.505556,4.44,4.372222,4.302222,4.23,4.155556,4.078889,4.0,3.918889,3.835556,3.75,3.662222,3.572222,3.48],"y":[0.96,1.04,1.12,1.2,1.28,1.36,1.44,1.52,1.6,1.68,1.76,1.84,1.92,2.0,2.08,2.16,2.24,2.32,2.4,2.48,2.56,2.64,2.72,2.8,2.88,2.96,3.04,3.12,3.2,3.28,3.36],"type":"scatter","mode":"lines","line":{"color":"#257de0","width":2},"name":"lines"},{"x":[5.8,5.772222,5.742222,5.71,5.675556,5.638889,5.6,5.558889,5.515556,5.47,5.422222,5.372222,5.32,5.265556,5.208889,5.15,5.088889,5.025556,4.96,4.892222,4.822222,4.75,4.675556,4.598889,4.52,4.438889,4.355556,4.27,4.182222,4.092222,4.0],"y":[1.12,1.213333,1.306667,1.4,1.493333,1.586667,1.68,1.773333,1.866667,1.96,2.053333,2.146667,2.24,2.333333,2.426667,2.52,2.613333,2.706667,2.8,2.893333,2.986667,3.08,3.173333,3.266667,3.36,3.453333,3.546667,3.64,3.733333,3.826667,3.92],"type":"scatter","mode":"lines","line":{"color":"#257de0","width":2},"name":"lines"},{"x":[4.0,4.027778,4.057778,4.09,4.124444,4.161111,4.2,4.241111,4.284444,4.33,4.377778,4.427778,4.48,4.534444,4.591111,4.65,4.711111,4.774444,4.84,4.907778,4.977778,5.05,5.124444,5.201111,5.28,5.361111,5.444444,5.53,5.617778,5.707778,5.8],"y":[0.32,0.3466667,0.3733333,0.4,0.4266667,0.4533333,0.48,0.5066667,0.5333333,0.56,0.5866667,0.6133333,0.64,0.6666667,0.6933333,0.72,0.7466667,0.7733333,0.8,0.8266667,0.8533333,0.88,0.9066667,0.9333333,0.96,0.9866667,1.013333,1.04,1.066667,1.093333,1.12],"type":"scatter","mode":"lines","line":{"color":"#257de0","width":2},"name":"lines"},{"x":[3.8,3.827778,3.857778,3.89,3.924444,3.961111,4.0,4.041111,4.084444,4.13,4.177778,4.227778,4.28,4.334444,4.391111,4.45,4.511111,4.574444,4.64,4.707778,4.777778,4.85,4.924444,5.001111,5.08,5.161111,5.244444,5.33,5.417778,5.507778,5.6],"y":[0.48,0.52,0.56,0.6,0.64,0.68,0.72,0.76,0.8,0.84,0.88,0.92,0.96,1.0,1.04,1.08,1.12,1.16,1.2,1.24,1.28,1.32,1.36,1.4,1.44,1.48,1.52,1.56,1.6,1.64,1.68],"type":"scatter","mode":"lines","line":{"color":"#257de0","width":2},"name":"lines"},{"x":[3.52,3.547778,3.577778,3.61,3.644444,3.681111,3.72,3.761111,3.804444,3.85,3.897778,3.947778,4.0,4.054444,4.111111,4.17,4.231111,4.294444,4.36,4.427778,4.497778,4.57,4.644444,4.721111,4.8,4.881111,4.964444,5.05,5.137778,5.227778,5.32],"y":[0.64,0.6933333,0.7466667,0.8,0.8533333,0.9066667,0.96,1.013333,1.066667,1.12,1.173333,1.226667,1.28,1.333333,1.386667,1.44,1.493333,1.546667,1.6,1.653333,1.706667,1.76,1.813333,1.866667,1.92,1.973333,2.026667,2.08,2.133333,2.186667,2.24],"type":"scatter","mode":"lines","line":{"color":"#257de0","width":2},"name":"lines"},{"x":[3.16,3.187778,3.217778,3.25,3.284444,3.321111,3.36,3.401111,3.444444,3.49,3.537778,3.587778,3.64,3.694444,3.751111,3.81,3.871111,3.934444,4.0,4.067778,4.137778,4.21,4.284444,4.361111,4.44,4.521111,4.604444,4.69,4.777778,4.867778,4.96],"y":[0.8,0.8666667,0.9333333,1.0,1.066667,1.133333,1.2,1.266667,1.333333,1.4,1.466667,1.533333,1.6,1.666667,1.733333,1.8,1.866667,1.933333,2.0,2.066667,2.133333,2.2,2.266667,2.333333,2.4,2.466667,2.533333,2.6,2.666667,2.733333,2.8],"type":"scatter","mode":"lines","line":{"color":"#257de0","width":2},"name":"lines"},{"x":[2.72,2.747778,2.777778,2.81,2.844444,2.881111,2.92,2.961111,3.004444,3.05,3.097778,3.147778,3.2,3.254444,3.311111,3.37,3.431111,3.494444,3.56,3.627778,3.697778,3.77,3.844444,3.921111,4.0,4.081111,4.164444,4.25,4.337778,4.427778,4.52],"y":[0.96,1.04,1.12,1.2,1.28,1.36,1.44,1.52,1.6,1.68,1.76,1.84,1.92,2.0,2.08,2.16,2.24,2.32,2.4,2.48,2.56,2.64,2.72,2.8,2.88,2.96,3.04,3.12,3.2,3.28,3.36],"type":"scatter","mode":"lines","line":{"color":"#257de0","width":2},"name":"lines"},{"x":[2.2,2.227778,2.257778,2.29,2.324444,2.361111,2.4,2.441111,2.484444,2.53,2.577778,2.627778,2.68,2.734444,2.791111,2.85,2.911111,2.974444,3.04,3.107778,3.177778,3.25,3.324444,3.401111,3.48,3.561111,3.644444,3.73,3.817778,3.907778,4.0],"y":[1.12,1.213333,1.306667,1.4,1.493333,1.586667,1.68,1.773333,1.866667,1.96,2.053333,2.146667,2.24,2.333333,2.426667,2.52,2.613333,2.706667,2.8,2.893333,2.986667,3.08,3.173333,3.266667,3.36,3.453333,3.546667,3.64,3.733333,3.826667,3.92],"type":"scatter","mode":"lines","line":{"color":"#257de0","width":2},"name":"lines"},{"x":[6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6,6.6],"y":[0.8,0.8166667,0.8333333,0.85,0.8666667,0.8833333,0.9,0.9166667,0.9333333,0.95,0.9666667,0.9833333,1.0,1.016667,1.033333,1.05,1.066667,1.083333,1.1,1.116667,1.133333,1.15,1.166667,1.183333,1.2,1.216667,1.233333,1.25,1.266667,1.283333,1.3],"type":"scatter","mode":"lines","line":{"color":"#f47230","width":2},"name":"lines"},{"x":[6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9,6.9],"y":[0.8,0.8166667,0.8333333,0.85,0.8666667,0.8833333,0.9,0.9166667,0.9333333,0.95,0.9666667,0.9833333,1.0,1.016667,1.033333,1.05,1.066667,1.083333,1.1,1.116667,1.133333,1.15,1.166667,1.183333,1.2,1.216667,1.233333,1.25,1.266667,1.283333,1.3],"type":"scatter","mode":"lines","line":{"color":"#f47230","width":2},"name":"lines"},{"x":[7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2,7.2],"y":[0.8,0.8166667,0.8333333,0.85,0.8666667,0.8833333,0.9,0.9166667,0.9333333,0.95,0.9666667,0.9833333,1.0,1.016667,1.033333,1.05,1.066667,1.083333,1.1,1.116667,1.133333,1.15,1.166667,1.183333,1.2,1.216667,1.233333,1.25,1.266667,1.283333,1.3],"type":"scatter","mode":"lines","line":{"color":"#f47230","width":2},"name":"lines"},{"x":[7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5],"y":[0.8,0.8166667,0.8333333,0.85,0.8666667,0.8833333,0.9,0.9166667,0.9333333,0.95,0.9666667,0.9833333,1.0,1.016667,1.033333,1.05,1.066667,1.083333,1.1,1.116667,1.133333,1.15,1.166667,1.183333,1.2,1.216667,1.233333,1.25,1.266667,1.283333,1.3],"type":"scatter","mode":"lines","line":{"color":"#f47230","width":2},"name":"lines"},{"x":[7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8,7.8],"y":[0.8,0.8166667,0.8333333,0.85,0.8666667,0.8833333,0.9,0.9166667,0.9333333,0.95,0.9666667,0.9833333,1.0,1.016667,1.033333,1.05,1.066667,1.083333,1.1,1.116667,1.133333,1.15,1.166667,1.183333,1.2,1.216667,1.233333,1.25,1.266667,1.283333,1.3],"type":"scatter","mode":"lines","line":{"color":"#f47230","width":2},"name":"lines"},{"x":[8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1],"y":[0.8,0.8166667,0.8333333,0.85,0.8666667,0.8833333,0.9,0.9166667,0.9333333,0.95,0.9666667,0.9833333,1.0,1.016667,1.033333,1.05,1.066667,1.083333,1.1,1.116667,1.133333,1.15,1.166667,1.183333,1.2,1.216667,1.233333,1.25,1.266667,1.283333,1.3],"type":"scatter","mode":"lines","line":{"color":"#f47230","width":2},"name":"lines"},{"x":[6.6,6.65,6.7,6.75,6.8,6.85,6.9,6.95,7.0,7.05,7.1,7.15,7.2,7.25,7.3,7.35,7.4,7.45,7.5,7.55,7.6,7.65,7.7,7.75,7.8,7.85,7.9,7.95,8.0,8.05,8.1],"y":[0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8],"type":"scatter","mode":"lines","line":{"color":"#f47230","width":2},"name":"lines"},{"x":[6.6,6.65,6.7,6.75,6.8,6.85,6.9,6.95,7.0,7.05,7.1,7.15,7.2,7.25,7.3,7.35,7.4,7.45,7.5,7.55,7.6,7.65,7.7,7.75,7.8,7.85,7.9,7.95,8.0,8.05,8.1],"y":[0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9],"type":"scatter","mode":"lines","line":{"color":"#f47230","width":2},"name":"lines"},{"x":[6.6,6.65,6.7,6.75,6.8,6.85,6.9,6.95,7.0,7.05,7.1,7.15,7.2,7.25,7.3,7.35,7.4,7.45,7.5,7.55,7.6,7.65,7.7,7.75,7.8,7.85,7.9,7.95,8.0,8.05,8.1],"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"type":"scatter","mode":"lines","line":{"color":"#f47230","width":2},"name":"lines"},{"x":[6.6,6.65,6.7,6.75,6.8,6.85,6.9,6.95,7.0,7.05,7.1,7.15,7.2,7.25,7.3,7.35,7.4,7.45,7.5,7.55,7.6,7.65,7.7,7.75,7.8,7.85,7.9,7.95,8.0,8.05,8.1],"y":[1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1],"type":"scatter","mode":"lines","line":{"color":"#f47230","width":2},"name":"lines"},{"x":[6.6,6.65,6.7,6.75,6.8,6.85,6.9,6.95,7.0,7.05,7.1,7.15,7.2,7.25,7.3,7.35,7.4,7.45,7.5,7.55,7.6,7.65,7.7,7.75,7.8,7.85,7.9,7.95,8.0,8.05,8.1],"y":[1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2],"type":"scatter","mode":"lines","line":{"color":"#f47230","width":2},"name":"lines"},{"x":[6.6,6.65,6.7,6.75,6.8,6.85,6.9,6.95,7.0,7.05,7.1,7.15,7.2,7.25,7.3,7.35,7.4,7.45,7.5,7.55,7.6,7.65,7.7,7.75,7.8,7.85,7.9,7.95,8.0,8.05,8.1],"y":[1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3],"type":"scatter","mode":"lines","line":{"color":"#f47230","width":2},"name":"lines"}],"layout":{"title":{"text":"A holomorphic map (blue) and a map that is not holomorphic (orange)"},"showlegend":false,"width":700,"margin":{"l":50.0,"r":30.0,"t":40.0,"b":50.0},"height":415,"hovermode":false,"plot_bgcolor":"white","paper_bgcolor":"white","xaxis":{"range":[0.0,8.4],"visible":false,"showgrid":false,"gridcolor":"#ddd","linecolor":"#ddd","linewidth":1,"zerolinecolor":"black","zerolinewidth":1},"yaxis":{"range":[-0.3,4.1],"visible":false,"showgrid":false,"scaleanchor":"x","scaleratio":1.0,"gridcolor":"#ddd","linecolor":"#ddd","linewidth":1,"zerolinecolor":"black","zerolinewidth":1},"annotations":[{"text":"squares","x":0.9,"y":0.15,"xref":"x","yref":"y","showarrow":false,"font":{"size":14.0}},{"text":"image under z²","x":4.0,"y":0.0,"xref":"x","yref":"y","showarrow":false,"font":{"size":14.0}},{"text":"image under z + z̄/2","x":7.35,"y":0.5,"xref":"x","yref":"y","showarrow":false,"font":{"size":14.0}}]}}</script>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=435bd60c">
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bbf62999">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><p>$$\omega(X,Y) = g(JX,Y), \qquad J^2 = -\mathrm{id}, \qquad \omega = \tfrac{i}{2}\partial\bar\partial K$$</p>
-<p><strong>Three structures, two free.</strong> With $J$ multiplication by $i$ written real-linearly on $\mathbb{R}^4 = \mathbb{C}^2$: $J^2 = -I$, $J^TgJ = g$, and $\Omega = J^Tg$ came out antisymmetric with $\det\Omega = 1$ — a symplectic form of exactly 6.03's shape. Recovering $J$ from $(g,\Omega)$ and $g$ from $(J,\Omega)$ both returned the originals. <strong>Any two determine the third</strong>, and a Kähler manifold is one object that Riemannian geometry, symplectic geometry and complex analysis are all looking at.</p>
-<p><strong>Even dimension, three times over.</strong> $J^2 = -I_n$ forces $(\det J)^2 = (-1)^n$, so $n$ must be even. That is the same parity argument that made symplectic manifolds even-dimensional in 6.03 and restricted the Euler class to even rank in 5.06 — one fact about antisymmetry, showing up in three places.</p>
-<p><strong>One function is the whole metric.</strong> From $K = \log(1+|z|^2)$, differentiating once in $z$ and once in $\bar z$ gives</p>
-<p>$$g_{z\bar z} = \frac{1}{(1+|z|^2)^2}$$</p>
-<p>directly. A general metric in real dimension 4 needs 10 independent components; a Kähler metric needs one scalar.</p>
-<p><strong>The Fubini–Study metric is the sphere of radius $\tfrac12$.</strong> In real coordinates $ds^2 = (dx^2+dy^2)/(1+x^2+y^2)^2$, and the curvature came out $K = 4$ by two independent routes — the conformal formula $-e^{-2\varphi}\Delta\varphi$, and the full Christoffel-and-Riemann machinery of 4.04. Since $K = 1/R^2$, that is $R = \tfrac12$.</p>
-<p>And it really <em>is</em> that sphere. Inverse stereographic projection of the unit sphere (2.05's map) has first fundamental form $E = G = 4/(1+r^2)^2$, $F = 0$ — conformal, as 2.05 required — and $4\cdot g_{\text{FS}} - E = 0$ identically. <strong>Stereographic projection and the Kähler potential $\log(1+|z|^2)$ are the same construction</strong>, reached from circle geometry in Stage 2 and from complex analysis here.</p>
-<p><strong>Everything closes.</strong></p>
-<table>
-<thead>
-<tr>
-<th>computed</th>
-<th>value</th>
-<th>agrees with</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>area of $\mathbb{CP}^1$</td>
-<td>$\pi$</td>
-<td>$4\pi R^2$ at $R = \tfrac12$</td>
-</tr>
-<tr>
-<td>$\int K\,dA/2\pi$</td>
-<td>$2$</td>
-<td>$\chi(S^2)$, 3.08 and 5.06</td>
-</tr>
-<tr>
-<td>$\int \omega/\pi$</td>
-<td>$1$</td>
-<td>$c_1$ of the Hopf bundle, 5.06's $n = 1$</td>
-</tr>
-</tbody>
-</table>
-<p>That last row is worth pausing on: 5.06 found $\int F/2\pi = n \in \mathbb{Z}$ for a $U(1)$ bundle over $S^2$, with $n=1$ the Hopf bundle. Here the <em>symplectic form</em> of a Kähler metric is that same generator. <strong>The symplectic form and the curvature of a line bundle are the same 2-form.</strong></p>
-<p><strong>In complex dimension 1 the Kähler condition is free</strong> — $d\omega = 0$ automatically, since there are no 3-forms on a surface. So every Hermitian metric on a Riemann surface is Kähler, and the condition only starts to bite from complex dimension 2.</p>
-<p><strong>But it is a real condition.</strong> The Kodaira–Thurston manifold is compact symplectic and admits no Kähler metric: its $b_1$ is odd, and Hodge theory forces $b_1$ even on a compact Kähler manifold. A purely topological obstruction to a geometric structure — the same shape of argument as 4.07's Gauss–Bonnet constraint on which surfaces carry which curvature.</p>
-<p><strong>Integrability is not automatic above dimension 2.</strong> Every almost complex structure on a surface is integrable (the Nijenhuis tensor has nowhere to live), which is why every oriented Riemannian surface is a Riemann surface. $S^2$ and $S^6$ are the only spheres carrying even an almost complex structure, and whether $S^6$ carries an integrable one remains open.</p>
-<h2 id="Next">Next<a class="anchor-link" href="#Next">¶</a></h2><p><strong>6.05 — Information Geometry</strong> finds a Riemannian metric in an unexpected place: the space of probability distributions. The Fisher information is a metric, the exponential family is a flat geometry, and Kullback–Leibler divergence is its squared distance to second order.</p>
-<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><ul>
-<li>Griffiths, P. and Harris, J. (1978) <em>Principles of Algebraic Geometry</em>. New York: Wiley. Chapter 0 §7 for Kähler manifolds and the Fubini–Study metric, computed much as above but in full generality.</li>
-<li>Huybrechts, D. (2005) <em>Complex Geometry: An Introduction</em>. Berlin: Springer. Chapters 1–3. The most approachable modern account of the $g$–$\omega$–$J$ triple and of when the Kähler condition can be met.</li>
-<li>Kobayashi, S. and Nomizu, K. (1969) <em>Foundations of Differential Geometry</em>, vol. II. New York: Wiley. Chapter IX, for complex and Hermitian structures in the same language as 5.05's bundles.</li>
-<li>★ Lee, J.M. (2018) <em>Introduction to Riemannian Manifolds</em>. Cham: Springer. <a href="https://doi.org/10.1007/978-3-319-91755-9">doi:10.1007/978-3-319-91755-9</a>. Chapter 3 problems construct the Fubini–Study metric as a homogeneous metric on $\mathbb{CP}^n$, complementing the potential-based route here.</li>
-<li>Newlander, A. and Nirenberg, L. (1957) 'Complex analytic coordinates in almost complex manifolds', <em>Annals of Mathematics</em>, 65(3), pp. 391–404. The integrability theorem quoted above.</li>
+<p>The blue cells vary in size and direction, but their sides meet at right angles and have nearly equal length. The orange cells are rectangles with sides in the ratio $3:1$. (We have moved the images sideways so that they do not overlap.)</p>
+<p>For several variables $z^1,\dots,z^n$ we call a function holomorphic if it is holomorphic in each variable when the others are fixed.</p>
+<h2 id="2.-Complex-manifolds">2. Complex manifolds<a class="anchor-link" href="#2.-Complex-manifolds">¶</a></h2><p>In 4.00 we covered the sphere by two charts, the projections from the north and south poles. If a point has coordinates $z = a+ib$ in the first, it has coordinates $(a,b)/(a^2+b^2)$ in the second. As a complex number this is</p>
+<p>$$\frac{a+ib}{a^2+b^2} = \frac{z}{z\bar z} = \frac1{\bar z} ,$$</p>
+<p>which is not holomorphic. But we may replace the second chart by its complex conjugate, $w = c-id$. This is also the change that 4.00 made to orient the sphere. The transition map becomes</p>
+<p>$$w = \frac1z ,$$</p>
+<p>and it is holomorphic for $z\neq0$. So a function on part of the sphere that is holomorphic in terms of $z$ is also holomorphic in terms of $w$.</p>
+<blockquote>
+<p><strong>Definition.</strong> A <strong>complex manifold</strong> of complex dimension $n$ is a manifold with charts that take values in $\mathbb C^n$ and whose transition maps are holomorphic. If $n = 1$ it is called a <strong>Riemann surface</strong>.</p>
+</blockquote>
+<p>A complex manifold of complex dimension $n$ is also a smooth manifold of dimension $2n$, with coordinates $x^1,y^1,\dots,x^n,y^n$.</p>
+<p><strong>Example: complex projective space.</strong> In 5.03 we met $\mathbb{CP}^n$, the set of complex lines through the origin of $\mathbb C^{n+1}$. As in 2.02 we describe a line by homogeneous coordinates $[Z_0:Z_1:\dots:Z_n]$, which are not all zero and may be multiplied by a common factor. Where $Z_0\neq0$ we can make the first coordinate equal to 1, which gives the chart</p>
+<p>$$(z^1,\dots,z^n) = \Bigl(\frac{Z_1}{Z_0},\dots,\frac{Z_n}{Z_0}\Bigr) .$$</p>
+<p>There is one such chart for each $Z_k$. To pass from one to another we divide by a coordinate, which is a holomorphic operation where that coordinate is not zero. For $n = 1$ the two charts are $z = Z_1/Z_0$ and $w = Z_0/Z_1 = 1/z$. These are the charts of the sphere above, so $\mathbb{CP}^1$ is the sphere, as we found in 2.05.</p>
+<h2 id="3.-Multiplying-tangent-vectors-by-$i$">3. Multiplying tangent vectors by $i$<a class="anchor-link" href="#3.-Multiplying-tangent-vectors-by-$i$">¶</a></h2><p>On $\mathbb C^n$ we can multiply a vector by $i$. In the real basis $\partial_{x^k},\partial_{y^k}$ this is the linear map</p>
+<p>$$J\,\partial_{x^k} = \partial_{y^k}, \qquad J\,\partial_{y^k} = -\partial_{x^k} ,$$</p>
+<p>which satisfies $J^2 = -I$. On a complex manifold we define $J$ by the same formula in each chart. We must check that two charts give the same $J$. The differential of a holomorphic map is linear over the complex numbers, since each entry $\partial w^j/\partial z^k$ acts by multiplication. So it commutes with multiplication by $i$, and the two definitions agree.</p>
+<blockquote>
+<p><strong>Definition.</strong> An <strong>almost complex structure</strong> on a manifold is a linear map $J$ of each tangent space to itself, varying smoothly from point to point, with $J^2 = -I$.</p>
+</blockquote>
+<p><strong>Which dimensions are possible?</strong> Let the manifold have real dimension $m$. Then $(\det J)^2 = \det(J^2) = \det(-I) = (-1)^m$. Since $\det J$ is a real number, the left side is not negative, so $m$ is even.</p>
+<p><strong>Example: oriented surfaces.</strong> On an oriented surface with a metric, let $J$ turn each tangent vector anticlockwise through a right angle. Then $J^2 = -I$. This is the $J$ that we used in 5.06.</p>
+<p><strong>Do we get complex coordinates back?</strong> Every complex manifold has an almost complex structure. In the other direction, suppose that we are given $J$. We call it <strong>integrable</strong> if it comes from charts with holomorphic transition maps. There is a test. For vector fields $X$ and $Y$ put</p>
+<p>$$N(X,Y) = [JX,JY] - J[JX,Y] - J[X,JY] - [X,Y] .$$</p>
+<p>Like the curvature tensor, $N(X,Y)$ at a point depends only on the values of $X$ and $Y$ there, because the terms with derivatives of the coefficients cancel. We omit this calculation. If $J$ comes from complex coordinates, we may take $X$ and $Y$ to be coordinate fields. Then $JX$ and $JY$ are coordinate fields up to sign, every bracket vanishes, and $N = 0$.</p>
+<blockquote>
+<p><strong>Theorem (Newlander-Nirenberg, quoted).</strong> An almost complex structure is integrable if and only if $N = 0$.</p>
+</blockquote>
+<p>On a surface the condition always holds. We have $N(X,X) = 0$, since the two middle terms cancel. Also</p>
+<p>$$N(X,JX) = [JX,-X] - J[JX,JX] + J[X,X] - [X,JX] = 0 .$$</p>
+<p>Where $X\neq0$, the vectors $X$ and $JX$ are a basis, so $N = 0$. It follows that every oriented surface with a metric is a Riemann surface, with $J$ the rotation through a right angle. In higher dimensions $N$ need not vanish.</p>
+<h2 id="4.-Three-structures-that-fit-together">4. Three structures that fit together<a class="anchor-link" href="#4.-Three-structures-that-fit-together">¶</a></h2><p>Take $\mathbb C = \mathbb R^2$ with the metric $g = dx^2+dy^2$ and with $J$ the rotation through a right angle. For two vectors $X$ and $Y$, consider $g(JX,Y)$. We have</p>
+<p>$$g(J\partial_x,\partial_y) = g(\partial_y,\partial_y) = 1, \qquad g(J\partial_y,\partial_x) = g(-\partial_x,\partial_x) = -1 ,$$</p>
+<p>and $g(J\partial_x,\partial_x) = g(J\partial_y,\partial_y) = 0$. These are the values of the 2-form $dx\wedge dy$. So from the metric and $J$ we have obtained the area form, which is also the symplectic form of 6.03 with $q = x$ and $p = y$.</p>
+<p>The general construction needs one condition. We say that a metric $g$ is <strong>compatible</strong> with $J$ if $J$ preserves inner products:</p>
+<p>$$g(JX,JY) = g(X,Y) .$$</p>
+<p>We then define</p>
+<p>$$\omega(X,Y) = g(JX,Y) .$$</p>
+<blockquote>
+<p><strong>Proposition.</strong> If $g$ is compatible with $J$, then $\omega$ is a 2-form, and $\omega(X,JX) = |X|^2$. So $\omega$ is non-degenerate.</p>
+</blockquote>
+<p><strong>Proof.</strong> By compatibility and $J^2 = -I$, we have $\omega(Y,X) = g(JY,X) = g(J^2Y,JX) = -g(Y,JX) = -\omega(X,Y)$. Hence $\omega$ is antisymmetric. Next, $\omega(X,JX) = g(JX,JX) = g(X,X)$. If $X\neq0$ this is positive, so no non-zero vector $X$ has $\omega(X,Y) = 0$ for all $Y$. $\blacksquare$</p>
+<p>From $\omega$ and $J$ we can recover the metric, since $\omega(X,JY) = g(JX,JY) = g(X,Y)$. From $\omega$ and $g$ we can recover $J$, because $g(JX,Y) = \omega(X,Y)$ for all $Y$ determines $JX$. So when the three are compatible, any two of them determine the third.</p>
+<blockquote>
+<p><strong>Definition.</strong> A <strong>Kähler manifold</strong> is a complex manifold with a compatible metric for which $d\omega = 0$. We call $\omega$ its <strong>Kähler form</strong>.</p>
+</blockquote>
+<p>By the proposition, a Kähler form is a symplectic form in the sense of 6.03.</p>
+<p><strong>The condition on $d\omega$.</strong> On a surface $d\omega$ is a 3-form, and there are no non-zero 3-forms in two dimensions. So every compatible metric on a Riemann surface is Kähler. In higher dimensions this fails. On $\mathbb C^2$ take the metric $e^{x^1}\bigl((dx^1)^2+(dy^1)^2+(dx^2)^2+(dy^2)^2\bigr)$, which is compatible with $J$. Its form is $\omega = e^{x^1}(dx^1\wedge dy^1+dx^2\wedge dy^2)$, and $d\omega = e^{x^1}dx^1\wedge dx^2\wedge dy^2$ is not zero.</p>
+<p><strong>Gradients and Hamiltonian fields.</strong> The gradient of a function $H$ is the vector field with $g(\operatorname{grad}H,Y) = dH(Y)$ for all $Y$. The Hamiltonian field of 6.03 satisfies $\omega(X_H,Y) = dH(Y)$, that is, $g(JX_H,Y) = dH(Y)$. Comparing the two, we find $JX_H = \operatorname{grad}H$, so</p>
+<p>$$X_H = -J\operatorname{grad}H .$$</p>
+<p>On a Kähler manifold the Hamiltonian field is the gradient turned backwards through a right angle. For the oscillator $H = \tfrac12(q^2+p^2)$ the gradient $(q,p)$ points outwards, and $X_H = (p,-q)$ goes around the circle.</p>
+<p>The next cell writes $J$, $g$ and $\omega$ as matrices for $\mathbb C^2$, in the order $x^1,x^2,y^1,y^2$. If $\Omega$ is the matrix with $\omega(X,Y) = X^T\Omega Y$, the definition of $\omega$ says that $\Omega = J^Tg$.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=26657dc6">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nv">Jm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">])$</span>
+<span class="nv">gm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ident</span><span class="p">(</span><span class="mi">4</span><span class="p">)$</span>
+<span class="nv">Om</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Jm</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">gm</span><span class="p">$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"Omega = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Om</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"J^2 + I = 0 : "</span><span class="p">,</span><span class="w"> </span><span class="nf">is</span><span class="p">(</span><span class="nv">Jm</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">Jm</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">ident</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">zeromatrix</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">4</span><span class="p">)),</span>
+<span class="w">      </span><span class="s">"   J^T g J = g : "</span><span class="p">,</span><span class="w"> </span><span class="nf">is</span><span class="p">(</span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Jm</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">gm</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">Jm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">gm</span><span class="p">),</span>
+<span class="w">      </span><span class="s">"   Omega + Omega^T = 0 : "</span><span class="p">,</span><span class="w"> </span><span class="nf">is</span><span class="p">(</span><span class="nv">Om</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Om</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">zeromatrix</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">4</span><span class="p">)))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"det Omega = "</span><span class="p">,</span><span class="w"> </span><span class="nf">determinant</span><span class="p">(</span><span class="nv">Om</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"J recovered from g and Omega : "</span><span class="p">,</span><span class="w"> </span><span class="nf">is</span><span class="p">(</span><span class="o">-</span><span class="nf">invert</span><span class="p">(</span><span class="nv">gm</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">Om</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Jm</span><span class="p">),</span>
+<span class="w">      </span><span class="s">"   g recovered from J and Omega : "</span><span class="p">,</span><span class="w"> </span><span class="nf">is</span><span class="p">(</span><span class="nf">invert</span><span class="p">(</span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Jm</span><span class="p">))</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">Om</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">gm</span><span class="p">))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Omega =  matrix([0,0,1,0],[0,0,0,1],[-1,0,0,0],[0,-1,0,0])
+J^2 + I = 0 :  true    J^T g J = g :  true    Omega + Omega^T = 0 :  true
+det Omega =  1
+J recovered from g and Omega :  true    g recovered from J and Omega :  true</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=49a56c94">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>$\Omega$ is the matrix of $dx^1\wedge dy^1+dx^2\wedge dy^2$, the standard symplectic form of 6.03.</p>
+<h2 id="5.-A-metric-from-one-function">5. A metric from one function<a class="anchor-link" href="#5.-A-metric-from-one-function">¶</a></h2><p>In one complex variable, let $K$ be a real function on an open subset of $\mathbb C$, and suppose that $\lambda = \partial^2K/\partial z\,\partial\bar z$ is positive. By (1) it is real. We take the metric and Kähler form</p>
+<p>$$ds^2 = \lambda\,(dx^2+dy^2), \qquad \omega = \lambda\,dx\wedge dy .$$</p>
+<p>For $K = |z|^2$ we have $\lambda = 1$, which gives the flat metric of the plane.</p>
+<p>To extend this to several variables we write $\omega$ in terms of $dz = dx+i\,dy$ and $d\bar z = dx-i\,dy$. Since $dz\wedge d\bar z = -2i\,dx\wedge dy$,</p>
+<p>$$\omega = \frac i2\,\frac{\partial^2K}{\partial z\,\partial\bar z}\,dz\wedge d\bar z .$$</p>
+<p>In $n$ variables we split the differential of a function into two parts, $df = \partial f+\bar\partial f$, with</p>
+<p>$$\partial f = \sum_k\frac{\partial f}{\partial z^k}\,dz^k, \qquad \bar\partial f = \sum_k\frac{\partial f}{\partial\bar z^k}\,d\bar z^k .$$</p>
+<p>We extend both to forms, by applying them to the coefficients of products of $dz^k$ and $d\bar z^k$. Then we put</p>
+<p>$$\omega = \frac i2\,\partial\bar\partial K = \frac i2\sum_{j,k}h_{jk}\,dz^j\wedge d\bar z^k, \qquad h_{jk} = \frac{\partial^2K}{\partial z^j\,\partial\bar z^k} .$$</p>
+<p>The matrix $h$ satisfies $h_{kj} = \overline{h_{jk}}$. If it is positive definite, then</p>
+<p>$$g(X,Y) = \operatorname{Re}\sum_{j,k}h_{jk}\,dz^j(X)\,\overline{dz^k(Y)}$$</p>
+<p>is a metric. It is compatible with $J$, because $dz^j(JX) = i\,dz^j(X)$ and the factors $i$ and $\bar\imath$ multiply to 1. In the same way one finds that $g(JX,Y)$ is the form $\omega$ above. We call $K$ a <strong>Kähler potential</strong> for the metric.</p>
+<blockquote>
+<p><strong>Proposition.</strong> The form $\omega = \tfrac i2\,\partial\bar\partial K$ is closed.</p>
+</blockquote>
+<p><strong>Proof.</strong> Second partial derivatives with respect to $\bar z^j$ and $\bar z^k$ commute, and $d\bar z^j\wedge d\bar z^k$ changes sign when we exchange $j$ and $k$. So $\bar\partial\bar\partial K = 0$, and $\partial\bar\partial K = (\partial+\bar\partial)\bar\partial K = d(\bar\partial K)$. Hence $\omega = d\bigl(\tfrac i2\bar\partial K\bigr)$. Since $d\,d = 0$, we have $d\omega = 0$. $\blacksquare$</p>
+<p>So each potential with positive definite $h$ gives a Kähler metric. Conversely, near each point every Kähler metric has a potential. We quote this from Huybrechts. A general metric on a space of real dimension 4 is described by 10 functions, and a Kähler metric can be described by one.</p>
+<p>The potential is not unique. Let $\mu$ be a holomorphic function without zeros. Then</p>
+<p>$$\frac{\partial}{\partial\bar z^k}\log(\mu\bar\mu) = \frac1{\bar\mu}\,\frac{\partial\bar\mu}{\partial\bar z^k} ,$$</p>
+<p>which contains no $z$, so its derivatives with respect to $z^j$ are zero. Therefore</p>
+<p>$$\partial\bar\partial\log|\mu|^2 = 0 , \tag{2}$$</p>
+<p>and adding $\log|\mu|^2$ to $K$ does not change $\omega$.</p>
+<h2 id="6.-The-projective-line">6. The projective line<a class="anchor-link" href="#6.-The-projective-line">¶</a></h2><p>For a point $p$ of $\mathbb{CP}^n$ choose homogeneous coordinates $Z = (Z_0,\dots,Z_n)$ that depend holomorphically on $p$, and put</p>
+<p>$$\omega = \frac i2\,\partial\bar\partial\log|Z|^2, \qquad |Z|^2 = |Z_0|^2+\dots+|Z_n|^2 .$$</p>
+<p>Another choice has the form $\mu Z$ with $\mu$ holomorphic and without zeros. This adds $\log|\mu|^2$ to the potential, and by (2) it does not change $\omega$. So $\omega$ is defined on the whole of $\mathbb{CP}^n$. The metric that belongs to it is called the <strong>Fubini-Study metric</strong>. In the chart where $Z = (1,z^1,\dots,z^n)$ its potential is $K = \log(1+|z|^2)$.</p>
+<p><strong>The case $n = 1$.</strong> We differentiate twice:</p>
+<p>$$\frac{\partial K}{\partial\bar z} = \frac z{1+z\bar z}, \qquad \lambda = \frac{\partial^2K}{\partial z\,\partial\bar z} = \frac{(1+z\bar z)-z\bar z}{(1+z\bar z)^2} = \frac1{(1+|z|^2)^2} .$$</p>
+<p>So the metric is</p>
+<p>$$ds^2 = \frac{dx^2+dy^2}{(1+x^2+y^2)^2} .$$</p>
+<p>We can recognise it. The inverse of stereographic projection is</p>
+<p>$$\sigma(x,y) = \frac{(2x,\;2y,\;x^2+y^2-1)}{1+x^2+y^2} ,$$</p>
+<p>and the next cell computes its first fundamental form, which is $4\,(dx^2+dy^2)/(1+x^2+y^2)^2$. This is the metric of the unit sphere in the coordinate $z$. It is four times the Fubini-Study metric. Lengths are therefore half as long in the Fubini-Study metric, and $\mathbb{CP}^1$ is a sphere of radius $\tfrac12$.</p>
+<p>Three results follow.</p>
+<ul>
+<li>The Gaussian curvature is $1/(\tfrac12)^2 = 4$.</li>
+<li>The area is $4\pi(\tfrac12)^2 = \pi$.</li>
+<li>The integral of $K\,dA$ is $4\cdot\pi = 4\pi$, which is $2\pi\chi$ for the sphere, as Gauss-Bonnet requires (3.08). Here $K$ is the curvature and not the potential.</li>
 </ul>
-<hr/>
-<p><em>Marked ★ = consulted directly while writing; the rest are standard references given from knowledge, not consulted here. Every code cell was executed. Two things are quoted rather than computed: the Newlander–Nirenberg theorem, and the Hodge-theoretic constraint that $b_1$ is even on a compact Kähler manifold. The Fubini–Study curvature is normalisation-dependent — with $ds^2 = |dz|^2/(1+|z|^2)^2$ as used here it is 4; texts that write $ds^2 = 2|dz|^2/(1+|z|^2)^2$ get 2.</em></p>
+<p>The cell checks the curvature and the area directly from the metric. For $E = G = \lambda$ and $F = 0$, the curvature formula of 3.06 becomes $-\tfrac1{2\lambda}\bigl((\log\lambda)_{xx}+(\log\lambda)_{yy}\bigr)$. For the area we use polar coordinates in the plane. The plane leaves out one point of the sphere, which does not affect the area.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a0a72824">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nv">r2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nv">x</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">y</span><span class="o">^</span><span class="mi">2</span><span class="p">$</span>
+<span class="nv">Kpot</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">r2</span><span class="p">)$</span>
+<span class="cm">/* d^2 K / dz dzbar, computed with the operators of section 1 */</span>
+<span class="nv">lam</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="nf">d_z</span><span class="p">(</span><span class="nf">d_zbar</span><span class="p">(</span><span class="nv">Kpot</span><span class="p">)))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"lambda = "</span><span class="p">,</span><span class="w"> </span><span class="nv">lam</span><span class="p">)$</span>
+
+<span class="cm">/* First fundamental form of the inverse stereographic projection */</span>
+<span class="nv">sph</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">r2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">r2</span><span class="p">)$</span>
+<span class="p">[</span><span class="nv">su</span><span class="p">,</span><span class="w"> </span><span class="nv">sv</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nf">diff</span><span class="p">(</span><span class="nv">sph</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">),</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">sph</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">)]$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"unit sphere:  E - 4 lambda = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">su</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">su</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">4</span><span class="o">*</span><span class="nv">lam</span><span class="p">),</span>
+<span class="w">      </span><span class="s">"   F = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">su</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">sv</span><span class="p">),</span><span class="w"> </span><span class="s">"   G - 4 lambda = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">sv</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">sv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">4</span><span class="o">*</span><span class="nv">lam</span><span class="p">))$</span>
+
+<span class="nf">print</span><span class="p">(</span><span class="s">"curvature = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nf">log</span><span class="p">(</span><span class="nv">lam</span><span class="p">),</span><span class="w"> </span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nf">log</span><span class="p">(</span><span class="nv">lam</span><span class="p">),</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="nv">lam</span><span class="p">)))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"area = "</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="no">%pi</span><span class="o">*</span><span class="nf">integrate</span><span class="p">(</span><span class="nv">rho</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">rho</span><span class="o">^</span><span class="mi">2</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nv">rho</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="no">inf</span><span class="p">))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>lambda =  1/(y^2+x^2+1)^2
+unit sphere:  E - 4 lambda =  0    F =  0    G - 4 lambda =  0
+curvature =  4
+area =  %pi</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=86cac671">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>The integral of $\omega$.</strong> On a Riemann surface $\omega$ is the area form, so for the Fubini-Study metric $\int\omega = \pi$, and $\omega/\pi$ has integral 1. In 5.06 we found another closed 2-form on the sphere with integral 1. It is $\tfrac{i}{2\pi}F$, where $F$ is the curvature of the magnetic monopole with $n = 1$. That is a connection on the line bundle whose unit vectors form $S^3$. We quote the fact that two closed 2-forms on the sphere with the same integral differ by an exact form. So $\omega/\pi$ and $\tfrac{i}{2\pi}F$ belong to the same de Rham class. (For this statement we orient the sphere in the same way in both cases.)</p>
+<h2 id="7.-Projective-spaces-of-higher-dimension">7. Projective spaces of higher dimension<a class="anchor-link" href="#7.-Projective-spaces-of-higher-dimension">¶</a></h2><p><strong>The metric on $\mathbb{CP}^n$.</strong> We still have to show that the matrix $h$ is positive definite when $n\ge2$. Differentiating $\log(1+|z|^2)$ gives</p>
+<p>$$h_{jk} = \frac{\delta_{jk}}{1+|z|^2} - \frac{\bar z^jz^k}{(1+|z|^2)^2} ,$$</p>
+<p>where $\delta_{jk}$ is $1$ if $j = k$ and $0$ if not. At the point $z = 0$ this is the identity matrix, which is positive definite. For the other points we use symmetry. A unitary matrix $A$ satisfies $|AZ|^2 = |Z|^2$, so the map $[Z]\mapsto[AZ]$ of $\mathbb{CP}^n$ preserves $\omega$. It is holomorphic, so it preserves $J$, and hence also $g$. The unitary matrices take the line $[1:0:\dots:0]$ to any other line, so $h$ is positive definite everywhere. This also shows that $U(n+1)$ acts transitively by isometries.</p>
+<p><strong>Its curvature.</strong> For $n = 1$ the curvature is constant. For $n = 2$ it is not. Let $X$ and $Y$ be orthonormal tangent vectors at $z = 0$, and choose $X = \partial_{x^1}$. We compare two planes. The plane of $X$ and $JX = \partial_{y^1}$ is tangent to the projective line $z^2 = 0$. The plane of $X$ and $\partial_{x^2}$ contains no vector together with its multiple by $i$.</p>
+<p>The next cell computes $K(X,Y)$ for $Y = \cos t\;\partial_{y^1}+\sin t\;\partial_{x^2}$, which turns from the first plane to the second. At $z = 0$ the first derivatives of the metric vanish, so the Christoffel symbols vanish there. The formula of 4.04 for the curvature tensor then reduces to second derivatives:</p>
+<p>$$R_{ijkl} = \tfrac12\bigl(\partial_i\partial_kg_{jl}-\partial_i\partial_lg_{jk}-\partial_j\partial_kg_{il}+\partial_j\partial_lg_{ik}\bigr) .$$</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7e4d7999">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nf">declare</span><span class="p">([</span><span class="nv">x1</span><span class="p">,</span><span class="w"> </span><span class="nv">y1</span><span class="p">,</span><span class="w"> </span><span class="nv">x2</span><span class="p">,</span><span class="w"> </span><span class="nv">y2</span><span class="p">],</span><span class="w"> </span><span class="nv">real</span><span class="p">)$</span>
+<span class="nv">q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">x1</span><span class="p">,</span><span class="w"> </span><span class="nv">y1</span><span class="p">,</span><span class="w"> </span><span class="nv">x2</span><span class="p">,</span><span class="w"> </span><span class="nv">y2</span><span class="p">]$</span><span class="w">   </span><span class="ow">or</span><span class="nv">ig</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">map</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">s</span><span class="p">],</span><span class="w"> </span><span class="nv">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="nv">q</span><span class="p">)$</span>
+<span class="nv">Z</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">x1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="no">%i</span><span class="o">*</span><span class="nv">y1</span><span class="p">,</span><span class="w"> </span><span class="nv">x2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="no">%i</span><span class="o">*</span><span class="nv">y2</span><span class="p">]$</span><span class="w">   </span><span class="nv">Zb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">x1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="no">%i</span><span class="o">*</span><span class="nv">y1</span><span class="p">,</span><span class="w"> </span><span class="nv">x2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="no">%i</span><span class="o">*</span><span class="nv">y2</span><span class="p">]$</span>
+<span class="nv">s2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">x1</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">y1</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">x2</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">y2</span><span class="o">^</span><span class="mi">2</span><span class="p">$</span>
+<span class="cm">/* The matrix h, and the real metric: dz^j of the basis vectors gives the row dzj */</span>
+<span class="nf">h</span><span class="p">(</span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="nv">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">k</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="nv">s2</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">Zb</span><span class="p">[</span><span class="nv">j</span><span class="p">]</span><span class="o">*</span><span class="nv">Z</span><span class="p">[</span><span class="nv">k</span><span class="p">]</span><span class="o">/</span><span class="nv">s2</span><span class="o">^</span><span class="mi">2</span><span class="p">$</span>
+<span class="nv">dz</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="no">%i</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="no">%i</span><span class="p">]]$</span><span class="w">   </span><span class="nv">dzb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">subst</span><span class="p">(</span><span class="no">%i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="no">%i</span><span class="p">,</span><span class="w"> </span><span class="nv">dz</span><span class="p">)$</span>
+<span class="nv">g4</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">genmatrix</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">],</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">realpart</span><span class="p">(</span><span class="nf">rectform</span><span class="p">(</span>
+<span class="w">       </span><span class="nf">sum</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nf">h</span><span class="p">(</span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">)</span><span class="o">*</span><span class="nv">dz</span><span class="p">[</span><span class="nv">j</span><span class="p">][</span><span class="nv">a</span><span class="p">]</span><span class="o">*</span><span class="nv">dzb</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="nv">b</span><span class="p">],</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">))))),</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"metric at the origin = "</span><span class="p">,</span><span class="w"> </span><span class="nf">subst</span><span class="p">(</span><span class="ow">or</span><span class="nv">ig</span><span class="p">,</span><span class="w"> </span><span class="nv">g4</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"largest first derivative at the origin = "</span><span class="p">,</span>
+<span class="w">      </span><span class="nf">lmax</span><span class="p">(</span><span class="nf">flatten</span><span class="p">(</span><span class="nf">create_list</span><span class="p">(</span><span class="nf">abs</span><span class="p">(</span><span class="nf">subst</span><span class="p">(</span><span class="ow">or</span><span class="nv">ig</span><span class="p">,</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g4</span><span class="p">[</span><span class="nv">a</span><span class="p">][</span><span class="nv">b</span><span class="p">],</span><span class="w"> </span><span class="nv">c</span><span class="p">))),</span><span class="w"> </span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nv">c</span><span class="p">,</span><span class="w"> </span><span class="nv">q</span><span class="p">))))$</span>
+
+<span class="nf">dd</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">subst</span><span class="p">(</span><span class="ow">or</span><span class="nv">ig</span><span class="p">,</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">g4</span><span class="p">[</span><span class="nv">a</span><span class="p">][</span><span class="nv">b</span><span class="p">],</span><span class="w"> </span><span class="nv">q</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">q</span><span class="p">[</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">))$</span>
+<span class="nf">R4</span><span class="p">(</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="nv">l</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">(</span><span class="nf">dd</span><span class="p">(</span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">dd</span><span class="p">(</span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">l</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">dd</span><span class="p">(</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">l</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">dd</span><span class="p">(</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="nv">l</span><span class="p">))</span><span class="o">/</span><span class="mi">2</span><span class="p">$</span>
+<span class="cm">/* K(X,Y) = R_ijkl X^i Y^j Y^k X^l with X = the first basis vector */</span>
+<span class="nv">Y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="nv">t</span><span class="p">),</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="nv">t</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">]$</span>
+<span class="nv">KXY</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="nf">sum</span><span class="p">(</span><span class="nf">R4</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="nv">Y</span><span class="p">[</span><span class="nv">j</span><span class="p">]</span><span class="o">*</span><span class="nv">Y</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"K(X,Y) - (1 + 3 cos(t)^2) = "</span><span class="p">,</span><span class="w"> </span><span class="nf">trigsimp</span><span class="p">(</span><span class="nv">KXY</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">3</span><span class="o">*</span><span class="nf">cos</span><span class="p">(</span><span class="nv">t</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>metric at the origin =  matrix([1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1])
+largest first derivative at the origin =  0
+K(X,Y) - (1 + 3 cos(t)^2) =  0</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d94fcb61">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>We find $K(X,Y) = 1+3\cos^2t$. The curvature is $4$ on the plane that $J$ preserves and $1$ on the plane at the other extreme. Here $\cos t = g(JX,Y)$, and Lee obtains the general formula $K(X,Y) = 1+3\,g(JX,Y)^2$ for orthonormal $X$ and $Y$ in $\mathbb{CP}^n$. So $\mathbb{CP}^2$ has positive curvature that is not constant.</p>
+<p><strong>Further directions.</strong> Every Kähler manifold is a complex manifold and a symplectic manifold, but a manifold can be either without being Kähler. The Kodaira-Thurston manifold is compact, of dimension 4, and symplectic. It has no Kähler metric, because the dimension of its space of closed 1-forms modulo exact ones is 3, and on a compact Kähler manifold this number is even. In dimension 6, the sphere $S^6$ has an almost complex structure that is not integrable. Whether it has an integrable one is not known. We quote these statements. Huybrechts proves the condition on 1-forms.</p>
+<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><ul>
+<li>A function is holomorphic when $\partial f/\partial\bar z = 0$. We proved that this is equivalent to the existence of the complex derivative, for functions with continuous partial derivatives.</li>
+<li>A complex manifold has charts with holomorphic transition maps. Multiplication by $i$ gives it an almost complex structure $J$, with $J^2 = -I$. We proved that this requires even dimension.</li>
+<li>An almost complex structure comes from complex coordinates when the tensor $N$ vanishes. We quoted this theorem, and proved that $N = 0$ on every surface.</li>
+<li>A metric with $g(JX,JY) = g(X,Y)$ gives a non-degenerate 2-form $\omega(X,Y) = g(JX,Y)$. The manifold is Kähler if $\omega$ is closed. On a surface it always is.</li>
+<li>A function $K$ gives a closed form $\omega = \tfrac i2\partial\bar\partial K$. We proved this, and quoted the converse near a point.</li>
+<li>The potential $\log(1+|z|^2)$ gives the Fubini-Study metric on $\mathbb{CP}^n$. For $n = 1$ it is the sphere of radius $\tfrac12$, with curvature $4$ and area $\pi$. For $n = 2$ we computed sectional curvatures from $1$ to $4$.</li>
+</ul>
+<p>In <strong>6.05</strong> we find a Riemannian metric on a space whose points are probability distributions.</p>
+<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><p>A star (★) marks a book consulted while writing this notebook.</p>
+<ul>
+<li>Griffiths, P. and Harris, J. (1978) <em>Principles of Algebraic Geometry</em>. New York: Wiley. Chapter 0 treats complex manifolds, Kähler metrics and the Fubini-Study metric.</li>
+<li>Huybrechts, D. (2005) <em>Complex Geometry: An Introduction</em>. Berlin: Springer. Chapters 1 to 3 develop the material of this notebook, including the existence of potentials and the topology of compact Kähler manifolds.</li>
+<li>Kobayashi, S. and Nomizu, K. (1969) <em>Foundations of Differential Geometry</em>, vol. II. New York: Wiley. Chapter IX treats almost complex structures and Kähler manifolds in the language of 5.05.</li>
+<li>★ Lee, J.M. (2018) <em>Introduction to Riemannian Manifolds</em>. Cham: Springer. <a href="https://doi.org/10.1007/978-3-319-91755-9">doi:10.1007/978-3-319-91755-9</a>. Example 2.30 constructs the Fubini-Study metric from the unit sphere in $\mathbb C^{n+1}$, and Problem 8-13 finds its curvature.</li>
+<li>Newlander, A. and Nirenberg, L. (1957) 'Complex analytic coordinates in almost complex manifolds', <em>Annals of Mathematics</em>, 65(3), pp. 391–404. The theorem on integrability quoted in section 3.</li>
+</ul>
 </div>
 </div>
 </div>
 </div>
 </main>
 </body>
+<script charset="utf-8" src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@3.5.0/plotly.min.js"></script>
+<script>
+/* Draw the Plotly charts that PlotlyToHtmlPreprocessor embedded as JSON.
+   Charts are drawn as they approach the viewport, so a page with many
+   plots stays responsive while it loads. */
+(function() {
+    var config = {
+        responsive: true,
+        displaylogo: false,
+        scrollZoom: false,
+        modeBarButtonsToRemove: ["sendDataToCloud", "lasso2d", "select2d"]
+    };
+
+    function hasScaleAnchor(layout) {
+        return Object.keys(layout).some(function(key) {
+            return /^[xy]axis\d*$/.test(key) && layout[key] && layout[key].scaleanchor;
+        });
+    }
+
+    function draw(el) {
+        if (el.getAttribute("data-drawn")) return;
+        el.setAttribute("data-drawn", "1");
+        if (typeof Plotly === "undefined") return;  // keep any static fallback
+        var fig = JSON.parse(el.querySelector("script.maxima-plotly-figure").textContent);
+        var layout = fig.layout || {};
+        // Honour the figure's width as a maximum but shrink to fit narrow
+        // screens.  Equal-scale plots (an axis with scaleanchor) also
+        // shrink their height, or plotly.js squeezes them into a tall
+        // strip; other plots keep their authored height.
+        if (layout.width) {
+            el.style.maxWidth = layout.width + "px";
+            var scale = Math.min(1, el.clientWidth / layout.width);
+            if (layout.height && scale > 0 && hasScaleAnchor(layout)) {
+                layout.height = Math.round(layout.height * scale);
+                el.style.minHeight = layout.height + "px";
+            }
+            delete layout.width;
+        }
+        layout.autosize = true;
+        var target = document.createElement("div");
+        el.appendChild(target);
+        Plotly.newPlot(target, fig.data || [], layout, config).then(function() {
+            var fallback = el.querySelector(".maxima-plotly-fallback");
+            if (fallback) fallback.parentNode.removeChild(fallback);
+            // Animated figures (ax-plots animate) carry frames that the
+            // slider and play button refer to by name.
+            if (fig.frames && fig.frames.length) {
+                return Plotly.addFrames(target, fig.frames);
+            }
+        }).catch(function(err) {
+            console.error("maxima-nbconvert: Plotly chart failed to draw", err);
+        });
+    }
+
+    function start() {
+        var charts = Array.prototype.slice.call(document.querySelectorAll(".maxima-plotly"));
+        window.addEventListener("beforeprint", function() { charts.forEach(draw); });
+        if (!("IntersectionObserver" in window)) {
+            charts.forEach(draw);
+            return;
+        }
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    observer.unobserve(entry.target);
+                    draw(entry.target);
+                }
+            });
+        }, {rootMargin: "400px 0px"});
+        charts.forEach(function(el) { observer.observe(el); });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+})();
+</script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
     document.querySelectorAll('script[type="math/tex"]').forEach(function(el) {
