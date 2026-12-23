@@ -7767,11 +7767,13 @@ a.anchor-link {
   .jp-Notebook { max-width: 900px !important; margin: 0 auto !important; padding: 0 1.5rem !important; }
   .jp-Cell { margin-bottom: 1rem !important; }
   .jp-Cell-outputWrapper { margin-left: 10px !important; margin-top: 1em !important; }
+  .maxima-plotly { width: 100%; }
+  .maxima-plotly-fallback { display: block; max-width: 100%; height: auto; }
 </style>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9ba00e44">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=882a2428">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7781,7 +7783,7 @@ a.anchor-link {
 <p><strong>The manifold.</strong> Fix a parametrised family $p(x \mid \theta)$ — Gaussians with $\theta = (\mu,\sigma)$, Bernoullis with $\theta = p$, and so on. The parameter space is a manifold, and a point of it <em>is</em> a distribution.</p>
 <p><strong>The Fisher metric.</strong> Define</p>
 <p>$$g_{ij}(\theta) = \mathbb{E}\Big[\frac{\partial \log p}{\partial\theta^i}\frac{\partial \log p}{\partial\theta^j}\Big] = -\,\mathbb{E}\Big[\frac{\partial^2 \log p}{\partial\theta^i\partial\theta^j}\Big].$$</p>
-<p>It is symmetric and positive semi-definite by construction, so it is a Riemannian metric — and it is the essentially unique metric invariant under sufficient statistics (Chentsov's theorem). That uniqueness is what makes this geometry rather than an analogy.</p>
+<p>It is symmetric and positive semi-definite by construction. When every change of $\theta$ changes the distribution to first order, it is positive definite, and so it is a Riemannian metric. It is the essentially unique metric invariant under sufficient statistics (Chentsov's theorem). That uniqueness is what makes this geometry rather than an analogy.</p>
 <p><strong>Divergence as squared distance.</strong> The Kullback–Leibler divergence</p>
 <p>$$D(p_\theta \,\|\, p_{\theta+d\theta}) = \tfrac12\,g_{ij}\,d\theta^i d\theta^j + O(|d\theta|^3)$$</p>
 <p>is <em>not</em> symmetric and <em>not</em> a metric — but its second-order expansion is exactly the Fisher metric. <strong>The geometry is the infinitesimal shadow of the divergence.</strong></p>
@@ -7791,13 +7793,13 @@ a.anchor-link {
 <li>$\alpha = -1$: the <strong>mixture</strong> connection, flat on mixture families,</li>
 <li>$\alpha = 0$: Levi-Civita for the Fisher metric.</li>
 </ul>
-<p>$\nabla^{(1)}$ and $\nabla^{(-1)}$ are <strong>dual</strong> with respect to $g$: $Xg(Y,Z) = g(\nabla^{(1)}_XY, Z) + g(Y, \nabla^{(-1)}_XZ)$. Stage 4 only ever met the metric-compatible case, where a connection is its own dual. Here the pair carries the structure, and a space can be flat for one while curved for the other.</p>
+<p>$\nabla^{(1)}$ and $\nabla^{(-1)}$ are <strong>dual</strong> with respect to $g$: $Xg(Y,Z) = g(\nabla^{(1)}_XY, Z) + g(Y, \nabla^{(-1)}_XZ)$. Stage 4 only ever met the metric-compatible case, where a connection is its own dual. Here the pair carries the structure, and the two are always flat together or curved together. The Gaussians are flat for both $\alpha = 1$ and $\alpha = -1$, but curved for $\alpha = 0$.</p>
 <p><strong>Where this pays off.</strong> Natural gradient descent ($\theta \leftarrow \theta - \eta\,g^{-1}\nabla L$) is gradient descent done with the right metric rather than the coordinate one, and is invariant to reparametrisation. The Cramér–Rao bound is the statement that $g^{-1}$ lower-bounds estimator covariance. The EM algorithm is alternating projection between the two flat structures.</p>
 <p><strong>The connection back to Stage 3.</strong> The space of Gaussians with the Fisher metric turns out to be the <strong>hyperbolic plane</strong> — 2.06's upper half-plane, with $K = -1/2$. Statistics and non-Euclidean geometry meet, and this notebook computes the curvature to check it.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d31ef2cc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=01a8cca6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7910,7 +7912,7 @@ estimating a near-zero variance is hard.</pre>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6fb00b14">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c76ab277">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7991,7 +7993,7 @@ its Hessian.</pre>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d24865ec">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=38dacc56">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8134,7 +8136,7 @@ NATURAL GRADIENT.  Reparametrise the Gaussians by t = log σ.
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=99401a03">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6f98c426">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8171,7 +8173,7 @@ NATURAL GRADIENT.  Reparametrise the Gaussians by t = log σ.
 </tbody>
 </table>
 <p>The ordinary gradient agrees only at $\sigma = 1$ — by coincidence of the parametrisation. It is a <strong>covector being used as a vector</strong>, and raising the index requires a metric; using $\delta_{ij}$ means treating the coordinate system as if it were the geometry. That is 4.02's distinction between $\partial_iV^j$ and $\nabla_iV^j$, arriving in machine learning.</p>
-<p><strong>What is different here.</strong> Stage 4 always used the Levi-Civita connection, which is its own dual. Information geometry uses a <em>pair</em> of flat connections — exponential and mixture — dual with respect to $g$, with Levi-Civita as their midpoint $\alpha = 0$. A family can be flat for one and curved for the other, and that asymmetry is what the EM algorithm and maximum likelihood are exploiting. This notebook computes the metric side only; the dual connections are stated, not verified.</p>
+<p><strong>What is different here.</strong> Stage 4 always used the Levi-Civita connection, which is its own dual. Information geometry uses a <em>pair</em> of flat connections — exponential and mixture — dual with respect to $g$, with Levi-Civita as their midpoint $\alpha = 0$. If one of the pair is flat then so is the other, while the Levi-Civita connection between them can be curved. The Gaussians are an example: they are flat for $\alpha = \pm1$ and have $K = -1/2$ for $\alpha = 0$. The EM algorithm and maximum likelihood use the two flat structures together. This notebook computes the metric side only; the dual connections are stated, not verified.</p>
 <h2 id="Next">Next<a class="anchor-link" href="#Next">¶</a></h2><p><strong>6.06 — Discrete Differential Geometry</strong> rebuilds Stages 3 and 4 on triangle meshes, where curvature becomes angle defect and Gauss–Bonnet holds <strong>exactly</strong> rather than to discretisation error — the last place in the journey where a continuous theorem survives digitisation unchanged.</p>
 <h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><ul>
 <li>Amari, S. and Nagaoka, H. (2000) <em>Methods of Information Geometry</em>. Translations of Mathematical Monographs 191. Providence: American Mathematical Society. The standard reference; Chapters 2–3 for the metric and the $\alpha$-connections, Chapter 5 for the Gaussian case computed above.</li>

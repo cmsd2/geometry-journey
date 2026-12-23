@@ -7767,11 +7767,13 @@ a.anchor-link {
   .jp-Notebook { max-width: 900px !important; margin: 0 auto !important; padding: 0 1.5rem !important; }
   .jp-Cell { margin-bottom: 1rem !important; }
   .jp-Cell-outputWrapper { margin-left: 10px !important; margin-top: 1em !important; }
+  .maxima-plotly { width: 100%; }
+  .maxima-plotly-fallback { display: block; max-width: 100%; height: auto; }
 </style>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0261e206">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f0d5396d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7784,7 +7786,7 @@ a.anchor-link {
 <li><strong>non-degenerate</strong>: $\omega(v,\cdot) = 0 \implies v = 0$.</li>
 </ul>
 <p>Non-degeneracy forces even dimension — the same reason an antisymmetric matrix of odd size is singular (5.06's Pfaffian). The model is $\mathbb{R}^{2n}$ with</p>
-<p>$$\omega = \sum_i dp_i \wedge dq^i.$$</p>
+<p>$$\omega = \sum_i dq^i \wedge dp_i.$$</p>
 <p><strong>Darboux's theorem: there is no curvature.</strong> Every symplectic manifold looks locally <em>exactly</em> like that model. Not approximately, not to second order — exactly, on a neighbourhood.</p>
 <p>Compare 4.03: a Riemannian metric can be made $\delta_{ij}$ at a point with vanishing first derivatives, but the second derivatives survive as curvature, and that obstruction is the whole of Stage 4. <strong>Symplectic geometry has no such obstruction.</strong> There are no local invariants at all, so the entire subject is global from the first line.</p>
 <p><strong>Hamiltonian flows.</strong> Non-degeneracy lets any function $H$ define a vector field by</p>
@@ -7797,12 +7799,12 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=24a4e8de">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=38318bae">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"linearalgebra"</span><span class="p">)$</span>
@@ -7813,13 +7815,13 @@ a.anchor-link {
 <span class="nv">ps</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nv">p1</span><span class="p">,</span><span class="w"> </span><span class="nv">p2</span><span class="p">,</span><span class="w"> </span><span class="nv">p3</span><span class="p">]$</span>
 <span class="nv">zs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">append</span><span class="p">(</span><span class="nv">qs</span><span class="p">,</span><span class="w"> </span><span class="nv">ps</span><span class="p">)$</span>
 
-<span class="cm">/* the symplectic form as a matrix, ω = Σ dp_i ∧ dq^i */</span>
-<span class="nv">Om</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
-<span class="w">            </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
-<span class="w">            </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
-<span class="w">            </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
-<span class="w">            </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
-<span class="w">            </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">])$</span>
+<span class="cm">/* the symplectic form as a matrix, ω = Σ dq^i ∧ dp_i, Ω[i][j] = ω(e_i, e_j) */</span>
+<span class="nv">Om</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">            </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">            </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span>
+<span class="w">            </span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">            </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">            </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">])$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"ω as a matrix on ℝ⁶ :"</span><span class="p">)$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"   Ω = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Om</span><span class="p">)$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"   antisymmetric ?  Ω + Ωᵀ = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Om</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Om</span><span class="p">))$</span>
@@ -7858,10 +7860,11 @@ a.anchor-link {
 <span class="cm">/* --- Hamilton's equations from ι_X ω = dH --- */</span>
 <span class="nf">depends</span><span class="p">(</span><span class="nv">HH</span><span class="p">,</span><span class="w"> </span><span class="nv">zs</span><span class="p">)$</span>
 <span class="nv">gradH</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">HH</span><span class="p">,</span><span class="w"> </span><span class="nv">zs</span><span class="p">[</span><span class="nv">k</span><span class="p">]),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-<span class="nv">XH</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">invert</span><span class="p">(</span><span class="nv">Om</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">gradH</span><span class="w"> </span><span class="p">)$</span>
+<span class="cm">/* (ι_X ω)_j = X^i Ω[i][j], so the matrix of the system is Ωᵀ */</span>
+<span class="nv">XH</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">invert</span><span class="p">(</span><span class="nf">transpose</span><span class="p">(</span><span class="nv">Om</span><span class="p">))</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">gradH</span><span class="w"> </span><span class="p">)$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"HAMILTON'S EQUATIONS.  Solving ι_{X_H} ω = dH, i.e. Ω X = ∇H :"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   X_H = Ω⁻¹ ∇H = "</span><span class="p">,</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">XH</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"HAMILTON'S EQUATIONS.  Solving ι_{X_H} ω = dH, i.e. Ωᵀ X = ∇H :"</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   X_H = (Ωᵀ)⁻¹ ∇H = "</span><span class="p">,</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">XH</span><span class="p">))$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"   reading off:  q̇ᵢ = ∂H/∂pᵢ  and  ṗᵢ = −∂H/∂qᵢ  ✓"</span><span class="p">)$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"   and ḟ = {f, H} : for f = q₁,  {q₁,H} = "</span><span class="p">,</span><span class="w"> </span><span class="nf">pb</span><span class="p">(</span><span class="nv">q1</span><span class="p">,</span><span class="w"> </span><span class="nv">HH</span><span class="p">),</span>
@@ -7884,8 +7887,8 @@ a.anchor-link {
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>ω as a matrix on ℝ⁶ :
    Ω =
-       matrix([0,0,0,-1,0,0],[0,0,0,0,-1,0],[0,0,0,0,0,-1],[1,0,0,0,0,0],
-              [0,1,0,0,0,0],[0,0,1,0,0,0])
+       matrix([0,0,0,1,0,0],[0,0,0,0,1,0],[0,0,0,0,0,1],[-1,0,0,0,0,0],
+              [0,-1,0,0,0,0],[0,0,-1,0,0,0])
    antisymmetric ?  Ω + Ωᵀ =
                              matrix([0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],
                                     [0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0])
@@ -7909,10 +7912,10 @@ the bracket satisfies the Lie algebra axioms (generic functions):
    infinite-dimensional, but with the axioms of 5.01 exactly.
    The Leibniz rule is extra: a Poisson algebra is a Lie algebra
    that is also a derivation of the pointwise product.
-HAMILTON'S EQUATIONS.  Solving ι_{X_H} ω = dH, i.e. Ω X = ∇H :
-   X_H = Ω⁻¹ ∇H =
-                  matrix(['diff(HH,p1,1),'diff(HH,p2,1),'diff(HH,p3,1),
-                          -'diff(HH,q1,1),-'diff(HH,q2,1),-'diff(HH,q3,1)])
+HAMILTON'S EQUATIONS.  Solving ι_{X_H} ω = dH, i.e. Ωᵀ X = ∇H :
+   X_H = (Ωᵀ)⁻¹ ∇H =
+                     matrix(['diff(HH,p1,1),'diff(HH,p2,1),'diff(HH,p3,1),
+                             -'diff(HH,q1,1),-'diff(HH,q2,1),-'diff(HH,q3,1)])
    reading off:  q̇ᵢ = ∂H/∂pᵢ  and  ṗᵢ = −∂H/∂qᵢ  ✓
    and ḟ = {f, H} : for f = q₁,  {q₁,H} =  'diff(HH,p1,1)   = ∂H/∂p₁ ✓
                     for f = p₁,  {p₁,H} =  -'diff(HH,q1,1)   = −∂H/∂q₁ ✓
@@ -7921,12 +7924,12 @@ HAMILTON'S EQUATIONS.  Solving ι_{X_H} ω = dH, i.e. Ω X = ∇H :
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=598d8568">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=89cd1c28">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Liouville: Hamiltonian flows are volume-preserving --- */</span>
@@ -8020,12 +8023,12 @@ CONTRAST: the damped oscillator q̇ = p, ṗ = −q − 2γp.
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=339a23c3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9cc5507d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Angular momentum: so(3) as functions on phase space --- */</span>
@@ -8166,12 +8169,12 @@ is the measurement of a broken symmetry.</pre>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9fb83273">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d3004ee5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Darboux: no local invariants --- */</span>
@@ -8271,7 +8274,7 @@ CONTRAST.  Try the same trick on a METRIC  g = dx² + f(x)² dy².
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8fc0fc8a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c63b7d04">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8280,10 +8283,10 @@ CONTRAST.  Try the same trick on a METRIC  g = dx² + f(x)² dy².
 <h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><p>$$\{f,g\} = \sum_i \frac{\partial f}{\partial q^i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q^i}, \qquad \dot f = \{f, H\}$$</p>
 <p><strong>Antisymmetric instead of symmetric, and everything changes.</strong> $\det\Omega = 1$, so $\omega$ is non-degenerate; in odd dimension an antisymmetric matrix is always singular, which is why symplectic manifolds are even-dimensional. That is 5.06's Pfaffian argument again.</p>
 <p><strong>Functions form a Lie algebra.</strong> Antisymmetry, Jacobi and Leibniz were all verified identically zero on three generic functions of six variables. The axioms are 5.01's, with $\{\cdot,\cdot\}$ for $[\cdot,\cdot]$; Leibniz is the extra ingredient that makes it a <em>Poisson</em> algebra rather than merely a Lie one.</p>
-<p>Solving $\iota_{X_H}\omega = dH$ as the linear system $\Omega X = \nabla H$ returned $X_H = (\partial H/\partial p, -\partial H/\partial q)$ — Hamilton's equations, read straight off. And $\{q_1,H\} = \partial H/\partial p_1$, $\{p_1,H\} = -\partial H/\partial q_1$: <em>conserved</em> and <em>Poisson-commutes with $H$</em> are one statement.</p>
+<p>Solving $\iota_{X_H}\omega = dH$ as the linear system $\Omega^T X = \nabla H$ returned $X_H = (\partial H/\partial p, -\partial H/\partial q)$ — Hamilton's equations, read straight off. And $\{q_1,H\} = \partial H/\partial p_1$, $\{p_1,H\} = -\partial H/\partial q_1$: <em>conserved</em> and <em>Poisson-commutes with $H$</em> are one statement.</p>
 <p><strong>Liouville is a cancellation of mixed partials.</strong> For a completely generic $H$, $\operatorname{div}X_H = 0$ exactly — the $\partial^2H/\partial q\partial p$ terms from the $q$-block cancel the $-\partial^2H/\partial p\partial q$ terms from the $p$-block. Phase-space volume is conserved by <em>every</em> Hamiltonian flow, whatever $H$ is.</p>
 <p>The damped oscillator gives $\operatorname{div}X = -2\gamma \ne 0$: trajectories collapse onto an attractor. That cannot happen in a Hamiltonian system, and the obstruction is precisely the identity above. <strong>Damping is not a force one can put in $H$</strong>; it is a statement that the system is not closed.</p>
-<p><strong>Symplectic, not isometric.</strong> Both the harmonic-oscillator flow $\begin{psmallmatrix}\cos t&amp;\sin t\\-\sin t&amp;\cos t\end{psmallmatrix}$ and the free-particle shear $\begin{psmallmatrix}1&amp;t\\0&amp;1\end{psmallmatrix}$ satisfy $M^T\Omega M = \Omega$ with $\det M = 1$. Both preserve area; the second turns a round blob into a long thin sliver of the same area. There is no length or angle in phase space to preserve.</p>
+<p><strong>Symplectic, not isometric.</strong> Both the harmonic-oscillator flow $\left(\begin{smallmatrix}\cos t&amp;\sin t\\-\sin t&amp;\cos t\end{smallmatrix}\right)$ and the free-particle shear $\left(\begin{smallmatrix}1&amp;t\\0&amp;1\end{smallmatrix}\right)$ satisfy $M^T\Omega M = \Omega$ with $\det M = 1$. Both preserve area; the second turns a round blob into a long thin sliver of the same area. There is no length or angle in phase space to preserve.</p>
 <p><strong>$\mathfrak{so}(3)$, a third time.</strong> $\{L_i,L_j\} = \varepsilon_{ijk}L_k$ exactly, with the same structure constants as the matrices of 5.01 and the cross product of 1.01. One algebra, three incarnations. And $\{L_i, H\} = 0$ for <em>any</em> central $H = |p|^2/2 + V(|q|)$ — Noether's theorem in one line, powered by the antisymmetry of the bracket.</p>
 <p><strong>Kepler's hidden symmetry, and why Mercury precesses.</strong> For $H = |p|^2/2 - k/|q|$ the Laplace–Runge–Lenz vector $A = p\times L - k\hat q$ satisfies, all verified identically:</p>
 <p>$$\{A_i, H\} = 0, \qquad \{L_i,A_j\} = \varepsilon_{ijk}A_k, \qquad \{A_i,A_j\} = -2H\,\varepsilon_{ijk}L_k.$$</p>

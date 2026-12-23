@@ -7767,11 +7767,13 @@ a.anchor-link {
   .jp-Notebook { max-width: 900px !important; margin: 0 auto !important; padding: 0 1.5rem !important; }
   .jp-Cell { margin-bottom: 1rem !important; }
   .jp-Cell-outputWrapper { margin-left: 10px !important; margin-top: 1em !important; }
+  .maxima-plotly { width: 100%; }
+  .maxima-plotly-fallback { display: block; max-width: 100%; height: auto; }
 </style>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8b6f97d9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=233ae5d4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7791,7 +7793,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e41bbab0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=353969af">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7813,7 +7815,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=53f3e19a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=49764685">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7894,7 +7896,7 @@ ellipse (3cos t, 2sin t):
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fc1bb653">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5dedfb53">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7914,7 +7916,7 @@ ellipse (3cos t, 2sin t):
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0d05d434">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f3e4ef49">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7996,7 +7998,7 @@ ellipse (3cos t, 2sin t):  κ(t) =  6/(5*sin(t)^2+4)^(3/2)
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7de5c31d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8c027779">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8015,7 +8017,7 @@ ellipse (3cos t, 2sin t):  κ(t) =  6/(5*sin(t)^2+4)^(3/2)
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=69a0f3be">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e19e579a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8092,7 +8094,7 @@ osculating circles on the ellipse:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8bf8378f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4d37a8af">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8149,7 +8151,7 @@ osculating circle at (0,2): centre  [0.0,-2.5]  radius  4.5</pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=43688dbb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f91722e6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8165,8 +8167,8 @@ osculating circle at (0,2): centre  [0.0,-2.5]  radius  4.5</pre>
 | radius of curvature | $\rho = 1/\kappa$ | radius of the osculating circle |
 | total turning | $\oint \kappa_s\,ds = 2\pi$ | the Umlaufsatz |</p>
 <p>Verified computationally: $\kappa = 1/r$ for a circle, $0$ for a line, $a/(a^2+b^2)$ for a helix — the same value by three different routes, and unchanged when the helix is traversed five times as fast. The ellipse's curvature varies between $3/4$ and $2/9$, and its total turning is $2\pi$ both symbolically and, for a deliberately lopsided closed curve, numerically.</p>
-<h2 id="What-has-changed-since-Stage-2">What has changed since Stage 2<a class="anchor-link" href="#What-has-changed-since-Stage-2">¶</a></h2><p><strong>Curvature is now a function.</strong> In Stage 2, $K$ was a constant labelling which of three geometries we were in. Here $\kappa(t)$ varies from point to point along a single object, and the ellipse — a perfectly ordinary curve — has no constant curvature at all. That is the whole reason Klein's framework had to be abandoned: an ellipse has no transformation group taking any point to any other.</p>
-<p><strong>Local data integrates to global facts.</strong> The Umlaufsatz is the first instance: $\kappa_s$ is defined pointwise and knows nothing about the curve as a whole, yet its integral is forced to $2\pi$ by the mere fact that the curve closes up. Every major theorem remaining in this journey has this shape — Gauss–Bonnet (3.08), the index theorems signposted in 6.07, and Chern–Weil (5.06), which is the general machine for turning local curvature into topological invariants.</p>
+<h2 id="What-has-changed-since-Stage-2">What has changed since Stage 2<a class="anchor-link" href="#What-has-changed-since-Stage-2">¶</a></h2><p><strong>Curvature is now a function.</strong> In Stage 2, $K$ was a constant labelling which of three geometries we were in. Here $\kappa(t)$ varies from point to point along a single object, and the ellipse — a perfectly ordinary curve — has no constant curvature at all. That is the whole reason Klein's framework had to be abandoned: no group of rigid motions carries each point of an ellipse to every other point.</p>
+<p><strong>Local data integrates to global facts.</strong> The Umlaufsatz is the first instance: $\kappa_s$ is defined pointwise and knows nothing about the curve as a whole, yet its integral is forced to $2\pi$ by the fact that the curve closes up without crossing itself. Every major theorem remaining in this journey has this shape — Gauss–Bonnet (3.08), the index theorems signposted in 6.07, and Chern–Weil (5.06), which is the general machine for turning local curvature into topological invariants.</p>
 <p><strong>Acceleration splits into tangential and normal parts.</strong> $\gamma'' = v'T + v^2\kappa N$. The normal part is the curvature. When we move to surfaces in 3.04, the <em>same</em> split — decomposing a derivative into components tangent to the surface and normal to it — defines the second fundamental form, and in 4.02 it becomes the covariant derivative on an abstract manifold. One idea, three levels of generality.</p>
 <h2 id="Next">Next<a class="anchor-link" href="#Next">¶</a></h2><p><strong>3.02 — Frenet–Serret and Torsion</strong> completes the local theory of space curves. Curvature measures turning within a plane; <strong>torsion</strong> measures how fast that plane itself twists. Together they satisfy a system of ODEs, and the fundamental theorem of curves says the pair $(\kappa, \tau)$ determines the curve completely up to rigid motion — the exact analogue of 1.07's "distances determine a configuration".</p>
 <h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><ul>

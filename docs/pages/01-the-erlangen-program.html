@@ -7767,11 +7767,13 @@ a.anchor-link {
   .jp-Notebook { max-width: 900px !important; margin: 0 auto !important; padding: 0 1.5rem !important; }
   .jp-Cell { margin-bottom: 1rem !important; }
   .jp-Cell-outputWrapper { margin-left: 10px !important; margin-top: 1em !important; }
+  .maxima-plotly { width: 100%; }
+  .maxima-plotly-fallback { display: block; max-width: 100%; height: auto; }
 </style>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eb343afd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4b1b41e0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7782,7 +7784,7 @@ a.anchor-link {
 <p><strong>Klein's thesis.</strong> A geometry is a set $X$ together with a group $G$ acting on it. The propositions of that geometry are exactly the statements invariant under $G$.</p>
 </blockquote>
 <p>Three consequences follow immediately, and they are what make the idea more than a slogan.</p>
-<p><strong>Geometry becomes plural.</strong> There is no such thing as <em>the</em> geometry of the plane. Choose $E(2)$ and you get Euclidean geometry; choose $\mathrm{Aff}(2)$ and lengths cease to exist but ratios survive; choose $PGL(3)$ and even parallelism dies. Same set, different geometries, because different groups.</p>
+<p><strong>Geometry becomes plural.</strong> There is no such thing as <em>the</em> geometry of the plane. Choose $E(2)$ and you get Euclidean geometry; choose $\mathrm{Aff}(2)$ and lengths cease to exist but ratios survive; choose $PGL(3)$ and even parallelism dies. Different groups give different geometries. (The set changes a little for $PGL(3)$, which acts on the plane with a line at infinity added.)</p>
 <p><strong>"Congruent" is defined by the group.</strong> Two figures are the same iff some $g \in G$ carries one to the other — that is, iff they lie in the same $G$-orbit. All triangles are congruent affinely; only some are congruent Euclideanly. The word "same" has no meaning until the group is named.</p>
 <p><strong>Geometries are ordered by inclusion.</strong> If $H \le G$ then $H$-geometry is <em>finer</em> than $G$-geometry: fewer motions, so fewer figures identified, so more invariants and more theorems. The lattice of subgroups of $PGL(3)$ is a lattice of geometries.</p>
 <p>This notebook sets up the vocabulary — action, orbit, stabiliser, invariant, homogeneous space — and then does the one computation that makes the framework concrete: identifying each geometry with a quotient $G/H$.</p>
@@ -7790,7 +7792,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d8604f28">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5f8b4e40">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7843,7 +7845,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a3beb92b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b9a64b7f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7920,7 +7922,7 @@ trivial stabiliser and a free orbit of size |G|.</pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9b7a3a05">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3cd20124">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7978,7 +7980,7 @@ trivial stabiliser and a free orbit of size |G|.</pre>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=094e8eef">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d3514868">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8051,7 +8053,7 @@ trivial stabiliser and a free orbit of size |G|.</pre>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=70be4ce9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d2b8a8a1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8117,7 +8119,7 @@ is transitive — which is what makes S² a homogeneous space at all.</pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fd1cd6f7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=456c62d4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8158,12 +8160,12 @@ is transitive — which is what makes S² a homogeneous space at all.</pre>
 </tr>
 </tbody>
 </table>
-<p>Each row is a bigger group and a shorter list. The last row is the punchline of Stage 2: even after surrendering distance, angle, parallelism <em>and</em> ratio, one number of four points survives. That the list does not become empty is what makes projective geometry a geometry rather than mere set theory.</p>
+<p>Going down the table, the groups never shrink and the lists never grow. (On a line, similarities and affine maps are the same group. They differ from dimension 2 onwards.) The last row is the punchline of Stage 2: even after surrendering distance, angle, parallelism <em>and</em> ratio, one number of four points survives. That the list does not become empty is what makes projective geometry a geometry rather than mere set theory.</p>
 <p>Note also that affine maps of the line are exactly the projective maps with $c = 0$ — those fixing the point at infinity. Affine geometry is projective geometry that remembers which point is at infinity, which is the one-dimensional shadow of the statement made in 1.05.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=32c4c254">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=780a4f23">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8231,7 +8233,7 @@ projective   x ↦ (ax+b)/(cx+d) :
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=74d1bd68">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8e22a13a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

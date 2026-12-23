@@ -7767,11 +7767,13 @@ a.anchor-link {
   .jp-Notebook { max-width: 900px !important; margin: 0 auto !important; padding: 0 1.5rem !important; }
   .jp-Cell { margin-bottom: 1rem !important; }
   .jp-Cell-outputWrapper { margin-left: 10px !important; margin-top: 1em !important; }
+  .maxima-plotly { width: 100%; }
+  .maxima-plotly-fallback { display: block; max-width: 100%; height: auto; }
 </style>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b1f8aa59">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1e83c5f1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7792,7 +7794,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=03669ed3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f5bbd43f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7833,7 +7835,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a02c2b84">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9a5ec9b8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7903,7 +7905,7 @@ the map sending (4, 7, −2) to (0, 1, ∞):
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9c6a3869">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6f698039">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7955,7 +7957,7 @@ the map sending (4, 7, −2) to (0, 1, ∞):
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a440c5cc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b7f2e8b6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8017,7 +8019,7 @@ so (α, B, C, γ) ↦ (γ, B, −C, α):  the same family, with α and γ swappe
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=48d7aec8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a1256d74">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8028,12 +8030,12 @@ so (α, B, C, γ) ↦ (γ, B, −C, α):  the same family, with α and γ swappe
 <p><strong>Four points of $\hat{\mathbb C}$ lie on a common circle or line if and only if their cross-ratio is real.</strong></p>
 </blockquote>
 <p>The proof is a two-liner given what we have. Send three of the points to $0, 1, \infty$ by a Möbius map — those three lie on the real line, together with $\infty$. The fourth point goes to $\lambda$, the cross-ratio. The image four points are concyclic exactly when $\lambda$ also lies on $\mathbb R \cup \{\infty\}$, i.e. when $\lambda$ is real. And since Möbius maps preserve both cross-ratio and the family of circles, the same holds before the map.</p>
-<p>Read the other way round, this <em>is</em> the circles-to-circles theorem, obtained from cross-ratio invariance instead of by substitution — a second proof, and a shorter one.</p>
+<p>This argument uses the theorem that Möbius maps preserve the family of circles and lines, which we proved above by substitution. So it depends on that theorem, and is not a second proof of it.</p>
 <p>It also explains what the real line is doing in this picture. $\mathbb R \cup \{\infty\}$ is just one circle among all the others; there is nothing distinguished about it until we choose to distinguish it. Choosing it — and keeping only the Möbius maps that preserve it <em>and</em> its upper side — is exactly how 2.06 will build the hyperbolic plane.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ae46d5eb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fcd8770e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8111,7 +8113,7 @@ after a Möbius map, the concyclic four become:
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bbdb8c08">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1f6bfd00">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8128,7 +8130,7 @@ after a Möbius map, the concyclic four become:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fea242e5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7c3e04d6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8200,7 +8202,7 @@ angle before =  90.0 °     angle after =  90.0 °   — preserved</pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3f0aca18">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9ecbee6a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8249,7 +8251,7 @@ angle before =  90.0 °     angle after =  90.0 °   — preserved</pre>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=940bc5d2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=aa2e36da">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8322,7 +8324,7 @@ inversion in |z|=2, then in |z|=3:
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f482a330">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1585aa7b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8341,7 +8343,7 @@ inversion in |z|=2, then in |z|=3:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0ec23b98">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=43b6fa33">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8415,7 +8417,7 @@ the plane aX + bY + cZ = d passes through N = (0,0,1) iff c = d.
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=056c2e95">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9bf7ca10">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8475,7 +8477,7 @@ the plane aX + bY + cZ = d passes through N = (0,0,1) iff c = d.
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=53c13351">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9ad24e16">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8517,7 +8519,7 @@ the plane aX + bY + cZ = d passes through N = (0,0,1) iff c = d.
 </table>
 <p>Three results were established by computation rather than assertion:</p>
 <p><strong>Circles map to circles</strong>, verified by substituting $z \mapsto 1/z$ into the general equation and finding $(\alpha, B, C, \gamma) \mapsto (\gamma, B, -C, \alpha)$. The $\alpha \leftrightarrow \gamma$ swap is why circles <em>through the origin</em> become lines.</p>
-<p><strong>Four points are concyclic iff their cross-ratio is real</strong> — checked on symmetric and asymmetric points of the unit circle, on four collinear points, and on a non-concyclic quadruple. This gives a second, shorter proof of circles-to-circles.</p>
+<p><strong>Four points are concyclic iff their cross-ratio is real</strong> — checked on symmetric and asymmetric points of the unit circle, on four collinear points, and on a non-concyclic quadruple. The proof uses the previous result.</p>
 <p><strong>Stereographic projection turns plane equations into circle equations</strong>, with $\alpha = c - d$ vanishing exactly when the plane contains the north pole. So a line in the plane is precisely a circle through $\infty$ — not a convention, a theorem.</p>
 <h2 id="The-set-up-for-hyperbolic-geometry">The set-up for hyperbolic geometry<a class="anchor-link" href="#The-set-up-for-hyperbolic-geometry">¶</a></h2><p>Everything here has been leading somewhere specific. We now have a group acting on a sphere, an invariant (the cross-ratio), and a family of circles with no distinguished member.</p>
 <p><strong>2.06 breaks that symmetry deliberately.</strong> Nominate one circle — the real line $\mathbb R \cup \{\infty\}$ — and keep only the Möbius maps that preserve it <em>and</em> the upper half-plane above it. Those maps have real coefficients, so the subgroup is</p>

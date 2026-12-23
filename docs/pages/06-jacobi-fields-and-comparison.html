@@ -7767,11 +7767,13 @@ a.anchor-link {
   .jp-Notebook { max-width: 900px !important; margin: 0 auto !important; padding: 0 1.5rem !important; }
   .jp-Cell { margin-bottom: 1rem !important; }
   .jp-Cell-outputWrapper { margin-left: 10px !important; margin-top: 1em !important; }
+  .maxima-plotly { width: 100%; }
+  .maxima-plotly-fallback { display: block; max-width: 100%; height: auto; }
 </style>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a992988b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8709169a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7810,7 +7812,7 @@ a.anchor-link {
 </tbody>
 </table>
 <p>This is the same equation as <strong>geodesic deviation</strong> in general relativity: a tidal force is the failure of nearby free-fall trajectories to stay parallel.</p>
-<p><strong>Conjugate points.</strong> If a non-trivial Jacobi field vanishes at $t = 0$ and again at $t = t_0$, the points $\gamma(0)$ and $\gamma(t_0)$ are <strong>conjugate</strong>. Two things happen there: the exponential map $\exp_p$ becomes singular, so normal coordinates break down; and $\gamma$ <strong>stops minimising</strong> beyond $t_0$. That is the precise version of the caveat at the end of 4.03.</p>
+<p><strong>Conjugate points.</strong> If a non-trivial Jacobi field vanishes at $t = 0$ and again at $t = t_0$, the points $\gamma(0)$ and $\gamma(t_0)$ are <strong>conjugate</strong>. Two things happen there: the exponential map $\exp_p$ becomes singular, so normal coordinates break down; and $\gamma$ <strong>stops minimising</strong> beyond $t_0$. A geodesic can also stop minimising earlier. The flat torus has no conjugate points, but a long enough geodesic on it is not the shortest path between its ends.</p>
 <p><strong>Comparison theorems.</strong> Curvature <em>bounds</em> are enough to force topology:</p>
 <ul>
 <li><strong>Bonnet–Myers.</strong> If $\mathrm{Ric} \ge (n-1)K g$ with $K &gt; 0$ and $M$ is complete, then $\mathrm{diam}(M) \le \pi/\sqrt{K}$; hence $M$ is compact and $\pi_1(M)$ is finite.</li>
@@ -7820,7 +7822,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=af8645be">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f84f5599">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7883,7 +7885,7 @@ first conjugate point = first positive zero:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5de80a35">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=17b39afd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7982,7 +7984,7 @@ SURFACE OF REVOLUTION, g = du² + f(u)² dv², K = −f''/f.
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a6eb812f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=61bffac0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8086,7 +8088,7 @@ the comparison bound is only a lower bound, not a prediction.</pre>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9bc7fc32">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=53e9c7fa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8194,7 +8196,7 @@ BONNET–MYERS:  Ric ≥ (n−1)K g,  K &gt; 0  ⟹  diam ≤ π/√K.
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b7f5e00f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=995fa396">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8232,7 +8234,7 @@ BONNET–MYERS:  Ric ≥ (n−1)K g,  K &gt; 0  ⟹  diam ≤ π/√K.
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2776a822">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=39cfb95e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8245,7 +8247,7 @@ BONNET–MYERS:  Ric ≥ (n−1)K g,  K &gt; 0  ⟹  diam ≤ π/√K.
 <p>The Sturm comparison bound says a conjugate point cannot appear before $\pi/\sqrt{1/3} = \pi\sqrt3 \approx 5.44$; the meridian is $2\pi \approx 6.28$ long, so comparison <em>permits</em> one in the last stretch. None occurs. <strong>A comparison theorem gives a lower bound, not a prediction</strong> — the negative curvature inside defocuses more than enough to compensate.</p>
 <p><strong>Comparison theorems, with numbers.</strong> For $S^2(R_0)$, Bonnet–Myers gives $\mathrm{diam} \le \pi/\sqrt{K} = \pi R_0$, and the actual diameter is $\pi R_0$: equality in every row, so the theorem is sharp with the round sphere as extremal case. $\mathbb{RP}^2$ sits strictly inside the bound with $\pi_1 = \mathbb{Z}/2$.</p>
 <p>The flat torus is the instructive failure. It is compact with $\mathrm{Ric} = 0$, so it satisfies $\mathrm{Ric} \ge 0$ but not $\mathrm{Ric} \ge (n-1)Kg$ for any $K &gt; 0$ — and its $\pi_1 = \mathbb{Z}^2$ is infinite. The strict positivity in the hypothesis is doing real work.</p>
-<p><strong>Cartan–Hadamard in one line of output.</strong> In geodesic polar coordinates $g = d\rho^2 + s_K(\rho)^2d\theta^2$, the function $s_K$ is both the Jacobi field and the Jacobian of $\exp_p$. $s_1$ vanishes at $\rho = \pi$; $s_0 = \rho$ and $s_{-1} = \sinh\rho$ never return to zero. No conjugate points, so $\exp_p$ is a diffeomorphism and the space is $\mathbb{R}^n$ topologically. The disc areas came out ordered $K{=}1 &lt; K{=}0 &lt; K{=}{-1}$ at every radius, which is Bishop–Gromov in dimension 2.</p>
+<p><strong>Cartan–Hadamard in one line of output.</strong> In geodesic polar coordinates $g = d\rho^2 + s_K(\rho)^2d\theta^2$, the function $s_K$ is both the Jacobi field and the Jacobian of $\exp_p$. $s_1$ vanishes at $\rho = \pi$; $s_0 = \rho$ and $s_{-1} = \sinh\rho$ never return to zero. With no conjugate points, $\exp_p$ is a local diffeomorphism. If the space is also complete and simply connected, $\exp_p$ is a diffeomorphism and the space is $\mathbb{R}^n$ topologically. The disc areas came out ordered $K{=}1 &lt; K{=}0 &lt; K{=}{-1}$ at every radius, which is Bishop–Gromov in dimension 2.</p>
 <h2 id="Next">Next<a class="anchor-link" href="#Next">¶</a></h2><p><strong>4.07 — Space Forms and Constant Curvature</strong> closes Stage 4 by classifying the spaces where $K$ is the same in every direction at every point. There are exactly three simply connected models — $S^n$, $\mathbb{E}^n$, $H^n$ — which are the three geometries Stage 2 built by hand from projective and Möbius considerations. Everything else is a quotient.</p>
 <h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><ul>
 <li>★ Lee, J.M. (2018) <em>Introduction to Riemannian Manifolds</em>. Cham: Springer. doi:10.1007/978-3-319-91755-9. Chapter 10 (Jacobi fields, conjugate points, the second variation) and Chapter 11 (comparison theory, Bonnet–Myers, Cartan–Hadamard).</li>

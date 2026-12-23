@@ -7767,11 +7767,13 @@ a.anchor-link {
   .jp-Notebook { max-width: 900px !important; margin: 0 auto !important; padding: 0 1.5rem !important; }
   .jp-Cell { margin-bottom: 1rem !important; }
   .jp-Cell-outputWrapper { margin-left: 10px !important; margin-top: 1em !important; }
+  .maxima-plotly { width: 100%; }
+  .maxima-plotly-fallback { display: block; max-width: 100%; height: auto; }
 </style>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4d6474d0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c2ddf2fb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7779,8 +7781,8 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="4.07-%E2%80%94-Space-Forms-and-Constant-Curvature">4.07 — Space Forms and Constant Curvature<a class="anchor-link" href="#4.07-%E2%80%94-Space-Forms-and-Constant-Curvature">¶</a></h1><p>Stage 2 built three geometries by hand: Euclidean, spherical and hyperbolic, each as a set with a transformation group in Klein's sense. Stage 4 has been building geometry from a metric instead. This notebook shows they are the same list — and that the list is complete.</p>
 <p><strong>Constant curvature.</strong> $M$ has constant sectional curvature $K$ if $K(\sigma) = K$ for every 2-plane $\sigma$ at every point. Equivalently, the curvature tensor takes the form</p>
-<p>$$R_{ijkl} = K\,(g_{ik}g_{jl} - g_{il}g_{jk}),$$</p>
-<p>the only tensor with Riemann's symmetries built from $g$ alone.</p>
+<p>$$R_{ijkl} = K\,(g_{il}g_{jk} - g_{ik}g_{jl})$$</p>
+<p>in the index convention of 4.04, which up to a factor is the only tensor with Riemann's symmetries built from $g$ alone.</p>
 <p><strong>Schur's lemma.</strong> For $n \ge 3$, if $K(\sigma)$ is independent of $\sigma$ at each point — <em>isotropy</em> — then it is automatically independent of the point too. Pointwise isotropy forces global homogeneity. The contracted Bianchi identity is what does it, and dimension 2 is excluded because there is only one plane per point, so every surface is trivially isotropic.</p>
 <p><strong>Killing–Hopf.</strong> A complete, simply connected Riemannian manifold of constant curvature $K$ is isometric to exactly one of</p>
 <table>
@@ -7810,16 +7812,16 @@ a.anchor-link {
 </tbody>
 </table>
 <p>Every other constant-curvature manifold — every <strong>space form</strong> — is a quotient $\tilde M/\Gamma$ by a discrete group of isometries acting freely and properly discontinuously. The geometry is fixed by $K$; the topology is a choice of $\Gamma$.</p>
-<p><strong>Maximal symmetry.</strong> The isometry group of an $n$-dimensional Riemannian manifold has dimension at most $\tfrac12 n(n+1)$, and the three models are exactly the spaces attaining it. In dimension 2 that is 3, matching $E(2)$, $SO(3)$ and $PSL_2(\mathbb R)$ — the three groups Stage 2 worked with. <strong>This is where Erlangen and Riemann meet.</strong> Klein starts from the group; Riemann starts from the metric; for constant curvature they determine each other.</p>
+<p><strong>Maximal symmetry.</strong> The isometry group of an $n$-dimensional Riemannian manifold has dimension at most $\tfrac12 n(n+1)$, and the three models attain it. The only other space that does is $\mathbb{RP}^n$, the quotient of the sphere by $\pm1$. In dimension 2 that is 3, matching $E(2)$, $SO(3)$ and $PSL_2(\mathbb R)$ — the three groups Stage 2 worked with. <strong>This is where Erlangen and Riemann meet.</strong> Klein starts from the group; Riemann starts from the metric; for these spaces they determine each other.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f98efd30">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=65ad653b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"linearalgebra"</span><span class="p">)$</span>
@@ -7911,12 +7913,12 @@ only the index convention differs.  (4.04 recorded the same trap.)</pre>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3474d5c1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2584ad99">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Killing fields: the Erlangen group, recovered from the metric --- */</span>
@@ -7966,8 +7968,9 @@ only the index convention differs.  (4.04 recorded the same trap.)</pre>
 <span class="w">      </span><span class="s">"   (rotation ✓)"</span><span class="p">)$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"   X = "</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="s">"   L_X g = "</span><span class="p">,</span><span class="w"> </span><span class="nf">lie_g</span><span class="p">(</span><span class="nv">gT</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">u</span><span class="p">,</span><span class="nv">v</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]))$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"      not Killing — the offending entry is ∂_u(f²) ≠ 0."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Its curvature is non-constant (4.06), so dim Isom &lt; 3.  Maximal"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   symmetry and constant curvature are the same condition."</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   Its curvature is non-constant (4.06), so dim Isom &lt; 3, because"</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   maximal symmetry forces constant curvature.  The converse needs"</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   more: the flat torus has K = 0 everywhere, and dim Isom = 2."</span><span class="p">)$</span>
 </pre></div>
 </div>
 </div>
@@ -8009,18 +8012,19 @@ A SURFACE THAT IS NOT A SPACE FORM: torus of revolution
    X =  [0,1]    L_X g =  matrix([0,0],[0,0])    (rotation ✓)
    X =  [1,0]    L_X g =  matrix([0,0],[0,(-(2*cos(u))-4)*sin(u)])
       not Killing — the offending entry is ∂_u(f²) ≠ 0.
-   Its curvature is non-constant (4.06), so dim Isom &lt; 3.  Maximal
-   symmetry and constant curvature are the same condition.</pre>
+   Its curvature is non-constant (4.06), so dim Isom &lt; 3, because
+   maximal symmetry forces constant curvature.  The converse needs
+   more: the flat torus has K = 0 everywhere, and dim Isom = 2.</pre>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7a3aa587">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9ca66ed7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Which topologies admit which curvature?  Gauss–Bonnet decides. --- */</span>
@@ -8126,13 +8130,14 @@ the first completely and constrains — but does not determine — the second.</
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=12cdc310">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6c08b6a9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><p>$$R_{ijkl} = K\,(g_{ik}g_{jl} - g_{il}g_{jk}) \qquad \Longleftrightarrow \qquad \dim\mathrm{Isom}(M) = \tfrac12 n(n+1)$$</p>
+<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><p>$$\dim\mathrm{Isom}(M) = \tfrac12 n(n+1) \qquad \Longrightarrow \qquad R_{ijkl} = K\,(g_{il}g_{jk} - g_{ik}g_{jl})$$</p>
+<p>The converse holds when $M$ is also complete and simply connected.</p>
 <p><strong>The model form, checked rather than asserted.</strong> Both sign conventions were tested against the computed Riemann tensor for $S^2(R_0)$, $H^2$, $E^2$ and $S^3$. With the lowered index in the <strong>last</strong> slot — this repo's convention since 4.04 — the fit is the <em>negative</em> of the textbook expression, with zero mismatches out of 16 (and 81 for $S^3$). The textbook form lowers into the first slot. Same tensor, same $K$; the sign is bookkeeping, and 4.04 was caught by exactly this before.</p>
 <p><strong>Stage 2's three groups, recovered from three metrics.</strong> The Killing equation $\mathcal{L}_Xg = 0$ was solved by verification on each model, and each has a 3-dimensional solution space — the maximum $\tfrac12 n(n+1)$ for $n=2$:</p>
 <table>
@@ -8166,7 +8171,7 @@ the first completely and constrains — but does not determine — the second.</
 </tbody>
 </table>
 <p>The hyperbolic case is the sharpest. The fields $1, z, z^2$ have flows $z \mapsto z+t$, $z \mapsto e^tz$, $z \mapsto z/(1-tz)$ — Möbius transformations, which 2.06 derived from circle geometry with no metric anywhere in the argument. <strong>Klein's group and Riemann's metric are two descriptions of one object.</strong></p>
-<p>The torus of revolution is the control: its rotation field is Killing, but $\partial_u$ is not, and its curvature is non-constant (4.06). Maximal symmetry and constant curvature stand or fall together.</p>
+<p>The torus of revolution is the control: its rotation field is Killing, but $\partial_u$ is not, and its curvature is non-constant (4.06). Maximal symmetry forces constant curvature. The converse fails for quotients: the flat torus has $K = 0$ everywhere, but its isometry group has dimension 2, because the rotations of the plane do not descend to it.</p>
 <p><strong>Gauss–Bonnet decides the topology.</strong> For a closed surface $K\cdot\mathrm{Area} = 2\pi\chi$, so the sign of $K$ is fixed by the genus and nothing else: genus 0 spherical, genus 1 flat, <strong>every other closed orientable surface hyperbolic</strong>. Hyperbolic geometry is not an exotic case but the generic one.</p>
 <p>The areas were computed twice by unrelated routes — $2\pi|\chi| = 4\pi(g-1)$ from Gauss–Bonnet, and $(4g-2)\pi - 2\pi$ from the hyperbolic area of the regular $4g$-gon whose sides are glued — with identical output at every genus. Genus 2: an octagon with all angles $\pi/4$, area $4\pi$.</p>
 <p><strong>The complete lists in dimension 2.</strong> Two spherical space forms ($S^2$, $\mathbb{RP}^2$); five flat ones ($\mathbb{E}^2$, cylinder, Möbius band, torus, Klein bottle); infinitely many hyperbolic, with a moduli space at each genus. The geometry is $K$; the topology is $\Gamma$.</p>

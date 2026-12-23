@@ -7773,7 +7773,7 @@ a.anchor-link {
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1d92c96e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=71fc2656">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7788,7 +7788,7 @@ a.anchor-link {
 <p><strong>Birkhoff's theorem.</strong> The most general spherically symmetric vacuum solution is</p>
 <p>$$ds^2 = -\Big(1 - \frac{2M}{r}\Big)dt^2 + \Big(1 - \frac{2M}{r}\Big)^{-1}dr^2 + r^2\big(d\theta^2 + \sin^2\theta\,d\varphi^2\big),$$</p>
 <p><strong>static automatically</strong> — staticity is not assumed, it is forced. A pulsating spherical star radiates no gravitational waves, which is why the monopole term in gravitational radiation is absent.</p>
-<p><strong>Geodesics and the effective potential.</strong> Two Killing fields, $\partial_t$ and $\partial_\varphi$, give two conserved quantities $E$ and $L$ (5.03's Killing fields, doing work). The radial equation reduces to a one-dimensional problem,</p>
+<p><strong>Geodesics and the effective potential.</strong> Two Killing fields, $\partial_t$ and $\partial_\varphi$, give two conserved quantities $E$ and $L$ (4.07's Killing fields, doing work). The radial equation reduces to a one-dimensional problem,</p>
 <p>$$\Big(\frac{dr}{d\tau}\Big)^2 = E^2 - V_{\text{eff}}(r), \qquad V_{\text{eff}} = \Big(1-\frac{2M}{r}\Big)\Big(1 + \frac{L^2}{r^2}\Big),$$</p>
 <p>which is Newton's problem plus <strong>one extra term</strong>, $-2ML^2/r^3$. That term is the entire difference between Newton and Einstein for planetary orbits, and it produces:</p>
 <table>
@@ -7813,17 +7813,17 @@ a.anchor-link {
 </tr>
 </tbody>
 </table>
-<p><strong>The horizon.</strong> At $r = 2M$ the metric components blow up, but the curvature does not. The Kretschmann scalar $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma} = 48M^2/r^6$ is perfectly finite there and diverges only at $r = 0$. So $r = 2M$ is a <strong>coordinate artefact</strong> — the same phenomenon as the coordinate singularity of polar coordinates at the origin, which 4.04 already met as $\Gamma \ne 0$ with $R = 0$. A change of coordinates removes it; nothing removes $r = 0$.</p>
+<p><strong>The horizon.</strong> At $r = 2M$ the metric components blow up, but the curvature does not. The Kretschmann scalar $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma} = 48M^2/r^6$ is perfectly finite there and diverges only at $r = 0$. This suggests that $r = 2M$ is a <strong>coordinate artefact</strong> — the same phenomenon as the coordinate singularity of polar coordinates at the origin, which 4.04 already met as $\Gamma \ne 0$ with $R = 0$. A change of coordinates removes it, which settles the question; nothing removes $r = 0$.</p>
 <p>Units throughout: $G = c = 1$, so $M$ is a length. The Sun's is about 1.5 km.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f0e4919a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8bb17838">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"linearalgebra"</span><span class="p">)$</span>
@@ -7943,12 +7943,12 @@ VERIFICATION.  All ten components of Ric for that metric:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=040a6748">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a75a9fba">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Geodesics: two Killing fields, one effective potential --- */</span>
@@ -7959,7 +7959,7 @@ VERIFICATION.  All ten components of Ric for that metric:
 <span class="nf">print</span><span class="p">(</span><span class="s">"   "</span><span class="p">,</span><span class="w"> </span><span class="nv">lag</span><span class="p">)$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"   ∂(2L)/∂t = "</span><span class="p">,</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">lag</span><span class="p">,</span><span class="w"> </span><span class="nv">tt</span><span class="p">),</span><span class="w"> </span><span class="s">"     ∂(2L)/∂φ = "</span><span class="p">,</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="nv">lag</span><span class="p">,</span><span class="w"> </span><span class="nv">ph</span><span class="p">))$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"   Both vanish: t and φ are cyclic, so their conjugate momenta are"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   conserved.  These are the Killing fields ∂_t and ∂_φ of 5.03."</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   conserved.  These are the Killing fields ∂_t and ∂_φ of 4.07."</span><span class="p">)$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"      E = −½ ∂(2L)/∂ṫ  = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="o">-</span><span class="nf">diff</span><span class="p">(</span><span class="nv">lag</span><span class="p">,</span><span class="w"> </span><span class="nv">td</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">))$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"      L =  ½ ∂(2L)/∂φ̇ = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="nv">lag</span><span class="p">,</span><span class="w"> </span><span class="nv">phd</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">))$</span>
 
@@ -8028,7 +8028,7 @@ VERIFICATION.  All ten components of Ric for that metric:
     -(((r^2-4*M*r+4*M^2)*td^2-r^2*rd^2-phd^2*r^4+2*M*phd^2*r^3)/(r^2-2*M*r))
    ∂(2L)/∂t =  0      ∂(2L)/∂φ =  0
    Both vanish: t and φ are cyclic, so their conjugate momenta are
-   conserved.  These are the Killing fields ∂_t and ∂_φ of 5.03.
+   conserved.  These are the Killing fields ∂_t and ∂_φ of 4.07.
       E = −½ ∂(2L)/∂ṫ  =  ((r-2*M)*td)/r
       L =  ½ ∂(2L)/∂φ̇ =  phd*r^2
 with ṫ = E/(1−2M/r) and φ̇ = L/r², the normalisation g(u,u) = −1 gives
@@ -8065,12 +8065,12 @@ STABILITY.  V″ = 0 at the innermost stable circular orbit:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=39b01c2f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f792b4cb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- The orbit equation, and the two classical tests --- */</span>
@@ -8224,7 +8224,7 @@ which deletes the M/L² term:  u″ + u = 3Mu².
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ffebd6ab">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=23fb0d6f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8235,12 +8235,12 @@ which deletes the M/L² term:  u″ + u = 3Mu².
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c22789a4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2c6a6d37">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* A slice t = const, θ = π/2 has metric dr²/(1−2M/r) + r²dφ².  A surface of</span>
@@ -8289,12 +8289,12 @@ proper distance from r = 2M to 3M, against M on paper:  3.049008704495815  M</pr
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=83ecc9e9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5706e1ea">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* --- Is r = 2M a singularity? --- */</span>
@@ -8313,9 +8313,10 @@ proper distance from r = 2M to 3M, against M on paper:  3.049008704495815  M</pr
 <span class="k">for</span><span class="w"> </span><span class="nv">rc</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="p">[</span><span class="nv">M</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">M</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="o">*</span><span class="nv">M</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="o">*</span><span class="nv">M</span><span class="p">]</span><span class="w"> </span><span class="k">do</span>
 <span class="w">  </span><span class="nf">print</span><span class="p">(</span><span class="s">"     "</span><span class="p">,</span><span class="w"> </span><span class="nv">rc</span><span class="p">,</span><span class="w"> </span><span class="s">"    "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">subst</span><span class="p">(</span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">rc</span><span class="p">,</span><span class="w"> </span><span class="nv">kret</span><span class="p">)))$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"   FINITE at r = 2M — indeed unremarkable there.  It diverges only"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   at r = 0.  A curvature scalar is coordinate-independent, so this"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   settles it: r = 2M is a defect of the COORDINATES, not of the"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   geometry.  4.04 met the same phenomenon in miniature — the plane"</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   at r = 0.  This suggests that r = 2M is a defect of the COORDINATES,"</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   not of the geometry.  One finite scalar does not prove it, but the"</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   regular coordinates found next do."</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   4.04 met the same phenomenon in miniature — the plane"</span><span class="p">)$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"   in polar coordinates, where Γ was non-zero and R was identically"</span><span class="p">)$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"   zero."</span><span class="p">)$</span>
 
@@ -8340,8 +8341,9 @@ proper distance from r = 2M to 3M, against M on paper:  3.049008704495815  M</pr
 <span class="w">      </span><span class="nf">subst</span><span class="p">(</span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">M</span><span class="p">,</span><span class="w"> </span><span class="nf">submatrix</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nv">gef</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">)),</span>
 <span class="w">      </span><span class="s">" with determinant "</span><span class="p">,</span>
 <span class="w">      </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">determinant</span><span class="p">(</span><span class="nf">subst</span><span class="p">(</span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nv">M</span><span class="p">,</span><span class="w"> </span><span class="nf">submatrix</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nv">gef</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">)))))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   Non-degenerate, every entry finite.  The horizon was never there."</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   What IS true at r = 2M: g_vv = 0, so v = const is a null surface —"</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   Non-degenerate, every entry finite, so the singularity at r = 2M was"</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   only in the coordinates."</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   What IS true at r = 2M: g_vv = 0, so the surface r = 2M is null —"</span><span class="p">)$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"   the light cones have tipped over far enough that no future-"</span><span class="p">)$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"   directed curve can move outward.  That is what a horizon is, and"</span><span class="p">)$</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"   it is a statement about the causal structure of 6.01, not about"</span><span class="p">)$</span>
@@ -8386,9 +8388,10 @@ proper distance from r = 2M to 3M, against M on paper:  3.049008704495815  M</pr
       3*M      16/(243*M^4)
       10*M      3/(62500*M^4)
    FINITE at r = 2M — indeed unremarkable there.  It diverges only
-   at r = 0.  A curvature scalar is coordinate-independent, so this
-   settles it: r = 2M is a defect of the COORDINATES, not of the
-   geometry.  4.04 met the same phenomenon in miniature — the plane
+   at r = 0.  This suggests that r = 2M is a defect of the COORDINATES,
+   not of the geometry.  One finite scalar does not prove it, but the
+   regular coordinates found next do.
+   4.04 met the same phenomenon in miniature — the plane
    in polar coordinates, where Γ was non-zero and R was identically
    zero.
 EDDINGTON-FINKELSTEIN.  Put v = t + rstar, d(rstar)/dr = (1−2M/r)⁻¹.
@@ -8398,8 +8401,9 @@ EDDINGTON-FINKELSTEIN.  Put v = t + rstar, d(rstar)/dr = (1−2M/r)⁻¹.
    i.e.  ds² = −(1−2M/r)dv² + 2 dv dr + r²dΩ²
    det g =  -(r^4*sin(te)^2)
    at r = 2M the (v,r) block is  matrix([0,1],[1,0])  with determinant  -1
-   Non-degenerate, every entry finite.  The horizon was never there.
-   What IS true at r = 2M: g_vv = 0, so v = const is a null surface —
+   Non-degenerate, every entry finite, so the singularity at r = 2M was
+   only in the coordinates.
+   What IS true at r = 2M: g_vv = 0, so the surface r = 2M is null —
    the light cones have tipped over far enough that no future-
    directed curve can move outward.  That is what a horizon is, and
    it is a statement about the causal structure of 6.01, not about
@@ -8423,7 +8427,7 @@ INFALL.  From rest at infinity (E = 1, L = 0): ṙ² =  (2*M)/r  = 2M/r
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8ca89901">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=61e8ed71">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8434,12 +8438,12 @@ INFALL.  From rest at infinity (E = 1, L = 0): ṙ² =  (2*M)/r  = 2M/r
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c85ea6c2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7a137595">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* Null directions in ingoing Eddington-Finkelstein, with tb = v − r for the</span>
@@ -8503,12 +8507,12 @@ tb = const − 4M(Y³/3 + Y − ln(1+Y)):  d(tb)/dr − (v̇ − ṙ)/ṙ =  0</
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ff6f17a6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a5a66b71">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [30]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-maxima"><pre><span></span><span class="cm">/* The effective potential, M = 1.  L = 2√3 ≈ 3.464 is the ISCO value</span>
@@ -8541,7 +8545,7 @@ tb = const − 4M(Y³/3 + Y − ln(1+Y)):  d(tb)/dr − (v̇ − ṙ)/ṙ =  0</
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5af01d3a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ccf057a4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8554,7 +8558,7 @@ tb = const − 4M(Y³/3 + Y − ln(1+Y)):  d(tb)/dr − (v̇ − ṙ)/ṙ =  0</
 <li>With that in the metric, $R_{\theta\theta} = 1 - A - rA' = 1 - (rA)'$, and <code>ode2</code> returned $A = (r+c)/r$. Writing $c = -2M$ finishes it.</li>
 </ol>
 <p>The result was then verified Ricci-flat in all sixteen components — which also closes step 2, since only $R_{\theta\theta}$ was solved explicitly. $M$ is an integration constant; nothing in the field equations knows it is a mass.</p>
-<p><strong>One extra term.</strong> With Killing fields $\partial_t$ and $\partial_\varphi$ giving conserved $E$ and $L$ (5.03 doing work), the radial motion reduces to $\dot r^2 = E^2 - V$ with</p>
+<p><strong>One extra term.</strong> With Killing fields $\partial_t$ and $\partial_\varphi$ giving conserved $E$ and $L$ (4.07 doing work), the radial motion reduces to $\dot r^2 = E^2 - V$ with</p>
 <p>$$V = 1 - \frac{2M}{r} + \frac{L^2}{r^2} - \frac{2ML^2}{r^3},$$</p>
 <p>and $V - V_{\text{Newton}} = -2ML^2/r^3$ exactly. <strong>Everything Einstein predicts and Newton does not, for orbits, is that one term.</strong> It falls off faster, which is why Mercury and not Neptune.</p>
 <p><strong>Two radii with no Newtonian counterpart.</strong> Circular orbits need $L^2 = Mr^2/(r-3M)$, which diverges at $r = 3M$ — the photon sphere. Stability needs $V'' &gt; 0$; on circular orbits $V'' \propto (2Mr - 12M^2)$, negative below $r = 6M$ and positive above. The ISCO at $6M$ sets the inner edge of accretion discs actually observed around black holes.</p>
@@ -8582,10 +8586,10 @@ tb = const − 4M(Y³/3 + Y − ln(1+Y)):  d(tb)/dr − (v̇ − ṙ)/ṙ =  0</
 </table>
 <p>The precession came from a perturbation of the orbit equation $u'' + u = M/L^2 + 3Mu^2$: trying $u = A(1 + e\cos\omega\varphi)$ makes the $e\cos$ coefficient vanish exactly when $\omega^2 = 1 - 6M^2/L^2$, so the radial oscillation is slower than the angular one and the ellipse does not close.</p>
 <p>The deflection is $4M/b$, <strong>twice</strong> the Newtonian corpuscular value. Half comes from $g_{tt}$, which Newton has, and half from $g_{rr}$, which he has not. The 1919 eclipse measured the factor of two, not merely the existence of an effect, which is why it settled the question.</p>
-<p><strong>The horizon is not there.</strong> The Kretschmann scalar came out $48M^2/r^6$ — finite at $r = 2M$ (indeed $3/4M^4$, unremarkable) and divergent only at $r = 0$. A curvature scalar is coordinate-independent, so that settles it. Eddington–Finkelstein coordinates then produce</p>
+<p><strong>The horizon is not a singularity.</strong> The Kretschmann scalar came out $48M^2/r^6$ — finite at $r = 2M$ (indeed $3/4M^4$, unremarkable) and divergent only at $r = 0$. That suggests that only the coordinates fail at $r = 2M$. Eddington–Finkelstein coordinates settle it. They produce</p>
 <p>$$ds^2 = -\Big(1-\tfrac{2M}{r}\Big)dv^2 + 2\,dv\,dr + r^2d\Omega^2,$$</p>
-<p>whose $(v,r)$ block at $r = 2M$ is $\begin{psmallmatrix}0&amp;1\\1&amp;0\end{psmallmatrix}$ with determinant $-1$: non-degenerate, every entry finite. This is 4.04's polar-coordinate plane again — $\Gamma \ne 0$ with $R \equiv 0$ — at astronomical scale.</p>
-<p>What <em>is</em> true at $r = 2M$ is that $g_{vv} = 0$, so $v = \text{const}$ is null and the light cones have tipped past vertical. A horizon is a statement about <strong>causal structure</strong> (6.01), not about curvature diverging.</p>
+<p>whose $(v,r)$ block at $r = 2M$ is $\left(\begin{smallmatrix}0&amp;1\\1&amp;0\end{smallmatrix}\right)$ with determinant $-1$: non-degenerate, every entry finite. This is 4.04's polar-coordinate plane again — $\Gamma \ne 0$ with $R \equiv 0$ — at astronomical scale.</p>
+<p>What <em>is</em> true at $r = 2M$ is that $g_{vv} = 0$, so the surface $r = 2M$ is null, and the light cones have tipped far enough that nothing can move outwards there. A horizon is a statement about <strong>causal structure</strong> (6.01), not about curvature diverging.</p>
 <p><strong>Finite one way, infinite the other.</strong> Falling from rest at infinity, the proper time from $r = 10M$ to $r = 2M$ is $13.57M$ — finite. The coordinate time to reach $2M + \delta$ grew as $25.2, 29.9, 34.6, 39.2$ for $\delta = 10^{-1}\dots10^{-4}$: increments of $4.61$ per decade, which is $2M\ln 10 = 4.605$. The infaller crosses; the distant observer never sees it. Only proper time is what a clock reads.</p>
 <h2 id="Next">Next<a class="anchor-link" href="#Next">¶</a></h2><p><strong>6.03 — Symplectic Geometry and Mechanics</strong> changes the structure on the manifold from a symmetric form to an antisymmetric one. Darboux's theorem says there are no local invariants at all — no symplectic curvature — so the whole subject is global from the start. It is the geometry underneath Hamiltonian mechanics, and the backbone of <a href="https://github.com/cmsd2/control-systems-journey">control-systems-journey</a>.</p>
 <h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><ul>

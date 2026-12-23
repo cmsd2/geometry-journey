@@ -7767,11 +7767,13 @@ a.anchor-link {
   .jp-Notebook { max-width: 900px !important; margin: 0 auto !important; padding: 0 1.5rem !important; }
   .jp-Cell { margin-bottom: 1rem !important; }
   .jp-Cell-outputWrapper { margin-left: 10px !important; margin-top: 1em !important; }
+  .maxima-plotly { width: 100%; }
+  .maxima-plotly-fallback { display: block; max-width: 100%; height: auto; }
 </style>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=59f94b18">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e2ede6b7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7828,7 +7830,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=073a243e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=97822ce5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7838,15 +7840,16 @@ a.anchor-link {
 <p><strong>Distance.</strong> For unit vectors $u, v$, the geodesic distance is the angle between them:</p>
 <p>$$d(u,v) = \arccos(u \cdot v) \in [0, \pi].$$</p>
 <p>The dot product from 1.01 does the work again, now measuring distance on a curved space.</p>
-<p><strong>Geodesics are great circles</strong> — intersections of the sphere with planes through the centre. The argument is pure symmetry, and it is the cleanest one available:</p>
-<p>Given $u, v$, let $\Pi$ be a plane through $0$, $u$ and $v$, and let $\sigma$ be the reflection of $\mathbb R^3$ in $\Pi$. Then $\sigma$ is an isometry of the sphere fixing $u$ and $v$, and its fixed-point set on the sphere is exactly the great circle $\Pi \cap S^2$. A shortest path from $u$ to $v$ must be unique (locally), so $\sigma$ must map it to itself, so it must lie in the fixed set. Hence it lies on the great circle. $\blacksquare$</p>
-<p>That argument is worth noticing because it is <em>reused verbatim</em> in Riemannian geometry: geodesics of a symmetric space lie in the fixed-point sets of the symmetries. It is also the same "reflect and see what is fixed" reasoning that classified plane isometries in 1.02.</p>
+<p><strong>Geodesics are great circles</strong> — intersections of the sphere with planes through the centre. To prove it, rotate the sphere so that $u$ is the north pole, and describe a path from $u$ to $v$ by its angle $\varphi(t)$ from the pole and its longitude $\lambda(t)$. Differentiating the position $(\sin\varphi\cos\lambda, \sin\varphi\sin\lambda, \cos\varphi)$ gives the speed, and so the length:</p>
+<p>$$L = \int \sqrt{\dot\varphi^2 + \sin^2\!\varphi\;\dot\lambda^2}\;dt \;\ge\; \int |\dot\varphi|\,dt \;\ge\; \varphi(v) = \arccos(u\cdot v).$$</p>
+<p>Equality holds only when $\lambda$ is constant and $\varphi$ never decreases, and then the path is an arc of a great circle through the pole. So the shortest path from $u$ to $v$ is an arc of a great circle, and its length is the distance stated above. $\blacksquare$</p>
+<p>Symmetry gives another view of the same fact. When $v \ne \pm u$ the shortest path is unique. Reflection in the plane through $0$, $u$ and $v$ is an isometry that fixes $u$ and $v$, so it must map that path to itself, and the points it fixes on the sphere are those of the great circle. This is the same "reflect and see what is fixed" reasoning that classified plane isometries in 1.02.</p>
 <p><strong>No parallels.</strong> Any two distinct great circles intersect — in a pair of antipodal points — because any two distinct planes through the origin meet in a line, and that line meets the sphere twice. So through a point off a given geodesic there is <em>no</em> geodesic missing it. The fifth postulate fails in the opposite direction from 2.06.</p>
 <p><strong>Maximum distance.</strong> $d(u, -u) = \pi$: antipodal points are as far apart as it is possible to be. The space is compact, of total area $4\pi$, with no boundary — unlike $\mathbb H$, which was unbounded and infinite in extent.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=95c4c639">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7d9c8cee">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7921,7 +7924,7 @@ two great circles with normals  [0,0,1]  and
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=42d1d817">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=88da6808">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7932,8 +7935,9 @@ two great circles with normals  [0,0,1]  and
 $$\text{Area} = \alpha + \beta + \gamma - \pi.$$</p>
 </blockquote>
 <p>The proof is a counting argument with <strong>lunes</strong>. A lune is the region between two half great circles meeting at angle $\alpha$; since a full turn $2\pi$ sweeps the whole sphere of area $4\pi$, a lune of angle $\alpha$ has area $2\alpha$.</p>
-<p>The three great circles carrying the sides of $T$ cut the sphere into eight triangles. Take the three lunes $L_\alpha, L_\beta, L_\gamma$ containing $T$. Together they cover a full hemisphere, but they cover $T$ itself three times instead of once — two extra copies. Hence</p>
-<p>$$2\alpha + 2\beta + 2\gamma = 2\pi + 2\,\text{Area}(T),$$</p>
+<p>The three great circles carrying the sides of $T$ cut the sphere into eight triangles. One is $T$ and another is its antipodal image $-T$, which has the same area because $x \mapsto -x$ is an isometry. The two great circles that meet at the corner with angle $\alpha$ bound a lune containing $T$ and an opposite lune containing $-T$, with total area $4\alpha$. The same holds at the other two corners.</p>
+<p>These three pairs of lunes together cover the whole sphere. They cover $T$ three times and $-T$ three times, and every other point once (apart from the edges, which have no area). So there are two extra copies of $T$ and two of $-T$:</p>
+<p>$$4\alpha + 4\beta + 4\gamma = 4\pi + 4\,\text{Area}(T),$$</p>
 <p>which rearranges to the theorem. $\blacksquare$</p>
 <p><strong>To check this independently</strong> we need an area formula that does not already assume Girard. The <strong>Van Oosterom–Strackee</strong> formula gives the solid angle subtended by three unit vectors directly:</p>
 <p>$$\tan\frac{\Omega}{2} = \frac{\lvert a \cdot (b \times c)\rvert}{1 + a\cdot b + b\cdot c + c\cdot a},$$</p>
@@ -7947,7 +7951,7 @@ $$\text{Area} = \alpha + \beta + \gamma - \pi.$$</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c78b1446">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a5d9b3a4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8037,7 +8041,7 @@ total sphere area = 4π =  12.566370614359172 ;  a hemisphere = 2π =
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a11fa59d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=71ccda78">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8088,7 +8092,7 @@ total sphere area = 4π =  12.566370614359172 ;  a hemisphere = 2π =
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5546f0de">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=310e1bd8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8179,7 +8183,7 @@ total sphere area = 4π =  12.566370614359172 ;  a hemisphere = 2π =
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8f998433">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b328615d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8288,7 +8292,7 @@ total sphere area = 4π =  12.566370614359172 ;  a hemisphere = 2π =
 <p>Every row is a single statement read three ways, and the unifying one is</p>
 <p>$$\sum \theta_i - \pi \;=\; \int\!\!\int_T K \, dA .$$</p>
 <p>For constant $K \in \{-1, 0, +1\}$ this reproduces all three columns. That identity has now appeared three times in this journey in different disguises — as the Diophantine trichotomy $\sum 1/n_i \gtrless 1$ classifying symmetry groups in 1.04, as the hyperbolic area law in 2.06, and as Girard's theorem here.</p>
-<h2 id="Where-Klein-stops-and-Riemann-starts">Where Klein stops and Riemann starts<a class="anchor-link" href="#Where-Klein-stops-and-Riemann-starts">¶</a></h2><p>These three are the <em>only</em> homogeneous surfaces — the only ones where a transformation group is large enough to define the geometry, which is what the Erlangen programme requires. Every other surface is lumpy, has no useful symmetry group, and lies outside Klein's framework entirely.</p>
+<h2 id="Where-Klein-stops-and-Riemann-starts">Where Klein stops and Riemann starts<a class="anchor-link" href="#Where-Klein-stops-and-Riemann-starts">¶</a></h2><p>Up to scale, these three are the only simply connected <em>homogeneous</em> surfaces, where some isometry carries any point to any other. A few of their quotients, such as the cylinder and the flat torus, are homogeneous too. A general surface has no useful symmetry group, and it lies outside Klein's framework.</p>
 <p>Stage 3 abandons homogeneity. Curvature stops being a constant chosen from $\{-1,0,+1\}$ and becomes a <strong>function on the surface</strong>, computed locally at each point from the metric. The three geometries above survive as the special cases where that function happens to be constant, and the identity above survives as the <strong>Gauss–Bonnet theorem</strong> (3.08), now with a genuine integral rather than a multiplication.</p>
 <h2 id="Next">Next<a class="anchor-link" href="#Next">¶</a></h2><p><strong>Stage 3 opens with 3.01 — Curves, Arc Length and Curvature</strong>, starting over with the simplest curved objects: curves in $\mathbb R^3$, where curvature is a single number measuring the rate of turning.</p>
 <h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><ul>
