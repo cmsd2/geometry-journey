@@ -7773,44 +7773,275 @@ a.anchor-link {
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b126bfeb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6c573e80">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="1.07-%E2%80%94-Euclidean-Invariants">1.07 — Euclidean Invariants<a class="anchor-link" href="#1.07-%E2%80%94-Euclidean-Invariants">¶</a></h1><p>Stage 1 has been six notebooks of Euclidean geometry. This one asks what we were actually doing.</p>
-<p>A quantity is a <strong>Euclidean invariant</strong> if it is unchanged by every isometry: a function $f$ of a configuration of points with</p>
-<p>$$f(g \cdot p_1, \ldots, g \cdot p_k) = f(p_1, \ldots, p_k) \qquad \text{for all } g \in E(n).$$</p>
-<p>The claim of this notebook is that <em>all</em> of Euclidean geometry consists of statements about such functions — and that the invariants can be described completely:</p>
+<h1 id="1.07:-Euclidean-Invariants">1.07: Euclidean Invariants<a class="anchor-link" href="#1.07:-Euclidean-Invariants">¶</a></h1><p>If we describe a triangle by the coordinates of its corners, we need six numbers. But the three sides already determine its size and shape. The rest of the information concerns the position of the triangle. If we move the triangle, the six numbers change, but its angles, its sides and its area do not. In this notebook we ask which numbers describe a figure independently of its position.</p>
+<ol>
+<li>We define invariants, and prove that the distances between the points of a figure contain all of them.</li>
+<li>As an example we calculate areas and volumes from distances.</li>
+<li>We ask which lists of numbers are the distances of some figure.</li>
+<li>We show what distances do not tell us: the difference between a figure and its mirror image.</li>
+<li>We look back at the groups of Stage 1 and compare what they preserve. This leads to Stage 2.</li>
+</ol>
+<h2 id="1.-Distances-are-enough">1. Distances are enough<a class="anchor-link" href="#1.-Distances-are-enough">¶</a></h2><p>Let $P_0,P_1,\dots,P_m$ be points in $\mathbb R^n$, in a fixed order. We call such a list a <strong>configuration</strong>.</p>
 <blockquote>
-<p><strong>Every Euclidean invariant of a finite set of points is a function of the pairwise distances.</strong></p>
+<p><strong>Definition.</strong> An <strong>invariant</strong> of configurations is a function $F$ with
+$$F\bigl(f(P_0),\dots,f(P_m)\bigr) = F(P_0,\dots,P_m)$$
+for every isometry $f$ of $\mathbb R^n$ and every configuration.</p>
 </blockquote>
-<p>This is the Euclidean case of what invariant theory calls a <strong>first fundamental theorem</strong> — Weyl's results for the classical groups are the general statement — and it is more useful than it sounds. It says the distance matrix is a complete record: any Euclidean quantity — an area, an angle, a circumradius, the volume of a tetrahedron — must be expressible in distances alone, and we can go looking for the formula knowing one exists. We derive Heron's formula and its higher analogues this way.</p>
-<p>There is one important caveat, and it is the interesting part: the theorem is about $E(n)$, which includes reflections. Drop to the orientation-preserving $SE(n)$ and a new invariant appears that distances cannot see — <strong>chirality</strong>. A left hand and a right hand have identical distance matrices.</p>
+<p>The distances $d_{ij} = |P_i-P_j|$ are invariants by the definition of an isometry. Dot products such as $(P_1-P_0)\cdot(P_2-P_0)$ are invariants too, because we can calculate them from distances (1.02):</p>
+<p>$$(P_i-P_0)\cdot(P_j-P_0) = \tfrac12\bigl(d_{0i}^2+d_{0j}^2-d_{ij}^2\bigr) . \qquad (1)$$</p>
+<p>It follows that angles are invariants. We now prove that nothing else is needed.</p>
+<blockquote>
+<p><strong>Theorem 1.</strong> Let $P_0,\dots,P_m$ and $Q_0,\dots,Q_m$ be two configurations in $\mathbb R^n$ with $|P_i-P_j| = |Q_i-Q_j|$ for all $i$ and $j$. Then there is an isometry $f$ of $\mathbb R^n$ with $f(P_i) = Q_i$ for all $i$.</p>
+</blockquote>
+<p>For three points in the plane this is the theorem from school that two triangles with equal sides are congruent.</p>
+<p><strong>Proof.</strong> We translate both configurations so that $P_0 = Q_0 = 0$. This does not change the distances. Then we look for an orthogonal matrix that carries $P_i$ to $Q_i$. By (1),</p>
+<p>$$P_i\cdot P_j = Q_i\cdot Q_j \qquad\text{for all } i \text{ and } j . \qquad (2)$$</p>
+<p>Let $V$ be the space spanned by $P_1,\dots,P_m$, and $W$ the space spanned by $Q_1,\dots,Q_m$. The idea is to define a linear map $g$ from $V$ to $W$ by</p>
+<p>$$g(c_1P_1+\dots+c_mP_m) = c_1Q_1+\dots+c_mQ_m .$$</p>
+<p>The vectors $P_i$ may be linearly dependent. So we have to check that the right side depends only on the vector $c_1P_1+\dots+c_mP_m$, and not on the choice of the coefficients. Multiplying out and using (2), we find</p>
+<p>$$\Bigl|\sum c_iQ_i\Bigr|^2 = \sum c_ic_j\,Q_i\cdot Q_j = \sum c_ic_j\,P_i\cdot P_j = \Bigl|\sum c_iP_i\Bigr|^2 . \qquad (3)$$</p>
+<p>If two lists of coefficients give the same vector in $V$, the difference of the two lists gives the vector 0. By (3) it also gives 0 in $W$, so both lists give the same vector in $W$. Hence $g$ is well defined. It is linear, maps $V$ onto $W$, and by (3) preserves lengths. In particular only 0 is mapped to 0, so $V$ and $W$ have the same dimension.</p>
+<p>It remains to extend $g$ to $\mathbb R^n$. The vectors perpendicular to $V$ form a space $V^\perp$, and those perpendicular to $W$ form a space $W^\perp$ of the same dimension. We choose an orthonormal basis of each, and let $h$ be the linear map from $V^\perp$ to $W^\perp$ that carries one basis to the other. Every vector of $\mathbb R^n$ is $v+v'$ with $v$ in $V$ and $v'$ in $V^\perp$. We put $f(v+v') = g(v)+h(v')$. Then</p>
+<p>$$|f(v+v')|^2 = |g(v)|^2+|h(v')|^2 = |v|^2+|v'|^2 = |v+v'|^2 .$$</p>
+<p>So $f$ is linear and preserves lengths, which makes it an isometry. By construction $f(P_i) = Q_i$. $\blacksquare$</p>
+<blockquote>
+<p><strong>Corollary.</strong> Every invariant $F$ of configurations is a function of the distances $d_{ij}$.</p>
+</blockquote>
+<p><strong>Proof.</strong> We have to show that two configurations with the same distances have the same value of $F$. By Theorem 1 there is an isometry that carries one to the other, and $F$ is invariant. $\blacksquare$</p>
+<p>The next cell illustrates Theorem 1 in the plane. We take four points, move them by an isometry, and pretend that we know only the two configurations. From three of the points we can calculate the matrix of the isometry, since $A(P_i-P_0) = Q_i-Q_0$ for $i = 1,2$. We check that it is orthogonal, and that it carries the fourth point to the right place.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6bece65c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"ax-plots"</span><span class="p">)$</span>
+<span class="nv">ratprint</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="no">false</span><span class="p">$</span>
+
+<span class="nf">dist2</span><span class="p">(</span><span class="nv">p</span><span class="p">,</span><span class="w"> </span><span class="nv">q</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">(</span><span class="nv">p</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">q</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="p">(</span><span class="nv">p</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">q</span><span class="p">)$</span>
+<span class="cm">/* The symmetric matrix of all squared distances */</span>
+<span class="nf">sqdist</span><span class="p">(</span><span class="nv">L</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">genmatrix</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">dist2</span><span class="p">(</span><span class="nv">L</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">L</span><span class="p">[</span><span class="nv">j</span><span class="p">]))),</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">L</span><span class="p">),</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">L</span><span class="p">))$</span>
+
+<span class="nv">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">]]$</span>
+<span class="nv">A0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">3</span><span class="o">/</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="o">/</span><span class="mi">5</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">4</span><span class="o">/</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">3</span><span class="o">/</span><span class="mi">5</span><span class="p">])$</span><span class="w">  </span><span class="nv">b0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]$</span>
+<span class="nv">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">map</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">p</span><span class="p">],</span><span class="w"> </span><span class="nf">list_matrix_entries</span><span class="p">(</span><span class="nv">A0</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">p</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">b0</span><span class="p">),</span><span class="w"> </span><span class="nv">P</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"P = "</span><span class="p">,</span><span class="w"> </span><span class="nv">P</span><span class="p">,</span><span class="w"> </span><span class="s">"    Q = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Q</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"equal distances: "</span><span class="p">,</span><span class="w"> </span><span class="nf">is</span><span class="p">(</span><span class="nf">sqdist</span><span class="p">(</span><span class="nv">P</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sqdist</span><span class="p">(</span><span class="nv">Q</span><span class="p">)),</span><span class="w"> </span><span class="s">"    squared distances: "</span><span class="p">,</span><span class="w"> </span><span class="nf">sqdist</span><span class="p">(</span><span class="nv">P</span><span class="p">))$</span>
+
+<span class="nf">cols</span><span class="p">(</span><span class="nv">L</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nf">matrix</span><span class="p">(</span><span class="nv">L</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">L</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">L</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">L</span><span class="p">[</span><span class="mi">1</span><span class="p">]))$</span>
+<span class="nv">A</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">cols</span><span class="p">(</span><span class="nv">Q</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">invert</span><span class="p">(</span><span class="nf">cols</span><span class="p">(</span><span class="nv">P</span><span class="p">))$</span>
+<span class="nf">f</span><span class="p">(</span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">list_matrix_entries</span><span class="p">(</span><span class="nv">A</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="p">(</span><span class="nv">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">P</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">Q</span><span class="p">[</span><span class="mi">1</span><span class="p">]$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"A = "</span><span class="p">,</span><span class="w"> </span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="s">"    A^T A = "</span><span class="p">,</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">A</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="s">"    det A = "</span><span class="p">,</span><span class="w"> </span><span class="nf">determinant</span><span class="p">(</span><span class="nv">A</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"image of the fourth point = "</span><span class="p">,</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="nv">P</span><span class="p">[</span><span class="mi">4</span><span class="p">]),</span><span class="w"> </span><span class="s">"    fourth point of Q = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Q</span><span class="p">[</span><span class="mi">4</span><span class="p">])$</span>
+
+<span class="nf">shape</span><span class="p">(</span><span class="nv">L</span><span class="p">,</span><span class="w"> </span><span class="nv">colour</span><span class="p">,</span><span class="w"> </span><span class="nv">fill</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">polygon</span><span class="p">(</span><span class="nf">float</span><span class="p">([</span><span class="nv">L</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">L</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">L</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span><span class="w"> </span><span class="nv">L</span><span class="p">[</span><span class="mi">3</span><span class="p">]]),</span><span class="w"> </span><span class="nv">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">colour</span><span class="p">,</span><span class="w"> </span><span class="nv">line_width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nv">fill_color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">fill</span><span class="p">)$</span>
+<span class="nf">names</span><span class="p">(</span><span class="nv">L</span><span class="p">,</span><span class="w"> </span><span class="nv">s</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">label</span><span class="p">([</span><span class="nf">concat</span><span class="p">(</span><span class="nv">s</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="nv">L</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">L</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="nv">L</span><span class="p">[</span><span class="nv">i</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">2.4</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="mf">0.35</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="o">-</span><span class="mf">0.35</span><span class="p">)],</span><span class="w"> </span><span class="nv">font_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">14</span><span class="p">),</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)$</span>
+<span class="nf">ax_draw2d</span><span class="p">(</span><span class="nf">shape</span><span class="p">(</span><span class="nv">P</span><span class="p">,</span><span class="w"> </span><span class="s">"#257de0"</span><span class="p">,</span><span class="w"> </span><span class="s">"rgba(37,125,224,0.25)"</span><span class="p">),</span><span class="w"> </span><span class="nf">shape</span><span class="p">(</span><span class="nv">Q</span><span class="p">,</span><span class="w"> </span><span class="s">"#f47230"</span><span class="p">,</span><span class="w"> </span><span class="s">"rgba(244,114,48,0.25)"</span><span class="p">),</span>
+<span class="w">  </span><span class="nf">names</span><span class="p">(</span><span class="nv">P</span><span class="p">,</span><span class="w"> </span><span class="s">"P"</span><span class="p">),</span><span class="w"> </span><span class="nf">names</span><span class="p">(</span><span class="nv">Q</span><span class="p">,</span><span class="w"> </span><span class="s">"Q"</span><span class="p">),</span>
+<span class="w">  </span><span class="nv">aspect_ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">true</span><span class="p">,</span><span class="w"> </span><span class="nv">xrange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">13</span><span class="p">],</span><span class="w"> </span><span class="nv">yrange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mf">5.5</span><span class="p">],</span><span class="w"> </span><span class="nv">showlegend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">false</span><span class="p">,</span><span class="w"> </span><span class="nv">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">420</span><span class="p">,</span>
+<span class="w">  </span><span class="nv">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Two configurations with the same distances"</span><span class="p">)$</span>
+</pre></div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7e527778">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>P =  [[0,0],[3,1],[1,4],[4,3]]     Q =
+    [[7,1],[48/5,14/5],[54/5,-(3/5)],[59/5,12/5]]
+equal distances:  true     squared distances:
+                 matrix([0,10,17,25],[10,0,13,5],[17,13,0,10],[25,5,10,0])
+A =  matrix([3/5,4/5],[4/5,-(3/5)])     A^T A =  matrix([1,0],[0,1])
+        det A =  -1
+image of the fourth point =  [59/5,12/5]     fourth point of Q =  [59/5,12/5]</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-OutputArea-output" data-mime-type="application/x-maxima-plotly" tabindex="0">
+<div class="maxima-plotly" style="min-height: 420px">
+<script class="maxima-plotly-figure" type="application/json">{"data":[{"x":[0.0,3.0,4.0,1.0,0.0],"y":[0.0,1.0,3.0,4.0,0.0],"type":"scatter","mode":"lines","line":{"color":"#257de0","width":3},"name":"polygon","fill":"toself","fillcolor":"rgba(37,125,224,0.25)"},{"x":[7.0,9.6,11.8,10.8,7.0],"y":[1.0,2.8,2.4,-0.6,1.0],"type":"scatter","mode":"lines","line":{"color":"#f47230","width":3},"name":"polygon","fill":"toself","fillcolor":"rgba(244,114,48,0.25)"}],"layout":{"showlegend":false,"height":420,"title":{"text":"Two configurations with the same distances"},"width":700,"plot_bgcolor":"white","paper_bgcolor":"white","xaxis":{"range":[-1.0,13.0],"gridcolor":"#ddd","linecolor":"#ddd","linewidth":1,"zerolinecolor":"black","zerolinewidth":1},"yaxis":{"scaleanchor":"x","scaleratio":1.0,"range":[-2.0,5.5],"gridcolor":"#ddd","linecolor":"#ddd","linewidth":1,"zerolinecolor":"black","zerolinewidth":1},"annotations":[{"text":"P0","x":0.0,"y":-0.35,"xref":"x","yref":"y","showarrow":false,"font":{"size":14.0}},{"text":"P1","x":3.0,"y":0.65,"xref":"x","yref":"y","showarrow":false,"font":{"size":14.0}},{"text":"P2","x":1.0,"y":4.35,"xref":"x","yref":"y","showarrow":false,"font":{"size":14.0}},{"text":"P3","x":4.0,"y":3.35,"xref":"x","yref":"y","showarrow":false,"font":{"size":14.0}},{"text":"Q0","x":7.0,"y":0.65,"xref":"x","yref":"y","showarrow":false,"font":{"size":14.0}},{"text":"Q1","x":9.6,"y":3.15,"xref":"x","yref":"y","showarrow":false,"font":{"size":14.0}},{"text":"Q2","x":10.8,"y":-0.95,"xref":"x","yref":"y","showarrow":false,"font":{"size":14.0}},{"text":"Q3","x":11.8,"y":2.05,"xref":"x","yref":"y","showarrow":false,"font":{"size":14.0}}]}}</script>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9fe0afbf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.-Why-distances-are-enough">1. Why distances are enough<a class="anchor-link" href="#1.-Why-distances-are-enough">¶</a></h2><p>The proof is a two-step reduction, and both steps are things we have already done.</p>
-<p><strong>Step 1 — kill the translation.</strong> Distances only involve differences $p_i - p_j$, so put $q_i = p_i - p_1$ and work with vectors based at the origin. Now only the linear part $A \in O(n)$ acts.</p>
-<p><strong>Step 2 — the Gram matrix.</strong> Form $G_{ij} = q_i \cdot q_j$. Under $q \mapsto Aq$ with $A$ orthogonal,</p>
-<p>$$(Aq_i) \cdot (Aq_j) = q_i^{\mathsf T}A^{\mathsf T}A\,q_j = q_i \cdot q_j,$$</p>
-<p>so $G$ is invariant. Conversely, if two configurations have the same Gram matrix then the map sending one to the other preserves all inner products, and by the argument of 1.02 §1 it extends to an element of $O(n)$. <strong>So the Gram matrix is a complete invariant.</strong></p>
-<p><strong>Step 3 — Gram from distances.</strong> Polarisation again:</p>
-<p>$$G_{ij} = q_i \cdot q_j = \tfrac12\left(|q_i|^2 + |q_j|^2 - |q_i - q_j|^2\right) = \tfrac12\left(d_{1i}^2 + d_{1j}^2 - d_{ij}^2\right).$$</p>
-<p>Every entry of $G$ is a function of the pairwise distances, and so every invariant is. $\blacksquare$</p>
-<p>The polarisation identity has now done two jobs: it proved that isometries are linear (1.02), and here it proves that distances determine everything. The reason is the same both times: <strong>the metric determines the inner product</strong>, so anything the inner product knows, distances know too.</p>
+<p>Here $\det A = -1$, so the isometry reverses orientation. We return to this point in Section 4.</p>
+<h2 id="2.-Volumes-from-distances">2. Volumes from distances<a class="anchor-link" href="#2.-Volumes-from-distances">¶</a></h2><p>The corollary says that the area of a triangle is a function of its sides, and the volume of a tetrahedron a function of its six edges. We now find these functions.</p>
+<p>Let $P_0,\dots,P_n$ be $n+1$ points in $\mathbb R^n$, and let $p_i = P_i-P_0$. For $n = 2$ they are the corners of a triangle, and for $n = 3$ of a tetrahedron. By 1.01 the area of the triangle is $\frac12|\det(p_1,p_2)|$, and the volume of the tetrahedron is $\frac16|\det(p_1,p_2,p_3)|$. In general we put</p>
+<p>$$V = \frac1{n!}\,|\det(p_1,\dots,p_n)| . \qquad (4)$$</p>
+<p>The determinant contains coordinates, but its square does not. Let $B$ be the matrix with rows $p_1,\dots,p_n$. The entries of $BB^{\mathsf T}$ are the dot products $p_i\cdot p_j$, and $\det(BB^{\mathsf T}) = (\det B)^2$.</p>
+<blockquote>
+<p><strong>Definition.</strong> The <strong>Gram matrix</strong> of $p_1,\dots,p_m$ is the $m\times m$ matrix $G$ with the entries $G_{ij} = p_i\cdot p_j$.</p>
+</blockquote>
+<p>So we have proved that</p>
+<p>$$V^2 = \frac{\det G}{(n!)^2}, \qquad G_{ij} = \tfrac12\bigl(d_{0i}^2+d_{0j}^2-d_{ij}^2\bigr) . \qquad (5)$$</p>
+<p><strong>The triangle.</strong> Let the sides be $a = d_{12}$, $b = d_{01}$ and $c = d_{02}$. Then $G_{11} = b^2$, $G_{22} = c^2$ and $G_{12} = \frac12(b^2+c^2-a^2)$. So</p>
+<p>$$16V^2 = 4\det G = 4b^2c^2-(b^2+c^2-a^2)^2 .$$</p>
+<p>The right side is a difference of two squares, and factoring it twice we get</p>
+<p>$$16V^2 = (a+b+c)(-a+b+c)(a-b+c)(a+b-c) . \qquad (6)$$</p>
+<p>This is <strong>Heron's formula</strong> for the area of a triangle.</p>
+<p><strong>The tetrahedron.</strong> For $n = 3$ the formula (5) can be written as a single determinant that contains the distances themselves:</p>
+<p>$$288\,V^2 = \det\begin{pmatrix}0&amp;1&amp;1&amp;1&amp;1\\1&amp;0&amp;d_{01}^2&amp;d_{02}^2&amp;d_{03}^2\\1&amp;d_{01}^2&amp;0&amp;d_{12}^2&amp;d_{13}^2\\1&amp;d_{02}^2&amp;d_{12}^2&amp;0&amp;d_{23}^2\\1&amp;d_{03}^2&amp;d_{13}^2&amp;d_{23}^2&amp;0\end{pmatrix} . \qquad (7)$$</p>
+<p>This is called the <strong>Cayley-Menger determinant</strong>. In the next cell we check (6), and we check (7) by expanding both sides as polynomials in the six distances. We also calculate the volume of the regular tetrahedron with edges of length 1.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=62b01209">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1723748f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* The Gram matrix, from a function dd(i,j) that returns the squared distances */</span>
+<span class="nf">gram</span><span class="p">(</span><span class="nv">dd</span><span class="p">,</span><span class="w"> </span><span class="nv">m</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">genmatrix</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="p">(</span><span class="nf">dd</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">dd</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">j</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nf">dd</span><span class="p">(</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">)))</span><span class="o">/</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="nv">m</span><span class="p">)$</span>
+
+<span class="nf">tri</span><span class="p">(</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">a</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">b</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nv">c</span><span class="o">^</span><span class="mi">2</span><span class="p">$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"16 V^2 = "</span><span class="p">,</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="mi">16</span><span class="o">*</span><span class="nf">determinant</span><span class="p">(</span><span class="nf">gram</span><span class="p">(</span><span class="nv">tri</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span><span class="o">/</span><span class="mi">4</span><span class="p">))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"sides 3, 4, 5: area = "</span><span class="p">,</span><span class="w"> </span><span class="nf">subst</span><span class="p">([</span><span class="nv">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nv">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">],</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="nf">determinant</span><span class="p">(</span><span class="nf">gram</span><span class="p">(</span><span class="nv">tri</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)))</span><span class="o">/</span><span class="mi">2</span><span class="p">))$</span>
+
+<span class="nf">sq</span><span class="p">(</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nv">j</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">d</span><span class="p">[</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nv">d</span><span class="p">[</span><span class="nv">j</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="p">$</span>
+<span class="nv">V2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">determinant</span><span class="p">(</span><span class="nf">gram</span><span class="p">(</span><span class="nv">sq</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span><span class="o">/</span><span class="mi">36</span><span class="p">$</span>
+<span class="nv">cm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">genmatrix</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">j</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="nv">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nf">sq</span><span class="p">(</span><span class="nv">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">)),</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"288 V^2 - Cayley-Menger determinant = "</span><span class="p">,</span><span class="w"> </span><span class="nf">expand</span><span class="p">(</span><span class="mi">288</span><span class="o">*</span><span class="nv">V2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">determinant</span><span class="p">(</span><span class="nv">cm</span><span class="p">)))$</span>
+<span class="nf">one</span><span class="p">(</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">1</span><span class="p">$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"regular tetrahedron with edge 1: G = "</span><span class="p">,</span><span class="w"> </span><span class="nf">gram</span><span class="p">(</span><span class="nv">one</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="s">"    V = "</span><span class="p">,</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="nf">determinant</span><span class="p">(</span><span class="nf">gram</span><span class="p">(</span><span class="nv">one</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)))</span><span class="o">/</span><span class="mi">6</span><span class="p">)$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>16 V^2 =  -((c-b-a)*(c-b+a)*(c+b-a)*(c+b+a))
+sides 3, 4, 5: area =  6
+288 V^2 - Cayley-Menger determinant =  0
+regular tetrahedron with edge 1: G =
+                                     matrix([1,1/2,1/2],[1/2,1,1/2],
+                                            [1/2,1/2,1])     V =
+                                     1/(3*2^(3/2))</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=01839d7d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The first output is Heron's formula. The factors are in a different order, and one of them has the opposite sign, which the minus in front compensates.</p>
+<h2 id="3.-Which-numbers-are-distances?">3. Which numbers are distances?<a class="anchor-link" href="#3.-Which-numbers-are-distances?">¶</a></h2><p>Not every list of numbers is a list of distances. For three points, the triangle inequality must hold. For more points we ask the question by means of the Gram matrix.</p>
+<blockquote>
+<p><strong>Theorem 2.</strong> Let $d_{ij} = d_{ji}\ge0$ be given numbers for $0\le i,j\le m$, with $d_{ii} = 0$, and let $G$ be the $m\times m$ matrix with $G_{ij} = \frac12(d_{0i}^2+d_{0j}^2-d_{ij}^2)$. There are points $P_0,\dots,P_m$ in $\mathbb R^n$ with these distances if and only if no eigenvalue of $G$ is negative and at most $n$ of them are positive, where each is counted as often as it occurs in the spectral theorem (1.06).</p>
+</blockquote>
+<p><strong>Proof.</strong> Suppose that the points exist. Let $B$ be the $m\times n$ matrix with rows $P_i-P_0$. Then $G = BB^{\mathsf T}$, and $v^{\mathsf T}Gv = |B^{\mathsf T}v|^2\ge0$ for every $v$. For an eigenvector $v$ of length 1 the left side is the eigenvalue, so no eigenvalue is negative. If $v$ is an eigenvector with an eigenvalue $\lambda&gt;0$, then $v = \frac1\lambda B(B^{\mathsf T}v)$ lies in the space spanned by the $n$ columns of $B$. So there are at most $n$ linearly independent vectors of this kind.</p>
+<p>Conversely, suppose that the condition on the eigenvalues holds. By the spectral theorem (1.06), $G = R\Lambda R^{\mathsf T}$ with an orthogonal matrix $R$. We can take square roots of the eigenvalues, and put $B = R\sqrt\Lambda$. Then $BB^{\mathsf T} = R\Lambda R^{\mathsf T} = G$. At most $n$ columns of $B$ are different from zero. We keep these, and add zero columns if there are fewer than $n$. Let $P_0 = 0$ and let $P_1,\dots,P_m$ be the rows of $B$. Then $P_i\cdot P_j = G_{ij}$, and so</p>
+<p>$$|P_i|^2 = G_{ii} = d_{0i}^2, \qquad |P_i-P_j|^2 = G_{ii}+G_{jj}-2G_{ij} = d_{ij}^2 . \qquad\blacksquare$$</p>
+<p>The second part of the proof is a method to find the points from their distances.</p>
+<p><strong>Example 1.</strong> Can four points have all six distances equal to 1? The matrix $G$ has the diagonal entries 1 and all others $\frac12$. Its eigenvalues are $2$, $\frac12$, $\frac12$. So there are such points in space, where they form a regular tetrahedron, but not in the plane.</p>
+<p><strong>Example 2.</strong> On a globe we take the north pole $N$ and three points $A$, $B$, $C$ on the equator at the longitudes $0^\circ$, $90^\circ$ and $180^\circ$. We measure distances along the surface, and choose the unit so that a quarter of a great circle has length 1. Then $A$ and $C$ have the distance 2, and all other distances are 1. Can we draw four points on a flat map with these distances? With $P_0 = N$, equation (1) gives</p>
+<p>$$G = \begin{pmatrix}1&amp;\frac12&amp;-1\\\frac12&amp;1&amp;\frac12\\-1&amp;\frac12&amp;1\end{pmatrix}, \qquad \det G = -1 .$$</p>
+<p>A product of three numbers that are not negative cannot be $-1$. So $G$ has a negative eigenvalue, and there is no such map, even if we allow points in a space of higher dimension. In this example we can also see the reason directly. The points $N$ and $B$ both have the distance 1 from $A$ and from $C$, which are 2 apart. In Euclidean space only the midpoint of $AC$ has this property, but on the globe $N$ and $B$ are different points.</p>
+<p>So distances alone can show that a surface is not flat. In 3.06 we shall see that the curvature of a surface can be found from measurements within the surface.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=58810910">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-maxima"><pre><span></span><span class="nv">tetra</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">gram</span><span class="p">(</span><span class="nv">one</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"Example 1: eigenvalues and multiplicities "</span><span class="p">,</span><span class="w"> </span><span class="nf">eigenvalues</span><span class="p">(</span><span class="nv">tetra</span><span class="p">))$</span>
+<span class="nf">globe</span><span class="p">(</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">[</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="p">[</span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="mi">1</span><span class="p">$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"Example 2: G = "</span><span class="p">,</span><span class="w"> </span><span class="nf">gram</span><span class="p">(</span><span class="nv">globe</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="s">"    det G = "</span><span class="p">,</span><span class="w"> </span><span class="nf">determinant</span><span class="p">(</span><span class="nf">gram</span><span class="p">(</span><span class="nv">globe</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"   eigenvalues "</span><span class="p">,</span><span class="w"> </span><span class="nf">float</span><span class="p">(</span><span class="nf">eigenvalues</span><span class="p">(</span><span class="nf">gram</span><span class="p">(</span><span class="nv">globe</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">))[</span><span class="mi">1</span><span class="p">]))$</span>
+
+<span class="cm">/* The points of Example 1, from G = R L R^T */</span>
+<span class="nv">vecs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="nf">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="nf">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="p">]</span><span class="o">/</span><span class="nf">sqrt</span><span class="p">(</span><span class="mi">6</span><span class="p">)]$</span>
+<span class="nv">B</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nf">matrix</span><span class="p">(</span><span class="nf">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="nv">vecs</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">vecs</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">/</span><span class="nf">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="nv">vecs</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">/</span><span class="nf">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"B B^T = "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">B</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nv">B</span><span class="p">)))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"squared distances of the points: "</span><span class="p">,</span><span class="w"> </span><span class="nf">sqdist</span><span class="p">(</span><span class="nf">cons</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="nf">args</span><span class="p">(</span><span class="nv">B</span><span class="p">))))$</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Example 1: eigenvalues and multiplicities  [[2,1/2],[1,2]]
+Example 2: G =  matrix([1,1/2,-1],[1/2,1,1/2],[-1,1/2,1])     det G =  -1
+   eigenvalues  [-0.3660254037844386,1.3660254037844386,2.0]
+B B^T =  matrix([1,1/2,1/2],[1/2,1,1/2],[1/2,1/2,1])
+squared distances of the points:
+                                 matrix([0,1,1,1],[1,0,1,1],[1,1,0,1],
+                                        [1,1,1,0])</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=01aa1173">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="4.-Mirror-images">4. Mirror images<a class="anchor-link" href="#4.-Mirror-images">¶</a></h2><p>A reflection preserves all distances, so a figure and its mirror image have the same distances. By the corollary they agree in every invariant. In space we can tell a left hand from a right hand, but no measurement of distances will do it. We have to use isometries that preserve orientation instead.</p>
+<p>The determinant in (4) without the absolute value is called the <strong>signed volume</strong>. If $f(x) = Ax+b$ is an isometry, then $f(P_i)-f(P_0) = A(P_i-P_0)$. So $f$ multiplies the signed volume by $\det A = \pm1$. It is not changed by isometries that preserve orientation, and changes its sign under the others.</p>
+<blockquote>
+<p><strong>Theorem 3.</strong> Let $P_0,\dots,P_m$ and $Q_0,\dots,Q_m$ be configurations in $\mathbb R^n$ with the same distances.</p>
+<p>(a) If the points $P_i$ all lie in one hyperplane (a line in the plane, or a plane in space), there is an isometry that preserves orientation and carries each $P_i$ to $Q_i$.</p>
+<p>(b) Otherwise there are $n+1$ of the points $P_i$ whose signed volume is not zero. An isometry as in (a) exists if and only if the corresponding points $Q_i$ have the same signed volume.</p>
+</blockquote>
+<p><strong>Proof.</strong> By Theorem 1 there is an isometry $f$ with $f(P_i) = Q_i$.</p>
+<p>(a) If $f$ reverses orientation, we first apply the reflection $s$ in the hyperplane that contains the points $P_i$. It does not move them, so $f(s(P_i)) = Q_i$. The isometry $fs$ preserves orientation.</p>
+<p>(b) If the points do not lie in a hyperplane, the vectors $P_i-P_0$ span $\mathbb R^n$, so we can choose $n$ of them that form a basis. Together with $P_0$ these points have a signed volume that is not zero. An isometry is determined by its values at these points, because $A$ is determined by its values on a basis. So $f$ is the only isometry with $f(P_i) = Q_i$. It preserves orientation if and only if it does not change the signed volume. $\blacksquare$</p>
+<p>So a triangle in space can be moved onto its mirror image, by turning it over. For a triangle in the plane with three different sides this is not possible, and for a tetrahedron with six different edges it is not possible in space. A figure that no orientation-preserving isometry carries to its mirror image is called <strong>chiral</strong>, from the Greek word for hand. The figure below shows a tetrahedron and its mirror image. The six edges of one are equal to the corresponding edges of the other.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=24cc6d2e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7818,36 +8049,23 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="nf">load</span><span class="p">(</span><span class="s">"numerics"</span><span class="p">)$</span>
-<span class="nf">load</span><span class="p">(</span><span class="s">"ax-plots"</span><span class="p">)$</span>
-<span class="nf">load</span><span class="p">(</span><span class="s">"linearalgebra"</span><span class="p">)$</span>
-<span class="nv">ratprint</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="no">false</span><span class="p">$</span>
+<div class="highlight hl-maxima"><pre><span></span><span class="nv">T</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="o">/</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="o">/</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="o">/</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="o">/</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="o">/</span><span class="mi">5</span><span class="p">]]$</span>
+<span class="nf">mirror</span><span class="p">(</span><span class="nv">p</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="nv">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">4</span><span class="o">/</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="mi">3</span><span class="p">]]$</span>
+<span class="nv">T1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">map</span><span class="p">(</span><span class="nv">mirror</span><span class="p">,</span><span class="w"> </span><span class="nv">T</span><span class="p">)$</span>
+<span class="nf">signed_volume</span><span class="p">(</span><span class="nv">L</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">determinant</span><span class="p">(</span><span class="nf">matrix</span><span class="p">(</span><span class="nv">L</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">L</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">L</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">L</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">L</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">L</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span><span class="o">/</span><span class="mi">6</span><span class="p">$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"squared edges of the tetrahedron:  "</span><span class="p">,</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">dist2</span><span class="p">(</span><span class="nv">T</span><span class="p">[</span><span class="nv">e</span><span class="p">[</span><span class="mi">1</span><span class="p">]],</span><span class="w"> </span><span class="nv">T</span><span class="p">[</span><span class="nv">e</span><span class="p">[</span><span class="mi">2</span><span class="p">]]),</span><span class="w"> </span><span class="nv">e</span><span class="p">,</span><span class="w"> </span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">],[</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">]]))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"squared edges of the mirror image: "</span><span class="p">,</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">dist2</span><span class="p">(</span><span class="nv">T1</span><span class="p">[</span><span class="nv">e</span><span class="p">[</span><span class="mi">1</span><span class="p">]],</span><span class="w"> </span><span class="nv">T1</span><span class="p">[</span><span class="nv">e</span><span class="p">[</span><span class="mi">2</span><span class="p">]]),</span><span class="w"> </span><span class="nv">e</span><span class="p">,</span><span class="w"> </span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">],[</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">]]))$</span>
+<span class="nf">print</span><span class="p">(</span><span class="s">"signed volumes: "</span><span class="p">,</span><span class="w"> </span><span class="nf">signed_volume</span><span class="p">(</span><span class="nv">T</span><span class="p">),</span><span class="w"> </span><span class="s">" and "</span><span class="p">,</span><span class="w"> </span><span class="nf">signed_volume</span><span class="p">(</span><span class="nv">T1</span><span class="p">))$</span>
 
-<span class="nf">cvec</span><span class="p">(</span><span class="nv">v</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="nf">matrix</span><span class="p">(</span><span class="nv">v</span><span class="p">))$</span>
-<span class="nf">vnorm</span><span class="p">(</span><span class="nv">a</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="nv">a</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">a</span><span class="p">)$</span>
-<span class="nf">cross</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="nv">a</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">a</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">a</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="nv">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">a</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="nv">b</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="p">]$</span>
-
-<span class="nf">dist</span><span class="p">(</span><span class="nv">p</span><span class="p">,</span><span class="w"> </span><span class="nv">q</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">vnorm</span><span class="p">(</span><span class="nv">p</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">q</span><span class="p">)$</span>
-<span class="nf">distmat</span><span class="p">(</span><span class="nv">P</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">genmatrix</span><span class="p">(</span><span class="w"> </span><span class="nf">lambda</span><span class="p">([</span><span class="nv">i</span><span class="p">,</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">dist</span><span class="p">(</span><span class="nv">P</span><span class="p">[</span><span class="nv">i</span><span class="p">],</span><span class="w"> </span><span class="nv">P</span><span class="p">[</span><span class="nv">j</span><span class="p">]))),</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">P</span><span class="p">),</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">P</span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="nf">gram</span><span class="p">(</span><span class="nv">P</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">q</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nv">P</span><span class="p">[</span><span class="nv">i</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">P</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">P</span><span class="p">)),</span>
-<span class="w">  </span><span class="nf">genmatrix</span><span class="p">(</span><span class="w"> </span><span class="nf">lambda</span><span class="p">([</span><span class="nv">i</span><span class="p">,</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">q</span><span class="p">[</span><span class="nv">i</span><span class="p">]</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">q</span><span class="p">[</span><span class="nv">j</span><span class="p">])),</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">q</span><span class="p">),</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">q</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="cm">/* Gram entries really are built from distances alone */</span>
-<span class="nf">gram_from_dist</span><span class="p">(</span><span class="nv">D</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">D</span><span class="p">),</span>
-<span class="w">  </span><span class="nf">genmatrix</span><span class="p">(</span><span class="w"> </span><span class="nf">lambda</span><span class="p">([</span><span class="nv">i</span><span class="p">,</span><span class="nv">j</span><span class="p">],</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="p">(</span><span class="nv">D</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="nv">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">D</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="nv">j</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">D</span><span class="p">[</span><span class="nv">i</span><span class="o">+</span><span class="mi">1</span><span class="p">][</span><span class="nv">j</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="w"> </span><span class="p">)),</span>
-<span class="w">             </span><span class="nv">n</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="o">-</span><span class="mi">1</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="cm">/* A test configuration in the plane */</span>
-<span class="nv">Pcfg</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="p">]$</span>
-<span class="nv">Dm</span><span class="w">   </span><span class="o">:</span><span class="w"> </span><span class="nf">distmat</span><span class="p">(</span><span class="nv">Pcfg</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"distance matrix = "</span><span class="p">,</span><span class="w"> </span><span class="nv">Dm</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"Gram matrix from coordinates: "</span><span class="p">,</span><span class="w"> </span><span class="nf">gram</span><span class="p">(</span><span class="nv">Pcfg</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"Gram matrix from distances  : "</span><span class="p">,</span><span class="w"> </span><span class="nf">gram_from_dist</span><span class="p">(</span><span class="nv">Dm</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"difference                  : "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">gram</span><span class="p">(</span><span class="nv">Pcfg</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">gram_from_dist</span><span class="p">(</span><span class="nv">Dm</span><span class="p">)))$</span>
+<span class="nv">edge_colours</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s">"#257de0"</span><span class="p">,</span><span class="w"> </span><span class="s">"#f47230"</span><span class="p">,</span><span class="w"> </span><span class="s">"#191919"</span><span class="p">,</span><span class="w"> </span><span class="s">"#a0a0a0"</span><span class="p">,</span><span class="w"> </span><span class="s">"#b6d5f8"</span><span class="p">,</span><span class="w"> </span><span class="s">"#f9c3a5"</span><span class="p">]$</span>
+<span class="nv">pairs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">]]$</span>
+<span class="nf">edges_of</span><span class="p">(</span><span class="nv">L</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">makelist</span><span class="p">(</span><span class="nf">lines</span><span class="p">(</span><span class="nf">float</span><span class="p">([</span><span class="nv">L</span><span class="p">[</span><span class="nv">pairs</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="mi">1</span><span class="p">]],</span><span class="w"> </span><span class="nv">L</span><span class="p">[</span><span class="nv">pairs</span><span class="p">[</span><span class="nv">k</span><span class="p">][</span><span class="mi">2</span><span class="p">]]]),</span><span class="w"> </span><span class="nv">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">edge_colours</span><span class="p">[</span><span class="nv">k</span><span class="p">],</span><span class="w"> </span><span class="nv">line_width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">),</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">)$</span>
+<span class="nf">ax_draw3d</span><span class="p">(</span><span class="nf">edges_of</span><span class="p">(</span><span class="nv">T</span><span class="p">),</span><span class="w"> </span><span class="nf">edges_of</span><span class="p">(</span><span class="nv">T1</span><span class="p">),</span>
+<span class="w">  </span><span class="nf">polygon</span><span class="p">([[</span><span class="o">-</span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">0.3</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="mf">1.9</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">0.3</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="mf">1.9</span><span class="p">,</span><span class="w"> </span><span class="mf">2.1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mf">2.1</span><span class="p">]],</span>
+<span class="w">          </span><span class="nv">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"#a0a0a0"</span><span class="p">,</span><span class="w"> </span><span class="nv">fill_color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"rgba(102,102,102,0.15)"</span><span class="p">),</span>
+<span class="w">  </span><span class="nv">diagram</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">true</span><span class="p">,</span><span class="w"> </span><span class="nv">showlegend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">false</span><span class="p">,</span><span class="w"> </span><span class="nv">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">540</span><span class="p">,</span>
+<span class="w">  </span><span class="nv">layout_raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"{\"scene\":{\"camera\":{\"eye\":{\"x\":0,\"y\":-1.7,\"z\":0.9}}}}"</span><span class="p">,</span>
+<span class="w">  </span><span class="nv">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"A tetrahedron and its mirror image; equal edges have equal colours"</span><span class="p">)$</span>
 </pre></div>
 </div>
 </div>
@@ -7860,324 +8078,159 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>distance matrix =
-                  matrix([0,3,sqrt(5),sqrt(2)],[3,0,2^(3/2),sqrt(17)],
-                         [sqrt(5),2^(3/2),0,sqrt(5)],
-                         [sqrt(2),sqrt(17),sqrt(5),0])
-Gram matrix from coordinates:  matrix([9,3,-3],[3,5,1],[-3,1,2])
-Gram matrix from distances  :  matrix([9,3,-3],[3,5,1],[-3,1,2])
-difference                  :  matrix([0,0,0],[0,0,0],[0,0,0])</pre>
+<pre>squared edges of the tetrahedron:   [4,58/25,171/50,98/25,311/50,227/50]
+squared edges of the mirror image:  [4,58/25,171/50,98/25,311/50,227/50]
+signed volumes:  21/25  and  -(21/25)</pre>
 </div>
 </div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=69e96a6d">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Cashing-the-theorem:-volume-from-distances-alone">2. Cashing the theorem: volume from distances alone<a class="anchor-link" href="#2.-Cashing-the-theorem:-volume-from-distances-alone">¶</a></h2><p>The theorem promises that every Euclidean invariant is a function of distances. Area and volume are Euclidean invariants. So there must be a formula for the area of a triangle in terms of its three side lengths, and for the volume of a tetrahedron in terms of its six edge lengths — even though "area" is defined by coordinates and "distance" is not.</p>
-<p>The formula is the <strong>Cayley–Menger determinant</strong>. For $n+1$ points in $\mathbb R^n$ with pairwise distances $d_{ij}$, form the bordered matrix</p>
-<p>$$CM = \begin{pmatrix} 0 &amp; 1 &amp; 1 &amp; \cdots &amp; 1 \\ 1 &amp; 0 &amp; d_{12}^2 &amp; \cdots \\ 1 &amp; d_{21}^2 &amp; 0 &amp; \cdots \\ \vdots &amp; &amp; &amp; \ddots \end{pmatrix}, \qquad V^2 = \frac{(-1)^{n+1}}{2^n (n!)^2}\,\det CM .$$</p>
-<p>For $n = 2$ this is Heron's formula in disguise; for $n = 3$ it gives the volume of a tetrahedron from its six edges — a formula that is genuinely awkward to derive any other way, and which falls out here for free.</p>
-<p>It also gives a test for <strong>realisability</strong>: a proposed distance matrix comes from actual points in $\mathbb R^n$ exactly when the appropriate Cayley–Menger determinants have the right signs. Not every symmetric matrix of positive numbers satisfying the triangle inequality is a distance matrix, and this is how you tell.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f3a2600e">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* Cayley–Menger matrix from a distance matrix */</span>
-<span class="nf">cayley_menger</span><span class="p">(</span><span class="nv">D</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">m</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">D</span><span class="p">),</span>
-<span class="w">  </span><span class="nv">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">genmatrix</span><span class="p">(</span><span class="w"> </span><span class="nf">lambda</span><span class="p">([</span><span class="nv">i</span><span class="p">,</span><span class="nv">j</span><span class="p">],</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="nv">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="mi">0</span>
-<span class="w">        </span><span class="k">elseif</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="nv">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="mi">1</span>
-<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="nv">D</span><span class="p">[</span><span class="nv">i</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="nv">j</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="nv">n</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">n</span><span class="o">+</span><span class="mi">1</span><span class="w"> </span><span class="p">),</span>
-<span class="w">  </span><span class="nv">m</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="cm">/* Squared content of the simplex on n+1 points in R^n */</span>
-<span class="nf">cm_volume2</span><span class="p">(</span><span class="nv">D</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">block</span><span class="p">([</span><span class="nv">n</span><span class="p">],</span>
-<span class="w">  </span><span class="nv">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nv">D</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">  </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">^</span><span class="p">(</span><span class="nv">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">determinant</span><span class="p">(</span><span class="nf">cayley_menger</span><span class="p">(</span><span class="nv">D</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="o">^</span><span class="nv">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="nv">n</span><span class="o">!</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="cm">/* --- Triangle: this must reproduce Heron's formula --- */</span>
-<span class="nv">Dtri</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">c</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">b</span><span class="p">,</span><span class="w"> </span><span class="nv">c</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">])$</span>
-<span class="nv">area2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">cm_volume2</span><span class="p">(</span><span class="nv">Dtri</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"Cayley–Menger area² for sides a, b, c:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"   "</span><span class="p">,</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="nv">area2</span><span class="p">))$</span>
-
-<span class="cm">/* Heron: 16·Area² = (a+b+c)(−a+b+c)(a−b+c)(a+b−c) */</span>
-<span class="nv">heron2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nv">a</span><span class="o">+</span><span class="nv">b</span><span class="o">+</span><span class="nv">c</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="o">-</span><span class="nv">a</span><span class="o">+</span><span class="nv">b</span><span class="o">+</span><span class="nv">c</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="nv">a</span><span class="o">-</span><span class="nv">b</span><span class="o">+</span><span class="nv">c</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="nv">a</span><span class="o">+</span><span class="nv">b</span><span class="o">-</span><span class="nv">c</span><span class="p">)</span><span class="o">/</span><span class="mi">16</span><span class="p">$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"Heron's formula   : "</span><span class="p">,</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="nv">heron2</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"difference        : "</span><span class="p">,</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nv">area2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">heron2</span><span class="p">),</span><span class="w"> </span><span class="s">"  — identical"</span><span class="p">)$</span>
-
-<span class="cm">/* --- Tetrahedron: volume from six edge lengths --- */</span>
-<span class="nv">Ptet</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="p">]$</span>
-<span class="nv">Dtet</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">distmat</span><span class="p">(</span><span class="nv">Ptet</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"regular-ish tetrahedron with vertices at the origin and the three unit points"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"edge lengths     : "</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">Dtet</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nv">Dtet</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="nv">Dtet</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">4</span><span class="p">],</span>
-<span class="w">                              </span><span class="nv">Dtet</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="nv">Dtet</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">4</span><span class="p">],</span><span class="w"> </span><span class="nv">Dtet</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">4</span><span class="p">]])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"Cayley–Menger V² : "</span><span class="p">,</span><span class="w"> </span><span class="nf">cm_volume2</span><span class="p">(</span><span class="nv">Dtet</span><span class="p">),</span><span class="w"> </span><span class="s">"  → V = "</span><span class="p">,</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="nf">cm_volume2</span><span class="p">(</span><span class="nv">Dtet</span><span class="p">)))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"direct  |det|/6  : "</span><span class="p">,</span><span class="w"> </span><span class="nf">abs</span><span class="p">(</span><span class="nf">determinant</span><span class="p">(</span><span class="nf">matrix</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])))</span><span class="o">/</span><span class="mi">6</span><span class="p">)$</span>
-
-<span class="cm">/* --- Realisability: a distance matrix that no points can produce --- */</span>
-<span class="nv">Dbad</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"four mutually-unit-distant points: V² = "</span><span class="p">,</span><span class="w"> </span><span class="nf">cm_volume2</span><span class="p">(</span><span class="nv">Dbad</span><span class="p">),</span>
-<span class="w">      </span><span class="s">"  (positive — a regular tetrahedron of edge 1, so realisable in R³)"</span><span class="p">)$</span>
-<span class="nv">Dbad2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">matrix</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">])$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"triangle with sides 1, 1, 3: area² = "</span><span class="p">,</span><span class="w"> </span><span class="nf">cm_volume2</span><span class="p">(</span><span class="nv">Dbad2</span><span class="p">),</span>
-<span class="w">      </span><span class="s">"  (negative — violates the triangle inequality, no such triangle)"</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Cayley–Menger area² for sides a, b, c:
-    -(((c-b-a)*(c-b+a)*(c+b-a)*(c+b+a))/16)
-Heron's formula   :  -(((c-b-a)*(c-b+a)*(c+b-a)*(c+b+a))/16)
-difference        :  0   — identical
-regular-ish tetrahedron with vertices at the origin and the three unit points
-edge lengths     :  [1,1,1,sqrt(2),sqrt(2),sqrt(2)]
-Cayley–Menger V² :  1/36   → V =  1/6
-direct  |det|/6  :  1/6
-four mutually-unit-distant points: V² =
-  1/72   (positive — a regular tetrahedron of edge 1, so realisable in R³)
-triangle with sides 1, 1, 3: area² =  -(45/16)
-                                       (negative — violates the triangle inequality, no such triangle)</pre>
+<div class="jp-OutputArea-output" data-mime-type="application/x-maxima-plotly" tabindex="0">
+<div class="maxima-plotly" style="min-height: 540px">
+<script class="maxima-plotly-figure" type="application/json">{"data":[{"x":[0.0,2.0],"y":[0.0,0.0],"z":[0.0,0.0],"type":"scatter3d","mode":"lines","line":{"color":"#257de0","width":8},"name":"lines"},{"x":[0.0,0.6],"y":[0.0,1.4],"z":[0.0,0.0],"type":"scatter3d","mode":"lines","line":{"color":"#f47230","width":8},"name":"lines"},{"x":[0.0,0.3],"y":[0.0,0.3],"z":[0.0,1.8],"type":"scatter3d","mode":"lines","line":{"color":"#191919","width":8},"name":"lines"},{"x":[2.0,0.6],"y":[0.0,1.4],"z":[0.0,0.0],"type":"scatter3d","mode":"lines","line":{"color":"#a0a0a0","width":8},"name":"lines"},{"x":[2.0,0.3],"y":[0.0,0.3],"z":[0.0,1.8],"type":"scatter3d","mode":"lines","line":{"color":"#b6d5f8","width":8},"name":"lines"},{"x":[0.6,0.3],"y":[1.4,0.3],"z":[0.0,1.8],"type":"scatter3d","mode":"lines","line":{"color":"#f9c3a5","width":8},"name":"lines"},{"x":[-0.8,-2.8],"y":[0.0,0.0],"z":[0.0,0.0],"type":"scatter3d","mode":"lines","line":{"color":"#257de0","width":8},"name":"lines"},{"x":[-0.8,-1.4],"y":[0.0,1.4],"z":[0.0,0.0],"type":"scatter3d","mode":"lines","line":{"color":"#f47230","width":8},"name":"lines"},{"x":[-0.8,-1.1],"y":[0.0,0.3],"z":[0.0,1.8],"type":"scatter3d","mode":"lines","line":{"color":"#191919","width":8},"name":"lines"},{"x":[-2.8,-1.4],"y":[0.0,1.4],"z":[0.0,0.0],"type":"scatter3d","mode":"lines","line":{"color":"#a0a0a0","width":8},"name":"lines"},{"x":[-2.8,-1.1],"y":[0.0,0.3],"z":[0.0,1.8],"type":"scatter3d","mode":"lines","line":{"color":"#b6d5f8","width":8},"name":"lines"},{"x":[-1.4,-1.1],"y":[1.4,0.3],"z":[0.0,1.8],"type":"scatter3d","mode":"lines","line":{"color":"#f9c3a5","width":8},"name":"lines"},{"x":[-0.4,-0.4,-0.4,-0.4],"y":[-0.5,1.9,1.9,-0.5],"z":[-0.3,-0.3,2.1,2.1],"i":[3,1],"j":[0,2],"k":[1,3],"type":"mesh3d","flatshading":true,"visible":true,"color":"rgba(102,102,102,0.15)","lighting":{"ambient":1,"diffuse":0,"specular":0,"fresnel":0},"showlegend":false,"hoverinfo":"skip","name":"polygon"},{"x":[-0.4,-0.4,-0.4,-0.4,-0.4],"y":[-0.5,1.9,1.9,-0.5,-0.5],"z":[-0.3,-0.3,2.1,2.1,-0.3],"type":"scatter3d","mode":"lines","line":{"color":"#a0a0a0","width":2},"showlegend":false,"hoverinfo":"skip","name":"polygon"}],"layout":{"showlegend":false,"height":540,"title":{"text":"A tetrahedron and its mirror image; equal edges have equal colours"},"width":700,"paper_bgcolor":"white","scene":{"bgcolor":"white","aspectmode":"data","xaxis":{"gridcolor":"#ddd","linecolor":"#ddd","linewidth":1,"zerolinecolor":"black","zerolinewidth":1,"visible":false},"yaxis":{"gridcolor":"#ddd","linecolor":"#ddd","linewidth":1,"zerolinecolor":"black","zerolinewidth":1,"visible":false},"zaxis":{"gridcolor":"#ddd","linecolor":"#ddd","linewidth":1,"zerolinecolor":"black","zerolinewidth":1,"visible":false},"camera":{"eye":{"x":0,"y":-1.7,"z":0.9}}}}}</script>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a21b900a">
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=66afdc09">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.-What-distances-cannot-see:-chirality">3. What distances cannot see: chirality<a class="anchor-link" href="#3.-What-distances-cannot-see:-chirality">¶</a></h2><p>The theorem said <em>Euclidean</em> invariants, and $E(n)$ contains reflections. If we restrict to the orientation-preserving subgroup</p>
-<p>$$SE(n) = \{x \mapsto Ax + b : \det A = +1\},$$</p>
-<p>then more functions become invariant, and the distance matrix is no longer a complete record.</p>
-<p>The extra invariant is the <strong>sign of the oriented volume</strong>. For $n+1$ points in $\mathbb R^n$, the determinant $\det(p_2 - p_1, \ldots, p_{n+1} - p_1)$ is multiplied by $\det A$ under an isometry — so it is $SE(n)$-invariant but only $E(n)$-invariant <em>up to sign</em>. Its magnitude is a function of distances (that is Cayley–Menger); its sign is not.</p>
-<p>Concretely: a configuration and its mirror image have <strong>identical distance matrices</strong> but opposite orientation. They are congruent in $E(n)$ and not in $SE(n)$. Such a pair is called <strong>chiral</strong>, and the phenomenon is not a technicality:</p>
+<p>Chirality matters in chemistry. The two mirror forms of the molecule carvone have the same distances between their atoms, but one smells of spearmint and the other of caraway.</p>
+<h2 id="5.-Geometries-and-their-groups">5. Geometries and their groups<a class="anchor-link" href="#5.-Geometries-and-their-groups">¶</a></h2><p>In this stage we have met several groups of maps, and each of them has its own invariants. The larger the group, the fewer quantities it preserves. For the plane we have found the following.</p>
+<table>
+<thead>
+<tr>
+<th>group</th>
+<th>preserved</th>
+<th>when are two triangles equivalent?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$SE(2)$</td>
+<td>distances, orientation</td>
+<td>equal sides and equal orientation</td>
+</tr>
+<tr>
+<td>$E(2)$</td>
+<td>distances, angles, areas</td>
+<td>equal sides</td>
+</tr>
+<tr>
+<td>affine maps</td>
+<td>lines, parallels, ratios on a line, ratios of areas</td>
+<td>always</td>
+</tr>
+</tbody>
+</table>
+<p>In the last column, two triangles are called equivalent if a map of the group carries the first, second and third corner of one to the first, second and third corner of the other. The first two rows follow from Theorems 1 and 3, and the last from Theorem 1 of 1.05.</p>
+<p>So three points that are not on a line have no affine invariants at all. A fourth point has invariants, namely its barycentric coordinates relative to the first three. They play the role in affine geometry that distances play in Euclidean geometry.</p>
+<p>In 1872 Felix Klein proposed to turn this relation around. He described a geometry by a set of points and a group of maps of this set, and regarded as its theorems the statements about properties that all maps of the group preserve. We follow this idea in Stage 2.</p>
+<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><ul>
+<li>An invariant of a configuration is a quantity that no isometry changes. We proved that two configurations with the same distances are related by an isometry, and concluded that every invariant is a function of the distances.</li>
+<li>The squared volume of a triangle or tetrahedron is a determinant of dot products, which can be expressed by distances. We derived Heron's formula, and checked the Cayley-Menger determinant by expanding it.</li>
+<li>We proved that given numbers are distances of points in $\mathbb R^n$ if and only if the matrix $G$ has no negative and at most $n$ positive eigenvalues, counted with their multiplicity.</li>
+<li>Distances do not distinguish a figure from its mirror image. We proved that for points not in one hyperplane the sign of a volume is the only additional information.</li>
+<li>Isometries and affine maps have different invariants. The larger group has fewer.</li>
+</ul>
+<p>In <strong>2.01</strong> we take up Klein's idea, and from 2.02 on we study geometries with other groups.</p>
+<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><p>A star (★) marks a book consulted while writing this notebook.</p>
 <ul>
-<li>A left hand cannot be rotated onto a right hand, though every corresponding distance agrees.</li>
-<li>Two enantiomers of a molecule have identical bond lengths and angles, and can behave completely differently. The cleanest example is carvone: one enantiomer smells of spearmint, the other of caraway, and the only difference is a sign. (Thalidomide is the case usually cited here, but the standard telling is misleading — thalidomide racemises <em>in vivo</em>, so administering the single "safe" enantiomer would still have produced the harmful one.)</li>
-<li>In 1.02 the same distinction was $\det = \pm 1$ separating rotations from reflections; in 1.01 it was the sign of the triple product.</li>
+<li>★ Olver, P.J. and Shakiban, C. (2018) <em>Applied Linear Algebra</em>. 2nd edn. Undergraduate Texts in Mathematics. Cham: Springer. Section 3.4 treats Gram matrices and positive definite matrices.</li>
+<li>★ Stillwell, J. (2005) <em>The Four Pillars of Geometry</em>. Undergraduate Texts in Mathematics. New York: Springer. doi:10.1007/0-387-29052-4. Chapter 7 describes geometries by their groups and invariants.</li>
+<li>Blumenthal, L.M. (1953) <em>Theory and Applications of Distance Geometry</em>. Oxford: Clarendon Press. The standard work on the question of Section 3, including the Cayley-Menger determinant.</li>
+<li>Klein, F. (1872) <em>Vergleichende Betrachtungen über neuere geometrische Forschungen</em>. Erlangen: Deichert. The text in which Klein proposed to describe geometries by groups.</li>
 </ul>
-<p>So the honest statement of the theorem is: <strong>distances determine a configuration up to $E(n)$</strong>, and the one further bit of information needed to pin it down up to $SE(n)$ is a single sign.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=21e10004">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-maxima"><pre><span></span><span class="cm">/* A deliberately asymmetric tetrahedron and its mirror image in the plane z = 0 */</span>
-<span class="nv">Pchiral</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="p">]$</span>
-<span class="nv">Pmirror</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nf">map</span><span class="p">(</span><span class="nf">lambda</span><span class="p">([</span><span class="nv">p</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nv">p</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">p</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="o">-</span><span class="nv">p</span><span class="p">[</span><span class="mi">3</span><span class="p">]]),</span><span class="w"> </span><span class="nv">Pchiral</span><span class="p">)$</span>
-
-<span class="nf">signed_vol</span><span class="p">(</span><span class="nv">P</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="w"> </span><span class="nf">determinant</span><span class="p">(</span><span class="nf">matrix</span><span class="p">(</span><span class="nv">P</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">-</span><span class="nv">P</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">P</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">-</span><span class="nv">P</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">P</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="o">-</span><span class="nv">P</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span><span class="o">/</span><span class="mi">6</span><span class="w"> </span><span class="p">)$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">"distance matrix, original:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="nf">distmat</span><span class="p">(</span><span class="nv">Pchiral</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"distance matrix, mirrored:"</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="nf">distmat</span><span class="p">(</span><span class="nv">Pmirror</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"identical? "</span><span class="p">,</span><span class="w"> </span><span class="nf">is</span><span class="p">(</span><span class="w"> </span><span class="nf">ratsimp</span><span class="p">(</span><span class="nf">distmat</span><span class="p">(</span><span class="nv">Pchiral</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">distmat</span><span class="p">(</span><span class="nv">Pmirror</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">zeromatrix</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="p">))$</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"signed volume, original: "</span><span class="p">,</span><span class="w"> </span><span class="nf">signed_vol</span><span class="p">(</span><span class="nv">Pchiral</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"signed volume, mirrored: "</span><span class="p">,</span><span class="w"> </span><span class="nf">signed_vol</span><span class="p">(</span><span class="nv">Pmirror</span><span class="p">))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"→ same |V|, opposite sign: congruent in E(3), NOT in SE(3)"</span><span class="p">)$</span>
-
-<span class="cm">/* Cayley–Menger, which sees only distances, cannot tell them apart */</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">""</span><span class="p">)$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"Cayley–Menger V² of each: "</span><span class="p">,</span><span class="w"> </span><span class="nf">cm_volume2</span><span class="p">(</span><span class="nf">distmat</span><span class="p">(</span><span class="nv">Pchiral</span><span class="p">)),</span>
-<span class="w">      </span><span class="s">"  and  "</span><span class="p">,</span><span class="w"> </span><span class="nf">cm_volume2</span><span class="p">(</span><span class="nf">distmat</span><span class="p">(</span><span class="nv">Pmirror</span><span class="p">)))$</span>
-<span class="nf">print</span><span class="p">(</span><span class="s">"as it must be — it is a function of distances, so it is blind to chirality"</span><span class="p">)$</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>distance matrix, original:
-matrix([0,2,sqrt(37)/2,3*sqrt(2)],[2,0,(3*sqrt(5))/2,3*sqrt(2)],
-       [sqrt(37)/2,(3*sqrt(5))/2,0,9/2],[3*sqrt(2),3*sqrt(2),9/2,0])
-distance matrix, mirrored:
-matrix([0,2,sqrt(37)/2,3*sqrt(2)],[2,0,(3*sqrt(5))/2,3*sqrt(2)],
-       [sqrt(37)/2,(3*sqrt(5))/2,0,9/2],[3*sqrt(2),3*sqrt(2),9/2,0])
-identical?  true
-signed volume, original:  4
-signed volume, mirrored:  -4
-→ same |V|, opposite sign: congruent in E(3), NOT in SE(3)
-Cayley–Menger V² of each:  16   and   16
-as it must be — it is a function of distances, so it is blind to chirality</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=59376aff">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-Stage-1-in-one-table">4. Stage 1 in one table<a class="anchor-link" href="#4.-Stage-1-in-one-table">¶</a></h2><p>Everything in Stage 1 was the study of one group and what it fixes.</p>
-<table>
-<thead>
-<tr>
-<th>Notebook</th>
-<th>The question</th>
-<th>The invariant</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1.01</td>
-<td>how do we measure?</td>
-<td>$a\cdot b$, $a \times b$, $[a,b,c]$ — length, area, volume</td>
-</tr>
-<tr>
-<td>1.02</td>
-<td>what preserves distance in the plane?</td>
-<td>$E(2)$; four types, classified by fixed points</td>
-</tr>
-<tr>
-<td>1.03</td>
-<td>and in space?</td>
-<td>$SO(3)$; axis and angle; $\exp$ of $\mathfrak{so}(3)$</td>
-</tr>
-<tr>
-<td>1.04</td>
-<td>which <em>finite</em> groups can occur?</td>
-<td>$C_n$, $D_n$, $T$, $O$, $I$ — hence five Platonic solids</td>
-</tr>
-<tr>
-<td>1.05</td>
-<td>what if we drop distance?</td>
-<td>affine ratios; barycentric coordinates; Ceva, Menelaus</td>
-</tr>
-<tr>
-<td>1.06</td>
-<td>what shapes do quadratics cut out?</td>
-<td>eigenvalues and signature of a symmetric matrix</td>
-</tr>
-<tr>
-<td>1.07</td>
-<td>what <em>is</em> a Euclidean quantity?</td>
-<td>a function of the pairwise distances</td>
-</tr>
-</tbody>
-</table>
-<p>And the closing theorem ties it together: a configuration is determined up to $E(n)$ by its distance matrix, and up to $SE(n)$ by that plus one sign. The congruence criteria of school geometry — SSS most obviously — are corollaries.</p>
-<h2 id="The-Erlangen-ladder">The Erlangen ladder<a class="anchor-link" href="#The-Erlangen-ladder">¶</a></h2><p>Klein's insight is that this whole analysis can be <em>repeated with a different group</em>, and each choice produces a different geometry with a different notion of "the same". Stage 1 sat on the bottom rung. The remaining rungs are Stage 2:</p>
-<table>
-<thead>
-<tr>
-<th>Group</th>
-<th>What it fixes</th>
-<th>Characteristic invariant</th>
-<th>Notebook</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>$SE(n)$</td>
-<td>distance + orientation</td>
-<td>distances, and chirality</td>
-<td>1.07</td>
-</tr>
-<tr>
-<td>$E(n)$</td>
-<td>distance</td>
-<td>pairwise distances</td>
-<td>1.02, 1.07</td>
-</tr>
-<tr>
-<td>Similarities</td>
-<td>angle, ratios of distance</td>
-<td>shape, not size</td>
-<td>—</td>
-</tr>
-<tr>
-<td>$\mathrm{Aff}(n)$</td>
-<td>the line at infinity</td>
-<td>ratios along a line, area ratios</td>
-<td>1.05</td>
-</tr>
-<tr>
-<td>$PGL(n{+}1)$</td>
-<td>nothing at all</td>
-<td>the <strong>cross-ratio</strong> of four collinear points</td>
-<td>2.03</td>
-</tr>
-<tr>
-<td>Möbius group</td>
-<td>circles-and-lines</td>
-<td>angles, cross-ratio on $\hat{\mathbb C}$</td>
-<td>2.05</td>
-</tr>
-</tbody>
-</table>
-<p>Read downwards as far as $PGL(n{+}1)$, structure is progressively surrendered and the invariants get scarcer — but never empty. Even projective geometry, which fixes no distances, no angles, no parallels and no ratios, still has the cross-ratio. Finding out what survives at each level is the subject of Stage 2.</p>
-<p>Read upwards from there, each geometry is the one below it with something extra remembered. Euclidean geometry is affine geometry that has remembered a metric; affine geometry is projective geometry that has remembered which line is at infinity. The Möbius group stands outside this chain: it preserves angles, which projective maps do not.</p>
-<h2 id="A-note-on-where-this-ends-up">A note on where this ends up<a class="anchor-link" href="#A-note-on-where-this-ends-up">¶</a></h2><p>The Erlangen program describes <strong>homogeneous</strong> spaces — spaces that look the same at every point, because a group acts transitively on them. That is a serious limitation: most spaces are not like that. A lumpy surface has no symmetry group worth the name, and there is no group-theoretic way to say what its geometry is.</p>
-<p>Riemann's answer, which Stages 3–4 develop, is to make the structure <strong>local</strong>: put an inner product on each tangent space separately and let it vary from point to point. The invariants then become local too — curvature at a point, rather than a global group of motions. Stage 5 reunites the two pictures by showing that curvature is itself the failure of a local symmetry to close up globally.</p>
-<p>But the constant-curvature spaces of Stage 2 — sphere, plane, hyperbolic plane — are exactly the ones where Klein's picture and Riemann's picture agree, and that is why they come next.</p>
-<h2 id="Next">Next<a class="anchor-link" href="#Next">¶</a></h2><p><strong>Stage 2 opens with 2.01 — The Erlangen Program</strong>, which states Klein's thesis properly and sets up the machinery for changing groups deliberately rather than by accident.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bdb7a824">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><ul>
-<li>Blumenthal, L.M. (1953) <em>Theory and Applications of Distance Geometry</em>. Oxford: Clarendon Press. The standard source for Cayley–Menger determinants and for realisability of distance matrices.</li>
-<li>Weyl, H. (1939) <em>The Classical Groups: Their Invariants and Representations</em>. Princeton: Princeton University Press. The first and second fundamental theorems of invariant theory, of which the result proved here is the Euclidean case.</li>
-<li>Klein, F. (1893) 'A comparative review of recent researches in geometry', trans. M.W. Haskell, <em>Bulletin of the New York Mathematical Society</em>, 2(10), pp. 215–249. The English translation of the 1872 <em>Erlangen Programm</em>; 2.01 discusses it directly.</li>
-<li>★ Lee, N.-H. (2020) <em>Geometry: from Isometries to Special Relativity</em>. Cham: Springer. doi:10.1007/978-3-030-42101-4. Chapter 1 for the congruence results this reframes.</li>
-</ul>
-<h2 id="On-chirality:-the-carvone-enantiomers-are-the-standard-clean-demonstration.-The-thalidomide-story-is-more-complicated-than-usually-told-%E2%80%94-see-Tokunaga,-E.-et-al.-(2018)-'The-thalidomide-tragedy:-60-years-later',-Chemical-Society-Reviews,-47,-pp.-5388%E2%80%935402,-on-in-vivo-racemisation.">On chirality: the carvone enantiomers are the standard clean demonstration. The thalidomide story is more complicated than usually told — see Tokunaga, E. <em>et al.</em> (2018) 'The thalidomide tragedy: 60 years later', <em>Chemical Society Reviews</em>, 47, pp. 5388–5402, on <em>in vivo</em> racemisation.<a class="anchor-link" href="#On-chirality:-the-carvone-enantiomers-are-the-standard-clean-demonstration.-The-thalidomide-story-is-more-complicated-than-usually-told-%E2%80%94-see-Tokunaga,-E.-et-al.-(2018)-'The-thalidomide-tragedy:-60-years-later',-Chemical-Society-Reviews,-47,-pp.-5388%E2%80%935402,-on-in-vivo-racemisation.">¶</a></h2><p><em>Marked ★ = consulted directly while writing; the rest are standard references given from knowledge, not consulted here. Every code cell in this notebook was executed and its output is the real result; the prose is written from knowledge and checked against these sources where they cover the material.</em></p>
 </div>
 </div>
 </div>
 </div>
 </main>
 </body>
+<script charset="utf-8" src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@3.5.0/plotly.min.js"></script>
+<script>
+/* Draw the Plotly charts that PlotlyToHtmlPreprocessor embedded as JSON.
+   Charts are drawn as they approach the viewport, so a page with many
+   plots stays responsive while it loads. */
+(function() {
+    var config = {
+        responsive: true,
+        displaylogo: false,
+        scrollZoom: false,
+        modeBarButtonsToRemove: ["sendDataToCloud", "lasso2d", "select2d"]
+    };
+
+    function hasScaleAnchor(layout) {
+        return Object.keys(layout).some(function(key) {
+            return /^[xy]axis\d*$/.test(key) && layout[key] && layout[key].scaleanchor;
+        });
+    }
+
+    function draw(el) {
+        if (el.getAttribute("data-drawn")) return;
+        el.setAttribute("data-drawn", "1");
+        if (typeof Plotly === "undefined") return;  // keep any static fallback
+        var fig = JSON.parse(el.querySelector("script.maxima-plotly-figure").textContent);
+        var layout = fig.layout || {};
+        // Honour the figure's width as a maximum but shrink to fit narrow
+        // screens.  Equal-scale plots (an axis with scaleanchor) also
+        // shrink their height, or plotly.js squeezes them into a tall
+        // strip; other plots keep their authored height.
+        if (layout.width) {
+            el.style.maxWidth = layout.width + "px";
+            var scale = Math.min(1, el.clientWidth / layout.width);
+            if (layout.height && scale > 0 && hasScaleAnchor(layout)) {
+                layout.height = Math.round(layout.height * scale);
+                el.style.minHeight = layout.height + "px";
+            }
+            delete layout.width;
+        }
+        layout.autosize = true;
+        var target = document.createElement("div");
+        el.appendChild(target);
+        Plotly.newPlot(target, fig.data || [], layout, config).then(function() {
+            var fallback = el.querySelector(".maxima-plotly-fallback");
+            if (fallback) fallback.parentNode.removeChild(fallback);
+            // Animated figures (ax-plots animate) carry frames that the
+            // slider and play button refer to by name.
+            if (fig.frames && fig.frames.length) {
+                return Plotly.addFrames(target, fig.frames);
+            }
+        }).catch(function(err) {
+            console.error("maxima-nbconvert: Plotly chart failed to draw", err);
+        });
+    }
+
+    function start() {
+        var charts = Array.prototype.slice.call(document.querySelectorAll(".maxima-plotly"));
+        window.addEventListener("beforeprint", function() { charts.forEach(draw); });
+        if (!("IntersectionObserver" in window)) {
+            charts.forEach(draw);
+            return;
+        }
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    observer.unobserve(entry.target);
+                    draw(entry.target);
+                }
+            });
+        }, {rootMargin: "400px 0px"});
+        charts.forEach(function(el) { observer.observe(el); });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+})();
+</script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
     document.querySelectorAll('script[type="math/tex"]').forEach(function(el) {
