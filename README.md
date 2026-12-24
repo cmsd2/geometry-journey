@@ -38,9 +38,9 @@ Geometry as most people first meet it, done properly: distance and angle, the tr
 | # | Notebook | Idea |
 |---|----------|------|
 | 01 | [vectors-lines-and-planes](notebooks/01-euclidean-and-affine/01-vectors-lines-and-planes.macnb) | Dot, cross and triple products; parametric vs implicit descriptions; distance from a point to a line, a plane, and between skew lines |
-| 02 | [isometries-of-the-plane](notebooks/01-euclidean-and-affine/02-isometries-of-the-plane.macnb) | Translations, rotations, reflections, glide reflections; every plane isometry is a product of at most three reflections; classification by fixed points |
+| 02 | [isometries-of-the-plane](notebooks/01-euclidean-and-affine/02-isometries-of-the-plane.macnb) | What a group is; translations, rotations, reflections, glide reflections; every plane isometry is a product of at most three reflections; classification by fixed points |
 | 03 | [rotations-of-space-and-quaternions](notebooks/01-euclidean-and-affine/03-rotations-of-space-and-quaternions.macnb) | $SO(3)$; Euler's theorem (every rotation has an axis); axis-angle, Euler angles and their singularities; unit quaternions as a double cover |
-| 04 | [symmetry-groups](notebooks/01-euclidean-and-affine/04-symmetry-groups.macnb) | Finite subgroups of $SO(3)$; symmetry groups of the Platonic solids; frieze and wallpaper groups; why there are exactly 17 |
+| 04 | [symmetry-groups](notebooks/01-euclidean-and-affine/04-symmetry-groups.macnb) | Finite groups of isometries of the plane and of rotations of space; the regular solids; which rotations a wallpaper pattern can have |
 | 05 | [affine-geometry-and-barycentric-coordinates](notebooks/01-euclidean-and-affine/05-affine-geometry-and-barycentric-coordinates.macnb) | Affine maps and what they preserve (ratios, parallelism, centroids); barycentric coordinates; Ceva and Menelaus computed |
 | 06 | [conics-and-quadrics](notebooks/01-euclidean-and-affine/06-conics-and-quadrics.macnb) | Classification by the eigenvalues of the quadratic form; principal axes as an eigenvector problem; degenerate cases; quadric surfaces in $\mathbb R^3$ |
 | 07 | [euclidean-invariants](notebooks/01-euclidean-and-affine/07-euclidean-invariants.macnb) | What the Euclidean group actually preserves; invariants as the thing a geometry is *about* — the setup for Stage 2 |
